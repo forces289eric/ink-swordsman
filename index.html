@@ -7522,8 +7522,9 @@ function p2Help(){const h=P2IDS.length;
  e.f=a.f=t.x>=e.x?1:-1;e.x=t.x-e.f*52;const dm=Math.ceil(t.mx/2);t.hp-=dm;t.fl=.12;t.hs=.3;t.vx+=e.f*170;ink(t.x,t.y-40,8);FX.push({k:'x',x:t.x,y:t.y-40,a:R(0,3),t:0,d:.3});txt('-'+dm,t.x,t.y-100,18,'#c99a2e');if(t.hp<=0)kill(t)}}
  /* 通關裝備記憶：通關（或第一章結局進第二章）時存下四格裝備，之後新開一局自動帶入 */
 var GSV=0;
-function gearSave(){try{localStorage.setItem('inkGear',JSON.stringify(EQ))}catch(e){}}
+function gearSave(){if(window.__rescue)return;/* 護駕戰不存；裝備是空的也不覆蓋舊存檔 */if(!['w','a','b','p'].some(k=>EQ&&EQ[k]))return;try{localStorage.setItem('inkGear',JSON.stringify(EQ))}catch(e){}}
 function gearLoad(){try{const o=JSON.parse(localStorage.getItem('inkGear')||'null');if(!o)return null;const r={};for(const k of['w','a','b','p']){const it=o[k];if(it&&GS[k]&&typeof it.r==='number'&&typeof it.v==='number'&&it.r>=0&&it.r<RAR.length)r[k]=it}return Object.keys(r).length?r:null}catch(e){return null}}
+window.__gearLoad=gearLoad;window.__gearSave=gearSave;
 {const _tp=window.toPart2;if(_tp)window.toPart2=function(){gearSave();return _tp.apply(this,arguments)}}
 {const _ug=upd;upd=function(dt){_ug(dt);if(S==='win'){if(!GSV){GSV=1;gearSave()}}else GSV=0}}
 {const _rg=reset;reset=function(){let got=0;if(S!=='lose'&&!window.__carry){const e=gearLoad();if(e){window.__carry={UP:{h:0,a:0,d:0,m:0},EQ:e,SW:{id:-1,at:0,sp:0,df:0},c:0};got=1}}const r=_rg.apply(this,arguments);if(got)txt('承接上次通關的裝備',W/2,150,26,'#c99a2e');return r}}
@@ -7538,7 +7539,7 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
  {const _ll=loadLevel;loadLevel=function(){B9=0;return _ll.apply(this,arguments)}}
 }
 
-/* ===== v416 獨自進京（結局B）的潛行路線：第二章前三關小兵先巡邏、未發現你時一擊暗殺；被發現就回到原本的硬打；不再有被放過者支援 ===== */
+/* ===== v416 獨自進京（結局B）的潛行路線：第二章全程潛行：每一關的小兵都先巡邏，未發現你時背後一擊暗殺；被發現就回到原本的硬打；關主戰（鎖定戰場後）照常；不再有被放過者支援 ===== */
 {
  var STL=0,STK=0;
  const _c2=window.carry2;
@@ -7546,8 +7547,8 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
   STL=!!(p1&&p1.end==='B');STK=0;
   /* v417 第二章關主強化：血量 x1.4、傷害 x1.25（調整這兩個數字即可） */
   const BHP=1.4,BDM=1.25;if(c.levels)for(const lv of c.levels)if(lv&&lv.boss){if(lv.boss.hp)lv.boss.hp=Math.round(lv.boss.hp*BHP);lv.boss.dmx=Math.round((lv.boss.dmx||1)*BDM*100)/100}
-  if(STL){P2HELP=0;P2IDS=[];if(c.dlg&&c.dlg[0]&&c.dlg[0].intro)c.dlg[0].intro.splice(2,0,['青衣女子','這次你沒帶人。進城別硬闖，躲開巡邏，從背後下手。'])}};
- const stOn=e=>STL&&PART===2&&LV<=2&&S==='play'&&!lock&&e!==boss&&!e.dead&&e.k!=='m'&&!e.al;
+  if(STL){P2HELP=0;P2IDS=[];if(c.dlg&&c.dlg[0]&&c.dlg[0].intro)c.dlg[0].intro.splice(2,0,['青衣女子','這次你沒帶人。一路上別硬闖，躲開巡邏，從背後下手；真被發現了，再拔劍。'])}};
+ const stOn=e=>STL&&PART===2&&S==='play'&&!lock&&e!==boss&&!e.dead&&e.k!=='m'&&!e.al;
  const _uE=upE;
  upE=function(e,dt){
   if(!stOn(e))return _uE.call(this,e,dt);
@@ -7571,7 +7572,7 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
    e.al=1;txt('有人！',e.x,e.y-130,22,'#b3261e');for(const o of E)if(o!==e&&!o.dead&&o!==boss&&!o.al&&Math.abs(o.x-e.x)<380)o.al=1}
   return _hE.call(this,e,dm,kb,big)};
  {const _dt=drawTrail;drawTrail=function(){_dt.apply(this,arguments);
-  if(!STL||PART!==2||LV>2||S!=='play'||lock)return;
+  if(!STL||PART!==2||S!=='play'||lock)return;
   g.save();for(const e of E){if(e.dead||e===boss||e.al||!(e.aw>.02))continue;
    const x=e.x-14,y=e.y-ED[e.k].s*100-18;g.fillStyle='rgba(28,28,28,.35)';g.fillRect(x,y,28,4);g.fillStyle='#b3261e';g.fillRect(x,y,28*Math.min(1,e.aw),4)}
   g.font='bold 18px serif';g.textAlign='center';g.fillStyle='#1c1c1c';g.fillText('潛行　背後暗殺 '+STK,cam+W/2,34);g.restore()}}
@@ -11447,7 +11448,7 @@ function rescueFight(done){
  SW2(DLGDATA,{});SW2(ALLY,{});SW2(GCH,{});SW2(FW,{});SW2(KL,{});
  LEVELS.length=0;LEVELS.push(L);window.__rT=0;
  const o=document.getElementById('q3ov');if(o)o.remove();
- window.__q3run=1;window.__rescue=1;window.__carry={UP:UP,EQ:EQ,SW:SW,c:coin};reset();
+ window.__q3run=1;window.__rescue=1;window.__carry={UP:UP,EQ:(['w','a','b','p'].some(k=>EQ&&EQ[k])?EQ:((window.__gearLoad&&window.__gearLoad())||EQ)),SW:SW,c:coin};reset();
  window.__bare=1;window.__q3run=0}
 function rescueEnd(){const dn=RS&&RS.done,dir=window.__ch3direct;rescueOff();window.__q3run=1;S=dir?'menu':'play';endT=0;rescueWon(dn)}
 function rescueWon(dn){const p=ov();scene(p,'#b8b0b8','#4a4650','護駕','cold');el(p,'拳風散盡',"font-size:30px;font-weight:bold;color:#2f7f6e;margin-bottom:10px");
@@ -12100,7 +12101,7 @@ function up(dt){
  else em.x+=(Q.home-em.x)*Math.min(1,dt*2.5);
  if(em.hp<=0&&S==='play'){em.hp=0;txt('皇上……！',em.x,GY-120,30,'#b3261e');P.hp=0;S='lose';endT=0}}
 {const _u=upd;upd=function(dt){_u(dt);if(S!=='play'||!P||!window.__rescue||!boss||boss.vis!=='lzm')return;
- if(boss.dead){Q.dt+=dt;const em=Q.em;em.go=0;em.x+=((P.x+(em.x>P.x?46:-46))-em.x)*Math.min(1,dt*1.6);if(Q.dt>1.1&&!Q.sp){Q.sp=1;txt('皇上：「朕的腿軟了，扶朕一把。」',em.x,GY-130,18,'#7a5a1c')}return}
+ if(boss.dead){Q.dt+=dt;winT=Math.max(winT,.6);/* 護駕結算由 rescueEnd 負責，別讓主迴圈先跳勝利畫面 */const em=Q.em;em.go=0;em.x+=((P.x+(em.x>P.x?46:-46))-em.x)*Math.min(1,dt*1.6);if(Q.dt>1.1&&!Q.sp){Q.sp=1;txt('皇上：「朕的腿軟了，扶朕一把。」',em.x,GY-130,18,'#7a5a1c')}return}
  if(!isLZ()||!lock||DLG||CHO||stop>0)return;up(dt)}}
 {const _he=hurtE;hurtE=function(e,dm,kb,big){if(e===boss&&!e.dead&&isLZ()){if(Q.hold){dm*=.15;kb=0;if(Math.random()<.4)txt('皇上在他手裡！',e.x+R(-20,20),e.y-120,15,'#8a2a22')}else if(Q.weak>0)dm*=1.3}return _he.call(this,e,dm,kb,big)}}
 {const _k=kill;kill=function(e){const was=e===boss&&isLZ()&&!e.dead;const r=_k.apply(this,arguments);if(was){Q.hk=null;Q.hold=null;Q.dead=1;txt('半枚承恩玉印滾落',boss.x,GY-170,24,PUR);shake=Math.max(shake,.25)}return r}}
