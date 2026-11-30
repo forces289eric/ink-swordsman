@@ -6826,7 +6826,7 @@ const upA=dt=>{
  const a=AM,c=a.cfg;
  cam=a.cam;P.x=cl(P.x,cam+26,cam+W-26);
  if(typeof P2on!=='undefined'&&P2on&&P2)P2.x=cl(P2.x,cam+26,cam+W-26);
- if(DLG)return;
+ if(DLG){a.wm=(a.wm||0)*Math.max(0,1-dt*10);return}
  a.bell=Math.max(0,a.bell-dt);a.hq=(a.hq||0)+((a.bell>0?1:0)-(a.hq||0))*Math.min(1,dt*10);
  let gx0=P.x<cam+W/2?cam+W*.68:cam+W*.32;
  if(a.ph>=4){gx0=a.gx+(a.gx>cam+W/2?400:-400)}
@@ -6835,12 +6835,13 @@ const upA=dt=>{
   /* 輕功躍入：自畫面外一躍而入，拋物線落地 */
   if(!a.j){a.j={t:0,x0:gx0>cam+W/2?cam+W+80:cam-80,x1:gx0,dur:1.15};a.gx=a.j.x0}
   const J=a.j;J.t+=dt;const u=cl(J.t/J.dur,0,1);
-  a.ju=u;a.gx=J.x0+(J.x1-J.x0)*u;a.jy=Math.sin(u*Math.PI)*185;a.gf=J.x1>J.x0?1:-1;
+  a.ju=u;a.gx=J.x0+(J.x1-J.x0)*u;a.jy=Math.sin(u*Math.PI)*185;a.gf=J.x1>J.x0?1:-1;a.wm=(a.wm||0)*Math.max(0,1-dt*10);
   if(Math.random()<dt*45)ink(a.gx,GY-a.jy-34,1,'#2f6a6a');
  }else{
   a.gx+=Math.sign(df)*Math.min(Math.abs(df),(a.ph>=4?230:150)*dt);
   a.gf=Math.abs(df)>4?(df>0?1:-1):(P.x<a.gx?-1:1);
   if(a.ph>=4){a.ju=cl(a.lt/1.0,0,1);a.jy=Math.sin(a.ju*Math.PI)*110}else{a.jy=0;a.ju=.5}
+  {const mv=(Math.abs(df)>4&&!(a.jy>0))?1:0;a.wm=(a.wm||0)+(mv-(a.wm||0))*Math.min(1,dt*8);if(mv)a.wk=(a.wk||0)+dt*9}
  }
  if(a.ph===0){
   if(a.ju>=1){a.jy=0;a.gf=P.x<a.gx?-1:1;a.ph=1;a.bell=.8;ink(a.gx,GY-6,14,'#222');shake=Math.max(shake,.1);FX.push({k:'ci',x:a.gx,y:GY+2,r:70,t:0,d:.5});snd();dlgStart('amb')}
