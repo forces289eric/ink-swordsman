@@ -4150,7 +4150,7 @@ function goBurst(p){const f=p.f;let n=QP.length;
  g.save();g.translate(p.x+f*(at?18+10*pr:12),p.y-(at?38:26)+Math.sin(T*3)*1.2);stoneD(0,0,((p.qc||0)+1)%2,5.5);g.restore()}}}
 
 /* ---------- v65 新角色：書聖（飛頁竹簡・集字成詩・揮毫萬字追殺） ---------- */
-var JY=[],JZ=[],JB=[];const SHL=['空山新雨後','野渡無人舟','夜半鐘聲到','黑雲翻墨未','千山鳥飛絕','野火燒不盡','秦時明月漢','夜來風雨聲','山重水複疑','疑是銀河落','生當作人傑','會當凌絕頂','十年磨一劍','海上生明月','舉杯邀明月','孤舟蓑笠翁','曲終人不見','欲窮千里目'];function shz(){return Array.from(SHL[LEVELS[LV].sc!=null?LEVELS[LV].sc:OI()])}
+var JY=[],JZ=[],JB=[];const SHL=['空山新雨後','野渡無人舟','夜半鐘聲到','黑雲翻墨未','千山鳥飛絕','野火燒不盡','秦時明月漢','夜來風雨聲','山重水複疑','疑是銀河落','生當作人傑','會當凌絕頂','十年磨一劍','海上生明月','舉杯邀明月','孤舟蓑笠翁','曲終人不見','欲窮千里目','大漠孤煙直','長河落日圓'];function shz(){const i=LEVELS[LV].sc!=null?LEVELS[LV].sc:OI();return Array.from(SHL[(i%SHL.length+SHL.length)%SHL.length])}
 function hzAdd(n){P.hz=Math.min(5,(P.hz|0)+n);txt(P.hz>=5?'詩成可發':shz()[P.hz-1],P.x,P.y-96,P.hz>=5?20:22,'#3b4a7a')}
 function scrollD(x,y,a){g.save();g.translate(x,y);g.rotate(a);g.lineJoin='round';g.lineWidth=1.6;g.strokeStyle='#1c1c1c';g.fillStyle='#f4ecd6';g.fillRect(-13,-5.5,26,11);g.strokeRect(-13,-5.5,26,11);g.fillStyle='#8a5a2a';g.fillRect(-15,-7,3,14);g.strokeRect(-15,-7,3,14);g.fillRect(12,-7,3,14);g.strokeRect(12,-7,3,14);g.fillStyle='#b3261e';g.fillRect(-2,-5.5,4,11);g.restore()}
 function shStart(p){const c=p.combo,f=p.f;
