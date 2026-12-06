@@ -2908,6 +2908,7 @@ g.scale(Math.sign(d.vx),1);g.fillStyle='rgba(28,28,28,.85)';g.beginPath();g.move
  if(S!=='play'){g.fillStyle='rgba(239,231,210,.72)';g.fillRect(0,0,W,H);
   if(S==='shop')drawShop();else if(S==='menu'){tx('墨影劍客',W/2,130,72,'#1c1c1c');tx(window.__gksel?'隱藏關 ‧ 劍廬谷底　回山救師':window.__p3sel?'尋龍篇 ‧ 推理解謎':PART===1?'江湖行 ‧ 一人一劍殺出重圍':'入朝篇 ‧ 帳本見光',W/2,196,22,'#7a1c14');tx('點擊畫面或按 J 開始',W/2,260,24,'#1c1c1c',.6+.4*Math.sin(T*4));tx('最高分 '+best,W/2,310,16,'#1c1c1c');if(CHAPTERS[2]){tx(window.__gksel?'隱藏關　點此切換':'第'+(window.__p3sel?'三':PART===1?'一':'二')+'部　點此切換',W-86,296,14,'#7a1c14')}['墨影劍客','素弦','丹青','鐵山','機關師','火藥師','幽簫','藥師','長槍筆客','鞭客','雷法道人','紙傘女俠','硯墨書生','蓑笠釣叟','墨獸使','飛羽射手','鑄劍師','棋聖','書聖','傀儡師','鼓手','撐篙船夫','紙鳶師','舞龍師','喚魂師','鐵炮手','太極宗師','影刺客','盲劍客','易容千面','水袖舞姬','刀客'].forEach((n,i)=>tx(CH===i?'【'+n+'】':n,W/16+(i%8)*(W/8),326+Math.floor(i/8)*16,14,['#b3261e','#2f7f6e','#34465c','#5b636b','#7a4fa0','#d4572a','#5a6a9a','#3f8f4a','#c0392b','#a8325e','#3d5fa8','#4a6a7a','#3d3d46','#3f7a78','#b8793a','#6b7f3a','#c2441e','#3a3a4a','#3b4a7a','#9a2f3a','#c99a2e','#2f6f8a','#c8553d','#d4352a','#3f9a78','#b5651d','#4a6a7a','#7a1c2a','#6a4a8a','#7a3a5a','#d6456b','#8a2a1e'][i],CH===i?1:.4));tx('←→ 或點名字選角　'+['近身三連斬 ‧ 劍氣 ‧ 閃避','撥弦遠攻 ‧ 絕招〈一曲肝腸斷〉原地坐下撫琴・全場連環音波 ‧ 滑翔','揮毫畫鳥竹山 ‧ 書「斬」字訣','烈焰重刀 ‧ 震地 ‧ 鐵肩衝撞 ‧ 皮厚','機關弩連射 ‧ 召喚機關人 ‧ 限時自爆','火藥炸彈 ‧ 連環爆 ‧ 閃避留地雷','簫聲穿透 ‧ 鎮魂曲震退眾敵 ‧ 身影飄忽','拋藥瓶化毒霧 ‧ 回春霧療傷 ‧ 被動緩慢回血','長槍巨筆突刺穿透 ‧ 旋風長槍筆陣震退四方 ‧ 攻擊距離長','長鞭貫穿一排 ‧ 鞭梢爆擊(鞭尖傷害×1.5) ‧ 第二鞭迴旋連身後也抽到 ‧ 第三鞭拉近並定身敵人 ‧ 纏鞭拽回並擊暈範圍內所有敵人','引雷符落雷範圍轟擊(先現預警圈) ‧ 天雷陣連環劈落四方','紙傘旋斬 ‧ 墨蝶雨 ‧ 傘面擋下暗器 ‧ 閃避化墨點','巨硯重擊 ‧ 末擊震地放墨浪 ‧ 潑墨噴墨浪 ‧ 靜立研墨回氣 ‧ 閃避穿身','竿抽三連 ‧ 第三式甩鉤拉近定身 ‧ 寒江獨釣冰封墨魚 ‧ 靜立回氣 ‧ 蓑衣減傷','墨狐墨雀雙寵自動撲咬 ‧ 輕擊並號令寵物出擊 ‧ 墨潤靈寵為寵物補血復甦 ‧ 墨雀自動追敵','連珠箭三式 ‧ 按住攻擊蓄力穿雲箭貫穿一排 ‧ 箭雨覆蓋前方 ‧ 空中蓄力緩降','重錘三連 ‧ 火星四濺 ‧ 神兵熔鑄震出烈焰衝擊波(裝備越多越痛) ‧ 皮粗肉厚','黑白落子遠攻 ‧ 棋子落地成陣 ‧ 連線圍殺全場(越多子越痛)','飛頁竹簡遠攻 ‧ 命中集字(每關換一句詩) ‧ 展卷重擊 ‧ 揮毫放出集字追殺(集滿五字詩成加倍)','牽絲連擊拉近敵人 ‧ 第三式絲網全場 ‧ 木偶登台助戰 ‧ 引爆傀儡連環爆','鼓點合拍加傷疊氣(正中鼓點「完美」×1.8並多疊一層) ‧ 氣滿6層後不合拍也能放震波 ‧ 第三式震地鼓 ‧ 合拍施放萬鼓齊鳴(傷害×1.3、保留大部分氣)','長篙點掃 ‧ 撐篙躍落水波 ‧ 揮篙撥回飛刀 ‧ 渡江破浪 ‧ 水關殘血落水即斃 ‧ 穩舟減傷','紙鳶斜掠 ‧ 第二式拉回敵人 ‧ 第三式迴旋鳶舞 ‧ 風起萬鳶俯衝落地 ‧ 空中按住跳躍乘風滑翔 ‧ 紙鳶擋暗器','龍首前撲 ‧ 第二式龍尾橫掃前後 ‧ 第三式盤龍繞身震暈 ‧ 金龍狂舞貫穿全場 ‧ 龍身護體擋暗器','魂火連射 ‧ 第三式召骷髏兵(最多四名) ‧ 喚出亡靈巨像並使全軍狂化 ‧ 亡靈消散時爆發','火炮轟擊(範圍爆炸) ‧ 第三發重炮 ‧ 萬炮齊發天降炮彈 ‧ 後座力強行動較慢','太極掌三式 ‧ 受傷自動反震四周敵人並回血 ‧ 第三式推掌回血 ‧ 太極護體(吸收所有傷害・加倍反震)','匕首快斬(背後加傷) ‧ 第三式影襲瞬移敵背 ‧ 閃避留殘影(到期自爆) ‧ 影分身自動追擊敵人(最多兩個，到期自爆) ‧ 速度快血量薄','聽風辨位(連身後的敵人也斬到) ‧ 壓低身子拔刀向前居合 ‧ 第三式拔刀橫斬 ‧ 靜立集氣後下一擊化作一字斬(橫掃整個畫面) ‧ 天地無聲全場三連閃斬 ‧ 血量薄','短刃三連 ‧ 擊倒敵人收集面具(最多三張) ‧ 易容化身最近擊倒的敵人：借用其特性、易容期間敵人不會主動攻擊你，但你一出手，周圍的敵人全都會還擊 ‧ 沒有面具時放煙幕脫身 ‧ 血量薄','水袖長鞭遠攻 ‧ 第二式回掃連身後也捲到 ‧ 第三式捲袖拉近並定身 ‧ 霓裳羽衣旋舞無敵・全場綾羅連擊 ‧ 身輕如燕 ‧ 血量薄','單刀重劈 ‧ 命中疊「刀意」(最多五層)，刀意盈滿時第三式化作斷嶽重斬 ‧ 氣技一刀斬關突進斬前方全部敵人(刀意越多越痛) ‧ 血厚但略慢'][CH],W/2,394,13,'#1c1c1c',.7);if(CH&&HPN[CH])tx('〈'+['墨影劍客','素弦','丹青','鐵山','機關師','火藥師','幽簫','藥師','長槍筆客','鞭客','雷法道人','紙傘女俠','硯墨書生','蓑笠釣叟','墨獸使','飛羽射手','鑄劍師','棋聖','書聖','傀儡師','鼓手','撐篙船夫','紙鳶師','舞龍師','喚魂師','鐵炮手','太極宗師','影刺客','盲劍客','易容千面','水袖舞姬','刀客'][CH]+'〉 '+HPN[CH],W/2,374,16,'#7a1c14')}
   else if(S==='win'&&PART===2){p2EndScreen()}
+  else if(S==='win'){p1EndScreen()}
   else{tx(S==='win'?ENDT():'英雄末路',W/2,120,64,S==='win'?'#b3261e':'#1c1c1c');tx('銀兩 '+coin+'　得分 '+score+'　最高 '+best,W/2,190,22,'#1c1c1c');if(S==='win'){tx(PART===2?P2WIN1():BR.end==='D1'?'真相與帳本一同成灰，'+(CH?HNAME():'墨影劍客')+'倒在午門。':CH?NLVC()+'關過盡，'+HNAME()+'仍穩穩站在絕巔。':NLVC()+'關過盡，墨影劍客的劍仍在鞘中。',W/2,232,20,'#3a342a');tx(PART===2?P2WIN2():winLine(),W/2,260,20,'#3a342a');tx(winCnt(),W/2,288,16,'#7a1c14');tx(ENDL(),W/2,314,16,'#3a342a')}if(endT>.6)tx(S==='lose'?'點擊畫面或按 J 重打第'+CN[LV]+'關':'點擊畫面或按 J 再戰',W/2,S==='win'?356:260,24,'#7a1c14',.6+.4*Math.sin(T*4))}}}
 cv.addEventListener('pointerdown',e=>{if(S==='shop'){if(endT>.6)shopTap(e.offsetX/cv.clientWidth*W,e.offsetY/cv.clientHeight*H);return}if(S==='menu'){const x=e.offsetX/cv.clientWidth*W,y=e.offsetY/cv.clientHeight*H;if(CHAPTERS[2]&&y>282&&y<=318&&x>W-170){if(window.__gksel){window.__gksel=0}else if(window.__p3sel){window.__p3sel=0;setPart(1);window.__gksel=1}else if(PART===1)setPart(2);else window.__p3sel=1;return}if(y>318){if(y<384)CH=Math.max(0,Math.min(31,Math.min(3,Math.floor((y-318)/16))*8+Math.floor(x/(W/8))));return}}if(S==='menu'||(S!=='play'&&endT>.6))reset()});
 reset();S='menu';TX=[];
@@ -6682,11 +6683,54 @@ function gDraw(){const F='KaiTi,STKaiti,"Noto Serif TC",serif',G=CHO.G,n=G.o.len
 
 /* ===== 第22關結局分支：魔宮的去留（見 GCH[21]）=====
    A 毀去魔宮「宮毀人歸」／B 留下空宮、把人心還回去「江湖太平」／C 坐上宮主之位：依放過人數分成 好「放字旗」(≥14)、中「孤峰之主」(7–13)、壞「魔宮易主」(<7)。 */
-function P2WIN1(){const n=CH?HNAME():'墨影劍客',e=BR.end;return e==='D1'?'十二關過盡，'+n+'在午門刀下撿回一條命。':e==='D2'?'十二關過盡，'+n+'自刑場上被人拖了下來。':e==='D3'?'十二關過盡，'+n+'活著出了京城，身後是一紙通緝。':e==='D4'?'十二關過盡，'+n+'換了名姓，藏進南方小鎮。':'十二關過盡，'+n+'殺進了皇城深處。'}
-function P2WIN2(){const e=BR.end;return e==='D1'?'帳本成灰，可國舅留下了一個不該留的活口。':e==='D2'?'被放過的人沒有忘記，白旗又亮在京城。':e==='D3'?'帳本成灰，兩條人命，記在他的名下。':e==='D4'?'人還活著，江湖上卻再沒有那個名字。':'京城的帳，才剛翻開第一頁。'}
+function P2WIN1(){const n=CH?HNAME():'墨影劍客',e=BR.end;return e==='D1'?'十二關過盡，午門鼓聲三響，刀停在'+n+'頸邊。':e==='D2'?'十二關過盡，白旗亮起時，'+n+'的手還在抖。':e==='D3'?'十二關過盡，'+n+'出京那日，身後的城門一扇扇關上。':e==='D4'?'十二關過盡，'+n+'換了名姓，藏進南方小鎮。':'十二關過盡，'+n+'殺進了皇城深處，身後燈火一盞盞滅了。'}
+function P2WIN2(){const e=BR.end;return e==='D1'?'帳本成灰，可國舅留下的活口，記得每一頁。':e==='D2'?'被放過的人，把當年那口氣，還在了刑場上。':e==='D3'?'帳本成灰，兩條人命，沉進他往後的每一夜。':e==='D4'?'江湖上，再沒有人提起那個名字。':'京城的帳，才剛翻開第一頁。'}
 const ENDN={A:['兵器入爐','魔宮的鐵，重新鑄成了鋤頭。'],B:['孤身入京','最後一塊令牌，領命的是少年自己。'],Cg:['放字旗','白旗入京，一本帳，勝過萬把刀。'],Cm:['孤峰之主','兵入京城，有人敬，有人怕，名冊仍待書寫。'],Cb:['魔宮易主','黑旗入了京，握著它的，換成了另一個人。'],D1:['刀下留人','一場假罪，沒能換走最後一個說真話的人。'],D2:['劫法場','白旗在刑場亮起，被放過的人，把三條命從刀下搶了回來。'],D3:['亡命天涯','帳本燒了，少年活著，卻背上了通緝。'],D4:['隱姓埋名','人還活著，名字，已經埋了。']};
 function ENDT(){return(ENDN[BR.end]||ENDN.B)[0]}
 function ENDL(){return(ENDN[BR.end]||ENDN.B)[1]}
+function p2EndScene(e,sa,t,dk){
+ const man=(x,y,sc,k)=>{g.fillStyle=dk;g.strokeStyle=dk;g.lineWidth=1.4*sc;g.beginPath();g.arc(x,y-(k==='kneel'?10:14)*sc,2.6*sc,0,TAU);g.fill();
+  if(k==='kneel'){g.fillRect(x-2.4*sc,y-7.5*sc,4.8*sc,6.5*sc);g.beginPath();g.moveTo(x-3*sc,y);g.lineTo(x+5*sc,y);g.stroke()}
+  else{g.fillRect(x-2.2*sc,y-11*sc,4.4*sc,9*sc);g.beginPath();g.moveTo(x-2*sc,y-2*sc);g.lineTo(x-3*sc,y+4*sc);g.moveTo(x+2*sc,y-2*sc);g.lineTo(x+3*sc,y+4*sc);g.stroke()}},
+  qing=(x,y,sc)=>{man(x,y,sc,'s');g.fillStyle='#7a1c14';g.beginPath();g.moveTo(x-2.4*sc,y-8*sc);g.lineTo(x+2.4*sc,y-8*sc);g.lineTo(x+5*sc,y+3*sc);g.lineTo(x-5*sc,y+3*sc);g.closePath();g.fill()};
+ if(e==='D1'){/* 午門：刀停頸邊，赦旨飛來 */
+  const lg=g.createLinearGradient(180,0,180,76);lg.addColorStop(0,'rgba(255,240,196,'+(.55+.15*Math.sin(T*2))+')');lg.addColorStop(1,'rgba(255,240,196,0)');g.fillStyle=lg;g.beginPath();g.moveTo(160,0);g.lineTo(200,0);g.lineTo(250,76);g.lineTo(110,76);g.fill();
+  g.fillStyle=dk;g.fillRect(116,32,128,44);g.beginPath();g.moveTo(98,36);g.quadraticCurveTo(180,2,262,36);g.lineTo(250,43);g.quadraticCurveTo(180,16,110,43);g.fill();g.fillRect(100,60,160,5);
+  g.fillStyle='#bfa57d';g.fillRect(0,65,360,11);g.fillStyle='rgba(120,96,64,.35)';for(let i=0;i<9;i++)g.fillRect(i*42+8,69,28,1);
+  g.fillStyle='#e8b84a';g.fillRect(146,44,8,12);g.fillRect(176,44,8,12);g.fillRect(206,44,8,12);
+  man(166,74,1.05,'kneel');qing(196,74,1.05);
+  man(148,72,1,'s');g.strokeStyle=dk;g.lineWidth=1.6;g.beginPath();g.moveTo(150,58);g.lineTo(160,50);g.lineTo(166,58);g.stroke();
+  g.strokeStyle='#eef2f4';g.lineWidth=1.4;g.beginPath();g.moveTo(160,50);g.lineTo(168,56);g.stroke();
+  const gl=.5+.5*Math.sin(T*6);g.fillStyle='rgba(255,255,255,'+(.4+.5*gl)+')';g.beginPath();g.arc(168,56,2+gl,0,TAU);g.fill();
+  const k=Math.min(1,t/3),ex=-24+(190-(-24))*k*k*(3-2*k),ey=20+Math.sin(T*4+ex*.05)*3+14*k;
+  g.strokeStyle='rgba(179,38,30,.8)';g.lineWidth=1.3;g.beginPath();g.moveTo(ex-18,ey+2);g.quadraticCurveTo(ex-9,ey+Math.sin(T*8)*4,ex,ey);g.stroke();
+  g.fillStyle='#f0d98a';g.strokeStyle=dk;g.lineWidth=.9;g.fillRect(ex,ey-5,18,10);g.strokeRect(ex,ey-5,18,10);g.fillStyle='#b3261e';g.fillRect(ex+8,ey-5,2,10);return 1}
+ if(e==='D2'){/* 劫法場：白旗成林，刑台倒戈 */
+  for(let i=0;i<9;i++){const x=14+i*42,h=40+(i%3)*8;g.fillStyle=dk;g.fillRect(x,76-h-8,2,h+8);g.fillStyle='#f6f2e6';g.strokeStyle=dk;g.lineWidth=1;g.beginPath();g.moveTo(x+2,76-h-6);g.quadraticCurveTo(x+16,76-h-6+Math.sin(T*3+i)*4,x+30,76-h-2+Math.sin(T*3+i+1)*4);g.quadraticCurveTo(x+16,76-h+8+Math.sin(T*3+i)*3,x+2,76-h+12);g.closePath();g.fill();g.stroke()}
+  for(const x of[24,60,96,252,288,324,340])man(x,76,.62,'s');
+  g.fillStyle='#4a3a2a';g.fillRect(126,58,108,18);g.strokeStyle=dk;g.lineWidth=1;g.strokeRect(126.5,58.5,107,17);g.beginPath();g.moveTo(144,58);g.lineTo(144,76);g.moveTo(180,58);g.lineTo(180,76);g.moveTo(216,58);g.lineTo(216,76);g.stroke();
+  g.lineWidth=1.8;g.beginPath();g.moveTo(134,58);g.lineTo(134,36);g.moveTo(226,58);g.lineTo(226,36);g.stroke();
+  g.strokeStyle='#cfd6da';g.lineWidth=2;g.beginPath();g.moveTo(190,57);g.lineTo(208,55);g.stroke();g.strokeStyle=dk;g.lineWidth=1.8;g.beginPath();g.moveTo(208,55);g.lineTo(214,54);g.stroke();
+  qing(158,58,1);man(174,58,1.1,'s');g.strokeStyle=dk;g.lineWidth=1.6;g.beginPath();g.moveTo(180,52);g.lineTo(192,30);g.stroke();
+  g.fillStyle='#f6f2e6';g.beginPath();g.moveTo(192,30);g.quadraticCurveTo(204,28+Math.sin(T*3)*3,214,32+Math.sin(T*3+1)*3);g.quadraticCurveTo(203,40,192,40);g.closePath();g.fill();g.stroke();return 1}
+ if(e==='D3'){/* 亡命天涯：城門在身後闔上 */
+  for(let i=0;i<14;i++){const sx=(i*53)%330+12,sy=(i*29)%34+4;g.fillStyle='rgba(244,234,208,'+(.45+.35*Math.sin(T*2+i))+')';g.fillRect(sx,sy,1.4,1.4)}
+  g.fillStyle='#0b0d12';g.fillRect(0,36,118,40);for(let i=0;i<8;i++)g.fillRect(i*16,31,10,6);g.beginPath();g.moveTo(34,36);g.lineTo(60,16);g.lineTo(86,36);g.fill();
+  const k=cl(t/4,0,1),gp=22*(1-k);g.fillStyle='#e8b84a';g.fillRect(49,52,22,24);g.fillStyle='#0b0d12';g.fillRect(49,52,(22-gp)/2,24);g.fillRect(60+gp/2,52,(22-gp)/2,24);
+  for(const x of[22,98]){g.fillStyle='rgba(255,170,60,'+(.7+.3*Math.sin(T*9+x))+')';g.beginPath();g.arc(x,46,2.2,0,TAU);g.fill()}
+  g.fillStyle='#0b0d12';g.beginPath();g.moveTo(96,76);g.lineTo(150,52);g.lineTo(360,52);g.lineTo(360,76);g.closePath();g.fill();
+  g.strokeStyle='rgba(240,232,208,.3)';g.lineWidth=1;g.setLineDash([4,6]);g.beginPath();g.moveTo(120,66);g.lineTo(360,60);g.stroke();g.setLineDash([]);
+  g.strokeStyle='#0b0d12';g.lineWidth=1.6;g.beginPath();g.moveTo(250,52);g.lineTo(250,30);g.stroke();g.fillStyle='#e9dcb6';g.fillRect(244,30,13,15);g.strokeStyle='rgba(60,40,30,.7)';g.lineWidth=.8;g.beginPath();g.moveTo(246,34);g.lineTo(255,34);g.moveTo(246,38);g.lineTo(255,38);g.moveTo(246,42);g.lineTo(252,42);g.stroke();
+  const fx=190+Math.sin(T*.6)*2;g.fillStyle='#050608';g.beginPath();g.arc(fx,48,3,0,TAU);g.fill();g.fillRect(fx-2,51,4,10);g.beginPath();g.moveTo(fx-6,48);g.lineTo(fx,42);g.lineTo(fx+6,48);g.fill();g.strokeStyle='#050608';g.lineWidth=1.5;g.beginPath();g.moveTo(fx-2,61);g.lineTo(fx-3,68);g.moveTo(fx+2,61);g.lineTo(fx+3,68);g.moveTo(fx+2,53);g.lineTo(fx+9,56);g.stroke();return 1}
+ if(e==='D4'){/* 隱姓埋名：爐火人家，桂花落 */
+  g.fillStyle=dk;g.fillRect(54,44,66,32);g.beginPath();g.moveTo(44,46);g.lineTo(87,24);g.lineTo(130,46);g.fill();g.fillRect(102,14,8,26);
+  for(let i=0;i<5;i++){const k=((T*.25+i*.2)%1);g.fillStyle='rgba(88,78,68,'+.38*(1-k)+')';g.beginPath();g.arc(106+Math.sin(T+i)*3+k*12,12-k*24,3+k*6,0,TAU);g.fill()}
+  g.fillStyle='#e8b84a';g.fillRect(72,52,16,12);g.fillStyle=dk;g.beginPath();g.arc(80,58,2.4,0,TAU);g.fill();g.fillRect(78.8,59,2.4,5);
+  g.fillStyle=dk;g.fillRect(142,66,22,4);g.beginPath();g.moveTo(138,66);g.lineTo(168,66);g.lineTo(162,62);g.lineTo(142,62);g.closePath();g.fill();g.fillRect(148,70,10,6);
+  for(let i=0;i<5;i++){const kk=((T*.9+i*.21)%1);g.globalAlpha=sa*(1-kk);g.fillStyle='#ffcf70';g.beginPath();g.arc(152+Math.sin(T*5+i*3)*6+i,62-kk*18,1.2,0,TAU);g.fill()}g.globalAlpha=sa;
+  g.fillStyle=dk;g.fillRect(268,46,5,30);const cs=[[270,34,18],[256,43,13],[284,43,13],[270,24,11]];g.fillStyle='rgba(60,50,26,.9)';cs.forEach(c=>{g.beginPath();g.arc(c[0],c[1],c[2],0,TAU);g.fill()});
+  g.fillStyle='#d9a93a';for(let i=0;i<12;i++){const px=250+((i*37+T*9)%46),py=((i*23+T*14)%70);g.beginPath();g.arc(px-16+(i*5%20),py,1.6,0,TAU);g.fill()}return 1}
+ return 0}
 function p2EndScreen(){
  const t=endT,e=BR.end,fa=(a,d)=>cl((t-a)/(d||.6),0,1),PX=60,PY=20,PW=W-120,PH=H-40;
  g.save();
@@ -6712,25 +6756,7 @@ function p2EndScreen(){
  else{g.fillStyle='rgba(255,255,255,.3)';g.beginPath();g.arc(286,22,13,0,TAU);g.fill()}
  g.fillStyle=dk;g.globalAlpha=sa*.22;g.beginPath();g.moveTo(0,56);g.quadraticCurveTo(60,28,120,52);g.quadraticCurveTo(190,26,250,54);g.quadraticCurveTo(310,34,360,52);g.lineTo(360,76);g.lineTo(0,76);g.fill();g.globalAlpha=sa;
  g.globalAlpha=sa*.45;g.beginPath();g.moveTo(0,64);g.quadraticCurveTo(90,50,170,64);g.quadraticCurveTo(260,50,360,62);g.lineTo(360,76);g.lineTo(0,76);g.fill();g.globalAlpha=sa;
- if(e==='D1'){/* 午門＋天光 */
-  const lg=g.createLinearGradient(180,0,180,76);lg.addColorStop(0,'rgba(255,240,196,'+(.55+.15*Math.sin(T*2))+')');lg.addColorStop(1,'rgba(255,240,196,0)');g.fillStyle=lg;g.beginPath();g.moveTo(160,0);g.lineTo(200,0);g.lineTo(236,76);g.lineTo(124,76);g.fill();
-  g.fillStyle=dk;g.fillRect(116,34,128,42);g.beginPath();g.moveTo(98,38);g.quadraticCurveTo(180,4,262,38);g.lineTo(250,45);g.quadraticCurveTo(180,18,110,45);g.fill();g.fillRect(100,60,160,16);
-  g.fillStyle='#e8b84a';g.fillRect(146,46,8,12);g.fillRect(176,46,8,12);g.fillRect(206,46,8,12);
-  g.fillStyle=dk;g.beginPath();g.arc(180,66,3,0,TAU);g.fill();g.fillRect(179,68,2,8)}
- else if(e==='D2'){/* 白旗成林 */
-  for(let i=0;i<8;i++){const x=22+i*44,h=34+(i%3)*8;g.fillStyle=dk;g.fillRect(x,76-h-8,2,h+8);g.fillStyle='#f6f2e6';g.strokeStyle=dk;g.lineWidth=1;g.beginPath();g.moveTo(x+2,76-h-6);g.quadraticCurveTo(x+16,76-h-6+Math.sin(T*3+i)*4,x+30,76-h-2+Math.sin(T*3+i+1)*4);g.quadraticCurveTo(x+16,76-h+8+Math.sin(T*3+i)*3,x+2,76-h+12);g.closePath();g.fill();g.stroke()}
-  g.fillStyle=dk;g.beginPath();g.arc(180,66,3,0,TAU);g.fill();g.fillRect(179,68,2,8)}
- else if(e==='D3'){/* 夜路孤行 */
-  g.fillStyle='#0b0d12';g.beginPath();g.moveTo(150,76);g.lineTo(176,42);g.lineTo(184,42);g.lineTo(210,76);g.fill();
-  g.strokeStyle='rgba(240,232,208,.35)';g.lineWidth=1;g.setLineDash([4,5]);g.beginPath();g.moveTo(180,76);g.lineTo(180,42);g.stroke();g.setLineDash([]);
-  const fx=180+Math.sin(T*.6)*3,fy=60;g.fillStyle='#050608';g.beginPath();g.arc(fx,fy-9,3,0,TAU);g.fill();g.fillRect(fx-2,fy-6,4,10);g.beginPath();g.moveTo(fx-6,fy-10);g.lineTo(fx,fy-15);g.lineTo(fx+6,fy-10);g.fill();
-  g.strokeStyle='#050608';g.lineWidth=1.5;g.beginPath();g.moveTo(fx-2,fy+4);g.lineTo(fx-3,fy+12);g.moveTo(fx+2,fy+4);g.lineTo(fx+3,fy+12);g.stroke()}
- else if(e==='D4'){/* 小鎮桂樹 */
-  g.fillStyle=dk;g.fillRect(70,46,56,30);g.beginPath();g.moveTo(60,48);g.lineTo(98,26);g.lineTo(136,48);g.fill();g.fillStyle='#e8b84a';g.fillRect(90,54,9,10);
-  g.fillRect(258,48,5,28);
-  const cs=[[260,36,18],[246,44,13],[274,44,13],[260,26,11]];g.fillStyle='rgba(60,50,26,.9)';cs.forEach(c=>{g.beginPath();g.arc(c[0],c[1],c[2],0,TAU);g.fill()});
-  g.fillStyle='#d9a93a';for(let i=0;i<10;i++){const px=(250+((i*37+T*9)%46)),py=((i*23+T*14)%70);g.beginPath();g.arc(px-16+(i*5%20),py,1.6,0,TAU);g.fill()}}
- else{g.fillStyle=dk;g.beginPath();g.arc(180,64,3,0,TAU);g.fill();g.fillRect(179,66,2,10)}
+ if(!p2EndScene(e,sa,t,dk)){g.fillStyle=dk;g.beginPath();g.arc(180,64,3,0,TAU);g.fill();g.fillRect(179,66,2,10)}
  g.restore();
  g.strokeStyle='#2a2420';g.lineWidth=1.2;g.globalAlpha=sa;g.strokeRect(sx+.5,sy+.5,359,75);g.globalAlpha=1;
  /* 文字 */
@@ -6740,6 +6766,74 @@ function p2EndScreen(){
  tx(ENDL(),W/2,PY+298,16,'#3a342a',fa(2.0));
  tx('銀兩 '+coin+'　得分 '+score+'　最高 '+best,W/2,PY+322,14,'#5a5246',fa(2.3));
  if(t>2.4)tx('點擊畫面或按 J 再戰',W/2,PY+PH-18,20,'#7a1c14',.6+.4*Math.sin(T*4));
+ g.restore();
+}
+
+function p1EndScene(e){
+ const ga=g.globalAlpha,dk='#1c1814',W0=360,H0=76,sm=(x,y,r,a)=>{g.fillStyle='rgba(88,78,68,'+a+')';g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+ const SK={A:['#f4e0b0','#c99c6a'],B:['#454a60','#171a24'],Cg:['#e9e2cc','#a89a7c'],Cm:['#d9cdb4','#8a7a62'],Cb:['#4a2a2e','#160e12']}[e]||['#d2c8b2','#6f6458'];
+ const sg=g.createLinearGradient(0,0,0,H0);sg.addColorStop(0,SK[0]);sg.addColorStop(1,SK[1]);g.fillStyle=sg;g.fillRect(0,0,W0,H0);
+ if(e==='B'||e==='Cb'){g.fillStyle=e==='B'?'#f4ead0':'#b3261e';g.beginPath();g.arc(292,20,e==='B'?10:12,0,TAU);g.fill()}
+ else{g.fillStyle='rgba(255,246,218,.35)';g.beginPath();g.arc(286,30,22,0,TAU);g.fill();g.fillStyle='rgba(255,246,218,.9)';g.beginPath();g.arc(286,30,12,0,TAU);g.fill()}
+ g.fillStyle=dk;g.globalAlpha=ga*.2;g.beginPath();g.moveTo(0,52);g.quadraticCurveTo(50,22,110,48);g.quadraticCurveTo(180,18,250,50);g.quadraticCurveTo(310,30,360,48);g.lineTo(360,76);g.lineTo(0,76);g.fill();
+ g.globalAlpha=ga*.42;g.beginPath();g.moveTo(0,62);g.quadraticCurveTo(90,48,170,62);g.quadraticCurveTo(260,48,360,60);g.lineTo(360,76);g.lineTo(0,76);g.fill();g.globalAlpha=ga;
+ const man=(x,y,sc,back)=>{g.fillStyle=dk;g.strokeStyle=dk;g.lineWidth=1.4*sc;g.beginPath();g.arc(x,y-14*sc,2.6*sc,0,TAU);g.fill();g.fillRect(x-2.2*sc,y-11*sc,4.4*sc,9*sc);g.beginPath();g.moveTo(x-2*sc,y-2*sc);g.lineTo(x-3*sc,y+4*sc);g.moveTo(x+2*sc,y-2*sc);g.lineTo(x+3*sc,y+4*sc);g.stroke();if(back){g.beginPath();g.moveTo(x-3*sc,y-3*sc);g.lineTo(x+4*sc,y-15*sc);g.stroke()}};
+ if(e==='A'){/* 熔爐成鋤：爐火、青煙、鋤頭鍋具 */
+  g.fillStyle=dk;g.fillRect(52,40,78,36);g.beginPath();g.moveTo(42,43);g.lineTo(91,21);g.lineTo(140,43);g.closePath();g.fill();g.fillRect(112,12,10,28);
+  for(let i=0;i<5;i++){const k=((T*.28+i*.2)%1);sm(117+Math.sin(T+i)*4+k*14,14-k*30,3+k*7,.38*(1-k))}
+  const fl=.85+.15*Math.sin(T*9);const gr=g.createRadialGradient(88,62,2,88,62,38);gr.addColorStop(0,'rgba(255,190,90,'+.42*fl+')');gr.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gr;g.fillRect(40,28,100,48);
+  g.fillStyle='rgb(255,'+(150+Math.sin(T*8)*30|0)+',60)';g.fillRect(80,52,16,24);g.fillStyle='#ffe29a';g.fillRect(84,60,8,16);
+  for(let i=0;i<7;i++){const k=((T*.5+i*.14)%1);g.globalAlpha=ga*(1-k);g.fillStyle='#ffcf70';g.beginPath();g.arc(88+Math.sin(T*3+i*2)*9+i*1.5,52-k*34,1.2,0,TAU);g.fill()}g.globalAlpha=ga;
+  g.strokeStyle=dk;g.lineWidth=2;for(let i=0;i<3;i++){const x=202+i*17;g.beginPath();g.moveTo(x,76);g.lineTo(x+3,40);g.stroke();g.fillStyle=dk;g.fillRect(x-4,37,11,5)}
+  g.fillStyle=dk;g.beginPath();g.ellipse(262,69,10,6,0,0,TAU);g.fill();g.fillRect(252,63,20,3);
+  man(168,72,1,1)}
+ else if(e==='B'){/* 孤身入京：夜路、遠城、一個人 */
+  g.fillStyle='#0b0d12';g.fillRect(224,40,100,36);for(let i=0;i<8;i++)g.fillRect(224+i*13,36,8,6);g.fillRect(262,22,24,20);g.beginPath();g.moveTo(258,24);g.lineTo(274,12);g.lineTo(290,24);g.fill();
+  g.fillStyle='#e8b84a';for(const x of[240,274,308]){g.fillRect(x,52,3,5)}g.fillRect(272,30,4,6);
+  g.fillStyle='#0b0d12';g.beginPath();g.moveTo(130,76);g.lineTo(178,52);g.lineTo(190,52);g.lineTo(246,76);g.fill();
+  g.strokeStyle='rgba(240,232,208,.3)';g.lineWidth=1;g.setLineDash([4,5]);g.beginPath();g.moveTo(186,76);g.lineTo(184,52);g.stroke();g.setLineDash([]);
+  const fx=170+Math.sin(T*.5)*2;g.fillStyle='#050608';g.beginPath();g.arc(fx,52,2.8,0,TAU);g.fill();g.fillRect(fx-2,55,4,10);g.beginPath();g.moveTo(fx-6,52);g.lineTo(fx,46);g.lineTo(fx+6,52);g.fill()}
+ else if(e==='Cg'){/* 放字旗：白旗成列，通向城門 */
+  for(let i=0;i<7;i++){const x=24+i*46,h=30+(i%3)*8;g.fillStyle=dk;g.fillRect(x,76-h-8,2,h+8);g.fillStyle='#f6f2e6';g.strokeStyle=dk;g.lineWidth=1;g.beginPath();g.moveTo(x+2,76-h-6);g.quadraticCurveTo(x+16,76-h-6+Math.sin(T*3+i)*4,x+30,76-h-2+Math.sin(T*3+i+1)*4);g.quadraticCurveTo(x+16,76-h+8+Math.sin(T*3+i)*3,x+2,76-h+12);g.closePath();g.fill();g.stroke()}
+  man(180,72,1,1)}
+ else if(e==='Cm'){/* 孤峰之主：絕巔一人，旗在風裡 */
+  g.fillStyle=dk;g.beginPath();g.moveTo(110,76);g.lineTo(168,18);g.lineTo(178,24);g.lineTo(230,76);g.closePath();g.fill();
+  g.strokeStyle=dk;g.lineWidth=1.6;g.beginPath();g.moveTo(170,18);g.lineTo(170,3);g.stroke();g.fillStyle='#b3261e';g.beginPath();g.moveTo(170,4);g.quadraticCurveTo(182,3+Math.sin(T*3)*2,192,6+Math.sin(T*3+1)*2);g.lineTo(170,12);g.closePath();g.fill();
+  man(172,20,.6,0)}
+ else if(e==='Cb'){/* 魔宮易主：黑旗入城，血月 */
+  g.fillStyle='#0a0709';g.fillRect(120,38,120,38);g.beginPath();g.moveTo(108,42);g.quadraticCurveTo(180,10,252,42);g.lineTo(240,48);g.quadraticCurveTo(180,24,132,48);g.fill();
+  for(let i=0;i<3;i++){const x=134+i*38;g.strokeStyle='#0a0709';g.lineWidth=1.6;g.beginPath();g.moveTo(x,38);g.lineTo(x,14);g.stroke();g.fillStyle='#000';g.beginPath();g.moveTo(x,15);g.quadraticCurveTo(x+12,14+Math.sin(T*3+i)*2,x+22,18+Math.sin(T*3+i+1)*2);g.lineTo(x,26);g.closePath();g.fill()}
+  g.fillStyle='#e8b84a';g.fillRect(176,52,8,10)}
+ else{man(180,72,1,1)}
+}
+
+function p1EndScreen(){
+ const t=endT,e=BR.end,fa=(a,d)=>cl((t-a)/(d||.6),0,1),PX=60,PY=20,PW=W-120,PH=H-40;
+ g.save();
+ /* 卷面 */
+ g.globalAlpha=fa(0,.45);
+ g.fillStyle='rgba(244,236,214,.94)';g.fillRect(PX,PY,PW,PH);
+ const gr=g.createRadialGradient(W/2,PY+60,10,W/2,PY+60,380);gr.addColorStop(0,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(150,110,60,.16)');g.fillStyle=gr;g.fillRect(PX,PY,PW,PH);
+ g.strokeStyle='#2a2420';g.lineWidth=2;g.strokeRect(PX+.5,PY+.5,PW-1,PH-1);
+ g.strokeStyle='rgba(179,38,30,.6)';g.lineWidth=1;g.strokeRect(PX+7.5,PY+7.5,PW-15,PH-15);
+ g.fillStyle='#b3261e';for(const[cx,cy]of[[PX+7,PY+7],[PX+PW-7,PY+7],[PX+7,PY+PH-7],[PX+PW-7,PY+PH-7]]){g.beginPath();g.moveTo(cx,cy-4);g.lineTo(cx+4,cy);g.lineTo(cx,cy+4);g.lineTo(cx-4,cy);g.closePath();g.fill()}
+ g.globalAlpha=1;
+ tx('第一部　終',W/2,PY+30,15,'#7a1c14',fa(.2));
+ /* 標題 + 印章 */
+ tx(ENDT(),W/2,PY+78,60,'#b3261e',fa(.35,.5));
+ if(t>.8){const k=cl((t-.8)/.35,0,1),sc=1+(1-k)*1.6;g.save();g.translate(W/2+150,PY+98);g.rotate(-.12);g.scale(sc,sc);g.globalAlpha=k;g.fillStyle='#b3261e';g.fillRect(-22,-14,44,28);g.fillStyle='#f4ecd6';g.font='bold 16px KaiTi,STKaiti,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('結局',0,1);g.restore()}
+ /* 小景 */
+ const sx=PX+(PW-360)/2,sy=PY+112,sa=fa(.7,.6);
+ g.save();g.globalAlpha=sa;g.translate(sx,sy);g.beginPath();g.rect(0,0,360,76);g.clip();p1EndScene(e);g.restore();
+ g.strokeStyle='#2a2420';g.lineWidth=1.2;g.globalAlpha=sa;g.strokeRect(sx+.5,sy+.5,359,75);g.globalAlpha=1;
+ /* 文字 */
+ tx(CH?NLVC()+'關過盡，'+HNAME()+'仍穩穩站在絕巔。':NLVC()+'關過盡，墨影劍客的劍仍在鞘中。',W/2,PY+212,19,'#3a342a',fa(1.0));
+ tx(winLine(),W/2,PY+236,19,'#3a342a',fa(1.35));
+ tx(winCnt(),W/2,PY+258,15,'#7a1c14',fa(1.7));
+ tx(ENDL(),W/2,PY+280,16,'#3a342a',fa(2.0));
+ if(BR.love!==undefined)tx(BR.love===2?'落款處，並排寫著兩個名字：'+(CH?HNAME():'墨影')+'，與青兒。':BR.love===1?'落款處沒有名字，只有一個小小的銅鈴印。':'落款處空著，只有一道被雨水暈開的墨痕。',W/2,PY+304,15,'#5a3a3a',fa(2.3));
+ tx('銀兩 '+coin+'　得分 '+score+'　最高 '+best,W/2,PY+326,13,'#5a5246',fa(2.6));
+ if(t>2.8)tx('點擊畫面或按 J 再戰',W/2,PY+PH-16,20,'#7a1c14',.6+.4*Math.sin(T*4));
  g.restore();
 }
 
@@ -7821,14 +7915,14 @@ registerPart(2,{name:'入朝篇',levels:[{name:'京郊驛道',tag:'驛',yd:1,len
 {name:'午門',tag:'午',len:4200,tint:'#e2c9a0',w:'spore',wc:'rgba(255,150,90,.5)',sc:17,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'大內總管',vis:'official',hp:520,sc:1.3,dmx:1.5,ab:['combo','blink','wave','fan'],mn:['n'],sh:'午門之前，豈容你們放肆！'}},
 {name:'金鑾殿前',tag:'殿',len:4400,tint:'#e6c98e',w:'spore',wc:'rgba(255,150,90,.5)',sc:15,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'廠公護衛長',vis:'official',hp:650,sc:1.3,dmx:1.55,ab:['combo','blink','wave','fan'],mn:['n'],sh:'廠公之前，任何人不得越過！'}},
 {name:'司禮監',tag:'監',len:4800,tint:'#d9b98a',w:'spore',wc:'rgba(255,150,90,.5)',sc:17,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'廠公',vis:'official',hp:1200,sc:1.3,dmx:1.7,ab:['combo','blink','wave','fan'],mn:['n'],sh:'咱家執掌天下三十年，豈會敗給你們？'}});Object.assign(c.dlg,{
-8:{intro:[['旁白','御花園內，桂花落了一地，禁軍列陣如牆。統領拄刀立在石橋中央。'],['禁軍統領','末將職責所在，不問是非。廠公有令，擅入宮禁者，殺無赦。'],['青衣女子','統領可知，你守的宮牆內，每年有多少人因一筆假帳而死？'],['禁軍統領','……軍令如山。'],['旁白','統領身後，一名副統領按刀而立，始終一言不發，只盯著青兒懷裡的帳冊。'],['墨影劍客','那就讓我打破這座山。']],boss:[['禁軍統領','列陣！']],end:[['旁白','統領單膝跪地，刀插入土中。'],['禁軍統領','末將輸了。宮門的鑰匙，在那棵桂樹下。'],['墨影劍客','你不攔我們？'],['禁軍統領','末將只守宮牆，不守奸臣。'],['旁白','副統領默默收刀退到一旁，沒有看統領，也沒有看少年，只最後瞥了一眼那本帳冊，轉身往宮裡去了。']]},
+8:{intro:[['旁白','御花園內，桂花落了一地，禁軍列陣如牆。統領拄刀立在石橋中央。'],['禁軍統領','末將職責所在，不問是非。廠公有令，擅入宮禁者，殺無赦。'],['青衣女子','統領可知，你守的宮牆內，每年有多少人因一筆假帳而死？'],['禁軍統領','……軍令如山。'],['旁白','統領身後，一名副統領按刀而立，始終一言不發，只盯著青兒懷裡的帳冊。'],['墨影劍客','那就讓我打破這座山。']],boss:[['禁軍統領','列陣！']],end:[['旁白','統領單膝跪地，刀插入土中。'],['禁軍統領','末將輸了。宮門的鑰匙，在那棵桂樹下。'],['墨影劍客','你不攔我們？'],['禁軍統領','末將只守宮牆，不守奸臣。'],['旁白','副統領默默收刀。他沒看統領，也沒看少年，目光只在帳冊上停了一息，像在確認什麼，然後轉身往宮裡去了。'],['禁軍統領','……他今晚若再回來，你便當他是外人。']]},
 9:{intro:[['旁白','午門前，文武百官分列兩側，無人敢出聲。大內總管尖聲宣讀聖旨。'],['大內總管','奉旨：逆賊闖宮，格殺勿論！百官誰敢包庇，同罪！'],['旁白','百官低頭，唯有一位白髮老儒顫巍巍走出隊列。'],['清流領袖','老夫有本要奏！戶部侍郎篡改稅帳，每一筆，皆有真帳為證！'],['大內總管','大膽！給咱家拿下！'],['墨影劍客','要拿他，先過我這關。']],boss:[['大內總管','反了反了！']],end:[['旁白','總管倒在午門前，聖旨散落一地。百官怔怔望著，不知是誰先跪了下去，隨後，百官紛紛向清流領袖行禮。'],['清流領袖','今日之後，朝堂不會再一樣了。'],['青衣女子','還剩最後一個人。']]},
 10:{intro:[['旁白','金鑾殿前，四名黑衣高手肅立如鐵。護衛長手按劍柄，目光如冰。'],['廠公護衛長','廠公在殿內等你。勝過我們四人，才有資格見他。'],['墨影劍客','一個一個，還是一起上？'],['廠公護衛長','一起。']],boss:[['廠公護衛長','四人合擊！']],end:[['旁白','四名高手相繼倒下，殿門在風中緩緩洞開。'],['青衣女子','帳本在我這裡。無論結局如何，我陪你進去。']]},
-11:{intro:[['旁白','司禮監深處，燈火通明。廠公端坐簾後，把玩著一枚玉扳指。'],['廠公','來了。咱家等你們很久了。'],['青衣女子','我父親的名字，在你的朱筆下。'],['廠公','哦？你是那個帳房的女兒。咱家記得他，寫得一手好字，可惜不肯改帳。'],['墨影劍客','你的帳，今日清算。'],['廠公','憑你？咱家執掌天下三十年，豈會敗給一個江湖人？']],boss:[['廠公','來人！']],end:[['旁白','廠公倒在朱筆與帳冊之間，玉扳指滾落階前，碎成兩半。'],['廠公','咱家……不過是……這朝廷養出來的一條狗……'],['墨影劍客','誰養的？說！'],['廠公','咱家……不會說……說了……你們，活不過今夜……'],['旁白','帳冊最末一頁，蓋著半枚被朱筆塗去的印。少年當它是廠公的私印，沒有多想。'],['旁白','廠公閉上眼的那一刻，簾外傳來腳步聲，清流領袖與禁軍統領，帶著百官趕到。'],['旁白','禁軍統領的目光，在帳冊與屍身之間停了一瞬。那目光裡，沒有半分驚訝。少年心頭一沉，卻抓不住是哪裡不對。']]}
+11:{intro:[['旁白','司禮監深處，燈火通明。廠公端坐簾後，把玩著一枚玉扳指。'],['廠公','來了。咱家等你們很久了。'],['青衣女子','我父親的名字，在你的朱筆下。'],['廠公','哦？你是那個帳房的女兒。咱家記得他，寫得一手好字，可惜不肯改帳。'],['墨影劍客','你的帳，今日清算。'],['廠公','憑你？咱家執掌天下三十年，豈會敗給一個江湖人？']],boss:[['廠公','來人！']],end:[['旁白','廠公倒在朱筆與帳冊之間，玉扳指滾落階前，碎成兩半。'],['廠公','咱家……不過是……這朝廷養出來的一條狗……'],['墨影劍客','誰養的？說！'],['廠公','咱家……不會說……說了……你們，活不過今夜……'],['旁白','帳冊最末一頁，蓋著半枚被朱筆塗去的印。少年當它是廠公的私印，沒有多想。'],['旁白','廠公閉上眼的那一刻，簾外傳來腳步聲，清流領袖與禁軍趕到。'],['旁白','禁軍副統領的目光，在帳冊與屍身之間停了一瞬。那目光裡，沒有半分驚訝。少年心頭一沉，卻抓不住是哪裡不對。']]}
 });{const d=c.dlg[11],raw=JSON.stringify(d.end);window.NM8=()=>'禁軍副統領';const _ll=loadLevel;loadLevel=function(){if(PART===2)d.end=JSON.parse(raw.split('禁軍統領').join(NM8()));return _ll.apply(this,arguments)}}c.gch[11]=()=>({t:'宦官的下場',a:'廠公臨終不吐一字。罪證在手，百官在側，朝廷該如何收場？',o:[
  {t:'把罪證交給朝廷，依法審判',f:()=>{let p1=null;try{p1=JSON.parse(localStorage.getItem('inkP1')||'null')}catch(e){}const sp1=(p1&&p1.sp)||[],N1=sp1.filter(v=>v===1||v===3).length,fn=[];for(let i=0;i<22&&fn.length<4;i++)if((sp1[i]===1||sp1[i]===3)&&i!==17&&CHAPTERS[1].ally[i])fn.push(CHAPTERS[1].ally[i].n);const ok=N1+SPN()>=14&&!(p1&&p1.end==='B');BR.spOK=N1+SPN()>=14;BR.end=ok?'D2':'D1';const A=[['旁白','少年把帳本與名單'+(SPARED[9]===1?'、大內總管獻上的宮中名冊':'')+'呈上，青兒親手翻開父親那一頁。清流領袖以三十年清名擔保，三司會審，一個不漏。'],[NM8(),'帳本事關重大，今夜由末將率禁軍看守，送刑部封存。'],['旁白','少年握著帳本，想起那一瞬毫無驚訝的目光，遲遲沒有鬆手。'],['清流領袖','你若連朝廷法度都不信，這案子，就只剩刀能審了。老夫以三十年清名擔保。'],['旁白','少年終於鬆手。他解下劍，交到'+NM8()+'手中：「廠公是我殺的，這罪我認。帳，請諸位審。」'],['旁白','當夜，禁軍看守封存的刑部走了水。帳本、名單、口供，燒得只剩一地灰。'],['旁白','罪名早已擬好，只等廠公一死。天亮時，一道懿旨自慈寧宮傳出：墨影劍客勾結魔宮餘孽，弒殺朝廷重臣，謀逆作亂；青衣女子為其同黨；清流領袖結黨包庇，一併收押。'],['青衣女子','真的那本……被人燒了。他們早就等在這裡。'],['清流領袖','老夫查了三十年的案，到頭來，審的是自己。'],['旁白','三日後，午門。監斬的是當朝國舅，太后的親兄。帳冊上被朱筆塗去的那半枚印，正是他府上的。外戚諸府的老爺們，在棚下看熱鬧。']];const B=ok?[['旁白','鼓聲未落，人群裡忽然揚起一面白旗。被放過的人，一個接一個從人群裡走了出來：'+(fn.length?fn.join('、')+'……':'酒仙、老匠……')+'。'],['旁白','刑場大亂。刀落下前一瞬，少年、青兒、清流領袖，被人從斷頭台上拖了下來。'],['清流領袖','老夫斷了三十年的案，今日才知道，天下還有人，肯為「公道」二字拔刀。'],['青衣女子','走！人還在，帳，就還有人記得！'],['旁白','一行人在被放過的人護送下，連夜出了京。懸賞告示貼滿了城門，可京城裡，國舅的臉色，一夜比一夜難看。'],['墨影劍客','廠公只是條狗。牽繩的人，總有一天要露面。']]:[['墨影劍客','廠公說得對……他只是條狗。'],['旁白','鼓聲三響，劊子手高舉鬼頭刀。台下沒有白旗，沒有一個人出聲。'],['旁白','刀懸在半空。監斬台上，國舅緩緩抬起了手。']];return{tx:ok?'劫法場':'午門問斬',l:A.concat(B)}}},
  {t:'帶青兒連夜出京，隱姓埋名',f:()=>{BR.end='D4';return{tx:'隱姓埋名',l:[['旁白','百官散去後，少年在殿中站了很久。廠公臨終那句「活不過今夜」，一直在耳邊轉。'],['旁白','少年想起'+NM8()+'那一瞬毫無驚訝的目光：狗死了，牽繩的人，卻一點也不意外。'],['旁白','少年先去找清流領袖，勸他帶著帳本，連夜一同出京。'],['清流領袖','老夫查了三十年，三十年清名，不信這朝廷敢動。帳本是證物，離了朝堂，就成了贓物，只能留在老夫手裡。'],['墨影劍客','廠公說，活不過今夜。那不是氣話。'],['清流領袖','老夫若走，這案子就沒人審了。你帶青兒走，不必管老夫。'],['旁白','少年勸不動，只得把帳本留下。他回頭對青兒說：「人，跟我走，今夜就走。」'],['青衣女子','可是清流大人他們……'],['墨影劍客','他不肯走，我們不能陪他賭。我信不過這座宮。'],['旁白','二人換上粗布衣裳，混在出城的流民裡，連夜出了京。'],['旁白','三日後，身後傳來消息：刑部失火，帳本無存。又過數日，城門貼出告示，清流領袖及其同黨，問斬午門；墨影劍客與青衣女子，畫影圖形，通緝天下。'],['青衣女子','要是我們留下……'],['墨影劍客','留下，這張告示上，就是三個人的名字，而且，都在刑場上。'],['旁白','南方一座小鎮，多了一對教書與打鐵的外鄉人。沒有人知道，那位沉默的鐵匠，曾是名動江湖的墨影劍客。'],['旁白','兵器埋在後院的桂花樹下。有人問起來歷，只說是路過的逃難人。江湖再無那個名字，可京城裡，有人夜夜睡不安穩。']]}}},
- {t:'交出證據，轉身離去',f:()=>{BR.end='D3';return{tx:'亡命天涯',l:[['旁白','少年把帳本交給青兒與清流領袖。他想起'+NM8()+'那一瞬毫無驚訝的目光，始終放不下心。'],['墨影劍客','這座宮不對勁。帳本別留在宮裡，跟我走。'],['清流領袖','老夫一走，這案子就成了畏罪潛逃。查了三十年，老夫要親眼看它過堂。'],['青衣女子','我爹的帳，我得看它審完。你先走，我隨後就到。'],['旁白','少年勸了兩次，兩人都不肯動。他終究沒有硬拉她，一個人走出了宮門。'],['旁白','少年連夜出了京。三日後，身後傳來消息：刑部失火，帳本無存。'],['旁白','又過數日，城門貼出告示：墨影劍客勾結魔宮餘孽，弒殺重臣，謀逆作亂；青衣女子、清流領袖同黨，已於午門問斬。'],['墨影劍客','……我該把她扛在肩上帶走的。'],['旁白','少年活了下來，背上多了一道通緝，與兩條無法歸還的人命。城外的大道上，風很冷。']]}}}
+ {t:'交出證據，轉身離去',f:()=>{BR.end='D3';return{tx:'亡命天涯',l:[['旁白','少年把帳本交給青兒與清流領袖。他想起'+NM8()+'那一瞬毫無驚訝的目光，始終放不下心。'],['墨影劍客','這座宮不對勁。帳本別留在宮裡，跟我走。'],['清流領袖','老夫一走，這案子就成了畏罪潛逃。查了三十年，老夫要親眼看它過堂。'],['青衣女子','我爹的帳，我得看它審完。你先走，我隨後就到。'],['旁白','少年勸了兩次，兩人都不肯動。他終究沒有硬拉她，一個人走出了宮門。'],['旁白','少年連夜出了京。三日後，身後傳來消息：刑部失火，帳本無存。'],['旁白','又過數日，城門貼出告示：墨影劍客勾結魔宮餘孽，弒殺重臣，謀逆作亂；青衣女子、清流領袖同黨，已定斬刑，擇日問斬。'],['墨影劍客','……我該把她扛在肩上帶走的。'],['旁白','少年活了下來，背上多了一道通緝，與兩條無法歸還的人命。城外的大道上，風很冷。']]}}}
 ]})}
 
 window.toPart2=function(){try{localStorage.setItem('inkP1',JSON.stringify({sp:SPARED.slice(),end:BR.end}))}catch(e){}
@@ -11695,7 +11789,7 @@ const drawLzGate=()=>{const x0=LEN-250;if(cam+W<x0-40||cam>x0+260)return;
 <script>
 /* ===== 第二章→第三章：生死問答。全對才能活；答錯一次即死（回到第 12 關重來），所有結局一律無容錯 ===== */
 (function(){
-const nm=()=>window.NM8?window.NM8():'禁軍統領';
+const nm=()=>window.NM8?window.NM8():'禁軍副統領';
 const BANK=[
 {q:'廠公死前，帳冊最末一頁上蓋著什麼？',a:'半枚被朱筆塗去的印',w:['廠公的親筆簽名','皇上的玉璽','一個血手印']},
 {q:'廠公臨終前，說自己不過是朝廷養出來的什麼？',a:'一條狗',w:['一把刀','一枚棋子','一個替死鬼']},
@@ -11868,7 +11962,7 @@ function c4(){let i=0;const R=[
   el(p,'皇上問你想要什麼賞賜。你說，帳冊上被改過的每一筆稅，請還給百姓。皇上點頭：「稅，朕還。可你殺過廠公，罪能赦，京城卻留不得你。」',TB);
   el(p,'——第三章　尋龍篇　完','font-size:15px;color:#7a1c14;margin:6px 0 10px');
   btn(p,'　尾　聲　',ep)};
- const EP={D1:'午門的鼓聲再響起時，落下的已是別人的頭。你走出午門，沒有回頭。那一年秋天，京城的稅，減了一成。',D2:'白旗下的人們在城門口等你。他們沒有多問，只遞給你一碗熱酒。那一年，帳上被改過的每一筆稅，都一一還給了百姓。',D3:'通緝告示一張張被揭下。你走在城外的大道上，行囊裡多了一道皇上親筆的赦令。往後的路，再沒有人攔你。',D4:'你回到南方的小鎮，繼續打鐵。桂花樹下的兵器，再也不用挖出來了。偶爾有人問起京城的事，你只笑笑，把鐵錘高高舉起。',D0:'你走出皇城，沒有回頭。帳上的每一筆，終於有人去還；而你的名字，從此不在任何一本冊子上。'};
+ const EP={D1:'午門的鼓聲再響起時，落下的已是別人的頭。那一年秋天，京城的稅，減了一成，沒有人記得，是誰先開的口。',D2:'白旗下的人們在城門口等你。他們沒有多問，只遞給你一碗熱酒。那一年，帳上被改過的每一筆稅，都一一還給了百姓。',D3:'通緝告示一張張被揭下。你走在城外的大道上，行囊裡多了一道皇上親筆的赦令。往後的路，再沒有人攔你。',D4:'你回到南方的小鎮，繼續打鐵。桂花樹下的兵器，再也不用挖出來了。偶爾有人問起京城的事，你只笑笑，把燒紅的鐵放進水裡。滋的一聲，什麼都沒說。',D0:'你走出皇城，沒有回頭。帳上的每一筆，終於有人去還；而你的名字，從此不在任何一本冊子上。'};
  const ep=()=>{const p=ov();scene(p,'#f0dcae','#b98a5a','尾聲','light');el(p,'尾　聲',TA);el(p,EP.D0,TB); /* 尾聲主段固定；v487 另補一句青兒的下落，依第二章結局而定 */
   {const QE={D1:'同押在午門的青衣女子與清流領袖，也在那道赦旨下解了枷。她站在階下，朝你點了點頭。'+(BR.spOK?'她頓了頓，低聲說：「你放過的那些人今天沒能來。可我替他們，記著你。」':'什麼也沒說。'),D2:'城門口白旗下的人群最前面，青衣女子捧著一碗熱酒，眼眶是紅的。她沒有問你去了哪裡，只說：「走吧，帳還有人記得。」',D3:'走到城外大道的盡頭，身後有馬蹄聲追上來，是皇上的內侍。他遞來一封手諭：午門那日，換上刑場的是兩個死囚，真正的青衣女子與清流領袖，一直被太后暗中關在慈寧宮偏殿，只為保他們一命。遠遠的城門口，青兒提著裙角朝你跑來，邊跑邊喊：「你這人，說好的我隨後就到！」',D4:'小鎮院裡的桂花開了。青衣女子坐在窗下，把今年新還的稅，一筆一筆記進帳裡。只是那位清流領袖，再也等不到這一天了。'},E3=(window.BR&&BR.end)||'D3';el(p,QE[E3]||QE.D3,TB)}
   el(p,'結局　牽繩之人','color:#b3261e;').className='q3big';p.lastChild.style.fontSize='34px';
