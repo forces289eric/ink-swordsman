@@ -3836,7 +3836,7 @@ var QSIT=0;
 const QS_D=3,QS_W=['一','曲','肝','腸','斷'];
 function qinBurst(p){p.qs=QS_D;p.qt=.3;p.qn=0;p.vx=0;p.at=0;p.mp=Math.max(0,p.mp-20);p.cd=QS_D+.4;
  FX.push({k:'rp',x:p.x,y:GY-3,t:0,d:.9,r:380});
- txt('一曲肝腸斷',p.x,p.y-115,28,'#4a2f6a');shake=Math.max(shake,.15);
+ txt('一曲肝腸斷',p.x,p.y-115,28,'#4a2f6a');txt('天涯何處覓知音',p.x,p.y-85,22,'#6a4a8a');shake=Math.max(shake,.15);
  bloom([{x:p.x,y:p.y-30,r:90},{x:p.x,y:p.y-26,r:60,dl:.05}],.7,'70,50,110',.35)}
 function qinPulse(p,fin){const RG=fin?480:360;
  for(const e of E)if(!e.dead&&Math.abs(e.x-p.x)<RG&&Math.abs(e.y-p.y)<150){
@@ -3844,7 +3844,7 @@ function qinPulse(p,fin){const RG=fin?480:360;
   if(!e.dead&&e!==boss&&e.k!=='t'&&e.k!=='B'){e.st=3;e.tm=fin?1.2:.6;e.cd=Math.max(e.cd,fin?1.6:1);e.chg=0}}
  for(const d of DT)if(Math.abs(d.x-p.x)<RG)d.x=-999;
  FX.push({k:'rp',x:p.x,y:GY-3,t:0,d:fin?1:.8,r:RG});if(fin)FX.push({k:'rp',x:p.x,y:GY-3,t:-.15,d:1,r:RG});
- ink(p.x,p.y-40,fin?24:10,'#5a3a7a');
+ ink(p.x,p.y-40,fin?24:10,'#5a3a7a');if(fin)txt('天涯何處覓知音',p.x,p.y-120,30,'#4a2f6a');
  bloom([{x:p.x,y:p.y-40,r:fin?120:70},{x:p.x+R(-80,80),y:p.y-30,r:50,dl:.05}],.6,'80,60,130',.3);
  for(let i=0;i<(fin?3:2);i++){txt(QS_W[(p.qn+i)%5],p.x+R(-220,220),p.y-R(60,130),fin?26:20,'#5a3a7a')}
  p.qn++;shake=Math.max(shake,fin?.35:.1);
@@ -4620,11 +4620,11 @@ p2Upd=function(dt){const p=P2;
  p.x=cl(p.x,cam+24,Math.min(cam+W-24,LEN-20))};
 /* 換關：P2 補血補氣 */
 {const _l=loadLevel;loadLevel=function(){const r=_l.apply(this,arguments);if(P2on&&P2){P2.mh=mh2();P2.down=0;P2.hp=Math.min(P2.mh,Math.max(P2.hp,P2.mh*.5)+35);P2.mp=100}return r}}
-/* 血條：畫面左下 + P2 頭上 */
+/* 血條：畫面左下 */
 {const _d=draw;draw=function(){_d();if(P2on&&P2&&S==='play'){g.save();g.setTransform(K,0,0,K,0,0);
   tx('二',22,H-31,16,'#9a2f3a');bar(38,H-38,120,11,P2.hp/P2.mh,'#b3261e');bar(38,H-23,120,6,P2.mp/100,P2.mp>=30?'#2f5f94':'#7a8fa8');
   tx(Math.round(P2.hp)+'/'+P2.mh,184,H-32,12,'#1c1c1c');if(P2.down>0)tx('倒地 '+Math.ceil(P2.down)+' 秒後復活',W/2,70,18,'#7a1c14');g.restore()}}}
-{const _dt=drawTrail;drawTrail=function(){_dt();if(P2on&&P2&&S==='play'&&P2.down<=0){bar(P2.x-22,P2.y-70,44,4,P2.hp/P2.mh,'#b3261e')}}}
+/* P2 頭上血條已移除 */
 }
 
 /* ---------- v71 手機連線：另一支手機當 P2 無線手把（WebRTC 點對點，免伺服器，貼碼配對） ---------- */
@@ -7693,11 +7693,10 @@ const ambGirl=()=>{
  /* 腮紅與唇 */
  g.fillStyle='rgba(225,105,120,.16)';g.beginPath();g.ellipse(5.6,-58.7,3,1.7,0,0,TAU);g.fill();
  g.fillStyle='rgba(225,105,120,.14)';g.beginPath();g.ellipse(5.6,-58.7,1.7,.95,0,0,TAU);g.fill();
- g.fillStyle='#a8233b';g.beginPath();g.moveTo(3.4,-56.6);g.quadraticCurveTo(4.3,-57.5,5.1,-56.9);g.quadraticCurveTo(5.9,-57.5,6.8,-56.6);g.quadraticCurveTo(5.1,-54.9,3.4,-56.6);g.closePath();g.fill();
- g.strokeStyle='#8f2236';g.lineWidth=.6;g.beginPath();g.moveTo(3.4,-56.6);g.quadraticCurveTo(5.1,-56.1,6.8,-56.6);g.stroke();
+ g.fillStyle='#f48fb1';g.beginPath();g.moveTo(3.4,-56.6);g.quadraticCurveTo(4.3,-57.5,5.1,-56.9);g.quadraticCurveTo(5.9,-57.5,6.8,-56.6);g.quadraticCurveTo(5.1,-54.9,3.4,-56.6);g.closePath();g.fill();
+ g.strokeStyle='#d96b92';g.lineWidth=.6;g.beginPath();g.moveTo(3.4,-56.6);g.quadraticCurveTo(5.1,-56.1,6.8,-56.6);g.stroke();
  g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(4.6,-56,.3,0,TAU);g.fill();
- g.fillStyle=K;g.beginPath();g.arc(7.7,-59.8,.38,0,TAU);g.fill();
- /* 耳墜 */
+  /* 耳墜 */
  ln(-3.9,-56.2,-3.9+sw*.4,-53.4,GOLD,1);g.fillStyle=JB;g.beginPath();g.arc(-3.9+sw*.4,-52.4,1.2,0,TAU);g.fill();g.lineWidth=.8;g.strokeStyle=K;g.stroke();
 /* 青玉小花髮飾（別在腦後髮際） */
 for(let i=0;i<5;i++){const an=i/5*TAU-1.2;g.fillStyle=JB;g.beginPath();g.arc(-6.6+Math.cos(an)*1.9,-70.4+Math.sin(an)*1.9,1.4,0,TAU);g.fill();g.lineWidth=.7;g.strokeStyle=K;g.stroke()}
