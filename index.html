@@ -7733,10 +7733,24 @@ g.fillStyle=GOLD;g.beginPath();g.arc(-6.6,-70.4,1.1,0,TAU);g.fill();
  g.restore();
 }}
 /* ===== v489 第二章青兒跟隨：沿用第一章伏擊戰的青兒造型（ambGirl），純視覺同伴，不受傷、不占判定 ===== */
-{const QZ={on:0,x:0,f:1,ph:0,mv:0};
-const _lq=loadLevel;loadLevel=function(){const r=_lq.apply(this,arguments);QZ.on=(PART===2&&!(LEVELS[LV]&&LEVELS[LV].lgz===1))?1:0;QZ.mv=0;if(P){QZ.x=P.x-58;QZ.f=P.f||1}return r};
-const _uq=upd;upd=function(dt){_uq.apply(this,arguments);if(!QZ.on||S!=='play'||!P)return;const f=P.f||1,tx=P.x-f*58,dx=tx-QZ.x,m=Math.abs(dx)>7;QZ.x+=dx*Math.min(1,dt*3.6);QZ.mv+=((m?1:0)-QZ.mv)*Math.min(1,dt*8);if(m)QZ.ph+=dt*9*Math.min(1.5,Math.abs(dx)/60+.5);QZ.f=Math.abs(dx)>14?(dx>0?1:-1):(P.f||QZ.f);QZ.x=Math.max(16,Math.min(LEN-16,QZ.x))};
-const _dq=drawTrail;drawTrail=function(){_dq.apply(this,arguments);if(S!=='play'||!QZ.on||!P||AM)return;const keep=AM;AM={gx:QZ.x,gf:QZ.f,alpha:1,hq:0,jy:0,ju:.5,wk:QZ.ph,wm:QZ.mv};try{ambGirl()}finally{AM=keep}};
+{const QZ={on:0,x:0,f:1,ph:0,mv:0,cd:5,fl:0};
+const _lq=loadLevel;loadLevel=function(){const r=_lq.apply(this,arguments);QZ.on=(PART===2&&!(LEVELS[LV]&&LEVELS[LV].lgz===1))?1:0;QZ.mv=0;QZ.cd=R(4,9);QZ.fl=0;if(P){QZ.x=P.x-58;QZ.f=P.f||1}return r};
+const _uq=upd;upd=function(dt){_uq.apply(this,arguments);if(!QZ.on||S!=='play'||!P)return;const f=P.f||1,tx=P.x-f*58,dx=tx-QZ.x,m=Math.abs(dx)>7;QZ.x+=dx*Math.min(1,dt*3.6);QZ.mv+=((m?1:0)-QZ.mv)*Math.min(1,dt*8);if(m)QZ.ph+=dt*9*Math.min(1.5,Math.abs(dx)/60+.5);QZ.f=Math.abs(dx)>14?(dx>0?1:-1):(P.f||QZ.f);QZ.x=Math.max(16,Math.min(LEN-16,QZ.x));
+ /* 青兒安神訣：隨機時間出手（間隔 8~16 秒），隨機補 10~25% 氣血；氣血全滿時改為稍後再試 */
+ QZ.fl=Math.max(0,QZ.fl-dt);
+ if(QZ.cd>0)QZ.cd-=dt;
+ else if(P.hp>0&&P.hp>=P.mh-1)QZ.cd=R(2,4);
+ else if(P.hp>0){const h0=P.hp;P.hp=Math.min(P.mh,P.hp+Math.round(P.mh*R(.1,.25)));const gh=Math.round(P.hp-h0);QZ.cd=R(8,16);QZ.fl=.9;
+  if(gh>0)txt('+'+gh,P.x,P.y-96,18,'#3f8f6b');txt('青兒．安神訣',QZ.x,GY-135,16,'#3f8f6b');
+  for(let i=0;i<18;i++)PA.push({x:P.x+R(-24,24),y:P.y-R(0,70),vx:R(-10,10),vy:-R(40,110),l:.8,m:.8,g:-30,r:R(1.6,3),c:'#3f8f6b'})}};
+const _dq=drawTrail;drawTrail=function(){_dq.apply(this,arguments);if(S!=='play'||!QZ.on||!P||AM)return;const keep=AM,ck=QZ.fl>0?1-QZ.fl/.9:-1,h0=ck<0?0:ck<.2?ck/.2:ck>.8?(1-ck)/.2:1,hqe=h0*h0*(3-2*h0);AM={gx:QZ.x,gf:QZ.f,alpha:1,hq:hqe,jy:0,ju:.5,wk:QZ.ph,wm:QZ.mv*(1-hqe)};try{ambGirl()}finally{AM=keep}
+ /* 施法動作：抬手、掌心凝出青光，光點繞掌旋轉 */
+ if(hqe>.05){const hx=QZ.x+QZ.f*1.02*(11-7*hqe+2),hy=GY+1.02*(-45-27*hqe),r=1+Math.sin(T*18)*.08;g.save();g.translate(hx,hy);g.globalAlpha=hqe;
+  g.fillStyle='#f6e7d0';g.strokeStyle='#1c1c1c';g.lineWidth=1.4;g.beginPath();g.ellipse(0,0,2.9,2.5,0,0,TAU);g.fill();g.stroke();
+  const gr=g.createRadialGradient(0,-9,1,0,-9,16*r);gr.addColorStop(0,'rgba(210,255,235,.95)');gr.addColorStop(.45,'rgba(110,210,170,.55)');gr.addColorStop(1,'rgba(63,143,107,0)');g.fillStyle=gr;g.beginPath();g.arc(0,-9,16*r,0,TAU);g.fill();
+  g.fillStyle='#e9fff4';for(let i=0;i<6;i++){const a=T*5+i*TAU/6;g.beginPath();g.arc(Math.cos(a)*9,-9+Math.sin(a)*4.5,1.1,0,TAU);g.fill()}
+  g.restore()}
+ if(QZ.fl>0){const k=1-QZ.fl/.9;g.save();g.strokeStyle='rgba(63,143,107,'+(.8*(1-k))+')';g.lineWidth=2.5;g.beginPath();g.arc(QZ.x,GY-50,18+k*46,0,TAU);g.stroke();g.beginPath();g.arc(P.x,P.y-40,14+k*40,0,TAU);g.stroke();g.restore()}};
 window.__QZ=QZ}
 }
 
@@ -8236,9 +8250,8 @@ window.toPart2=function(){try{localStorage.setItem('inkP1',JSON.stringify({sp:SP
   if(!c.base)c.base=JSON.parse(JSON.stringify({d:c.dlg,l:c.levels}));
   const b=JSON.parse(JSON.stringify(c.base)),sp=(p1&&p1.sp)||[],N=sp.filter(v=>v===1||v===3).length,nm=[],ids=[];
   for(let i=0;i<22&&nm.length<3;i++)if((sp[i]===1||sp[i]===3)&&i!==17&&CHAPTERS[1].ally[i])(nm.push(CHAPTERS[1].ally[i].n),ids.push(i));
-  P2IDS=ids;P2HELP=p1?Math.min(.4,N*.04):0;
+  P2IDS=[];P2HELP=0; /* 第二章不再有第一章被放過者助陣（情理上不該出現在皇城）*/
   if(p1)b.d[0].intro.splice(1,0,['青衣女子',N>=14?'一路上你放過的人，都在替你傳話。京城百姓已經在說，墨影劍客只斬惡人。':N>=7?'你一路放過了不少人，他們沒有忘記你。':'你一路殺得太多。京城裡傳的，是個煞星的名字。進了城，別指望有人替我們說話。']);
-  if(p1&&nm.length)b.d[8].intro.push(['旁白','忽然，園外傳來喊聲：'+nm.join('、')+'……那些被你放過的人，趕來牽制禁軍了。']);
   if(p1&&sp[17]===2){b.l[7].boss.name='蓑衣刀客';b.d[7]={intro:[['旁白','暗渠水聲潺潺，一個披蓑衣的刀客，立在斷水閘前。'],['蓑衣刀客','我是修羅的同門。他死前託我，若你走到這裡，替他把這條路清乾淨。'],['墨影劍客','他是我師兄……我很抱歉。'],['蓑衣刀客','不必道歉。他最後的話是：師父沒有白死。證明給我看。']],boss:[['蓑衣刀客','來！']],end:[['旁白','刀客收刀入鞘，轉身扳動閘門，渠水轟然退去，露出一條通往宮牆的暗道。'],['蓑衣刀客','東廠的人快追來了。這條路，我替你守。'],['旁白','少年想再開口，刀客已把閘門在身後關上。']]}}
   c.dlg=b.d;c.levels=b.l};
  {const _u=upd;upd=function(dt){_u(dt);
@@ -9620,7 +9633,17 @@ WP.S=[30,'rgba(0,0,0,0)',.01];
  const d=ED.S,sc=d.s,X=cp?cp.x:e.x,Y=cp?cp.y:e.y,st=cp?0:e.st,K='#1c1c1c',F=cp?!!cp.fl:e.fl>0,
   RD=F?'#fff':'#a8322a',DR=F?'#fff':'#6e1d18',GD=F?'#fff':'#d4a73a',IR=F?'#fff':'#46587a',sw=Math.sin(T*3+(e.sn||0));
  const pl=(pts,fc,lw)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=fc;g.fill();g.lineWidth=lw||1.3;g.strokeStyle=K;g.stroke()};
- g.save();g.translate(X,Y);g.scale((e.fv!=null?e.fv:e.f)*sc,sc);g.lineCap='round';g.lineJoin='round';
+ /* 與底層 man() 相同的受擊／出招歪斜與位移：疊畫的甲身與頭盔要跟著原本的人形一起動，否則出招時盔會和頭分離、露出底下那頂黑帽 */
+ let tl=0,ox=0;
+ if(!cp){const sm2=q=>q*q*(3-2*q);
+  if(st===1){const p=sm2(cl(1-e.tm/d.wu,0,1));tl=-.14*p;ox=-4*p}
+  else if(st===2){const q=sm2(cl(1-e.tm/.18,0,1));tl=lp(-.14,.17,q);ox=lp(-4,6,q)}
+  else if(st===3){const q=sm2(cl(1-e.tm/.3,0,1));tl=.17*(1-q);ox=6*(1-q);if(e.tm>.34&&!e.chg){const z=Math.sin(T*11+(e.sn||0));tl=-.08+z*.04;ox=z*1.5}}
+  if(e.chg>0)tl=.26;
+  if(e.hs>0){const h=e.hs/.3;tl-=h*.2;ox-=h*5}}
+ const fvS=(cp||e.fv==null)?e.f:(Math.abs(e.fv)<.06?(e.fv<0?-.06:.06):e.fv),brS=Math.sin(T*3+(X+e.f*ox)*.05)*1.2;
+ g.save();g.translate(X+e.f*ox,Y);g.scale(fvS*sc,sc);g.lineCap='round';g.lineJoin='round';
+ g.save();g.translate(0,-20+brS*.5);g.rotate(tl);g.translate(0,20);
  /* 朱紅罩甲：金釘、護心鏡 */
  pl([[-10,-56],[8,-56],[12,-24],[-13,-24]],RD,1.5);
  if(!F){g.fillStyle=GD;for(let r=0;r<3;r++)for(let i=0;i<4;i++){g.beginPath();g.arc(-7+i*5,-51+r*7,1,0,TAU);g.fill()}
@@ -9639,6 +9662,7 @@ WP.S=[30,'rgba(0,0,0,0)',.01];
  g.strokeStyle=GD;g.lineWidth=2.2;g.beginPath();g.moveTo(0,-87);g.lineTo(0,-70);g.stroke();
  pl([[-11,-74],[-19,-84+sw],[-13,-69]],GD,1.1);pl([[11,-74],[19,-84-sw],[13,-69]],GD,1.1);
  g.strokeStyle=F?'#fff':'#b3261e';g.lineWidth=3.2;g.beginPath();g.moveTo(0,-88);g.quadraticCurveTo(-5+sw,-99,-15+sw*2,-95);g.stroke();g.lineWidth=2;g.beginPath();g.moveTo(0,-88);g.quadraticCurveTo(-1+sw,-101,-9+sw*2,-103);g.stroke();
+ g.restore();
  g.restore();
  /* 朱漆金箍長槍 */
  let bx=-26,by=-18,tx=64,ty=-64;
@@ -12255,29 +12279,35 @@ for(const n of['brushD','spearD','umbD','yanD','fishRodD','gourdD','hamD','qinD'
 {const _u=upd;upd=function(dt){if(window.__rescue&&P){if(window.__bare)jp.s=0;if(boss&&boss.dead){window.__rT=(window.__rT||0)+dt;if(window.__rT>3.4){window.__rT=0;rescueEnd();return}}}const c0=CH;if(window.__bare)CH=0;let r;try{r=_u.apply(this,arguments)}finally{CH=c0}if(window.__bare)for(let i=FX.length-1;i>=0;i--)if(FX[i].k==='sl'||FX[i].k==='ln')FX.splice(i,1);return r}}
 {const _r=reset;reset=function(){const r=_r.apply(this,arguments);if(window.__rescue&&RS&&RS.lk&&P){P.mh+=20;P.hp=P.mh}return r}}
 function c3(){const p=ov();scene(p,'#b8b0b8','#4a4650','冷宮','cold');el(p,'案三：牽繩的人',TA);
- el(p,'皇上在冷宮裡低聲說：「母后把朕藏在這兒，是怕有人對朕下手。再過三個月，朕就滿十八歲，要親政了。那一夜來了一隊禁軍，領頭的人蒙著臉，只留下一句：『帳冊上的事，不能讓皇上看。』母后擋在殿前，才把朕帶走。那帖安神湯，也是母后讓人送的。」皇上從袖中取出半枚玉印，邊緣刻著「承恩」二字：「這是那人遺落的，與帳冊上被塗去的那半枚，正是一對。」皇上沒有說出那個人是誰。你低頭看了看腰間的令牌，上頭也刻著這兩個字。想起廠公臨終那句「只是條狗」，想起廠公死時，誰的目光毫無驚訝。牽繩的人，是誰？',TB);
+ el(p,'冷宮的燈只剩一盞。皇上坐在床沿，手邊那碗安神湯早已涼透。「母后把朕藏在這兒，是怕有人對朕下手。」他低聲說，「再過三個月，朕就滿十八歲，要親政了。那一夜來了一隊禁軍，領頭的人蒙著臉，只留下一句：『帳冊上的事，不能讓皇上看。』母后擋在殿前，才把朕帶走。這碗湯，也是母后讓人送來的。」',TB);
+ el(p,'他從袖中取出半枚玉印，邊緣刻著「承恩」二字。「這是那人倒下時遺落的。」皇上說，「與帳冊上被塗去的那半枚，正是一對。」他沒有說出那個人是誰。',TB);
+ el(p,'你低頭看了看腰間的令牌，上頭也刻著這兩個字。懷裡貼身收著的，是帳冊成灰之前拓下末頁的那張薄紙，朱筆塗去的半枚印影，至今還在。你想起廠公臨死前那句「我只是條狗」，想起他斷氣的那一刻，有一個人的目光裡，一點驚訝也沒有。狗，總有牽繩的人。牽繩的人，是誰？',TB);
  shuf([['太后',0],['國舅',1],['清流領袖',0],[nm(),0]]).forEach(x=>btn(p,x[0],()=>{
-  if(x[1]){const q=ov();scene(q,'#e4d3a3','#9a7e48','真相','throne');el(q,'牽繩的人',TA);el(q,'半枚承恩玉印屬於國舅，帳冊是他的，替他看門的是禁軍。皇上再過三個月就要親政，一翻舊帳，外戚滿門難逃，所以他非要皇上活不到那一天。太后藏起皇上，是為了護著親兒子。國舅留你一命，只為借你的眼睛找皇上。牽繩的人，終於露出了臉。',TB);btn(q,'　繼　續　',c4)}else dieP('你指錯了人。真正牽繩的人，在簾後輕輕笑了一聲。',c3)}))}
+  if(x[1]){const q=ov();scene(q,'#e4d3a3','#9a7e48','真相','throne');el(q,'牽繩的人',TA);el(q,'半枚承恩玉印，屬於國舅。',TB);
+ el(q,'帳冊是他的，替他看門的是禁軍，廠公不過是他放在明處的一條狗。皇上再過三個月就要親政，一翻舊帳，外戚滿門難逃，所以他非要皇上活不到那一天。太后藏起皇上，是怕親兒子出事。她不知道，或許也不願知道，要皇上性命的人，正是自己的兄長。',TB);
+ el(q,'國舅留你一命，只為借你的眼睛，替他找出皇上藏在哪裡。牽繩的人，終於露出了臉。',TB);btn(q,'　繼　續　',c4)}else dieP('你指錯了人。真正牽繩的人，在簾後輕輕笑了一聲。',c3)}))}
 {const _u=upd;upd=function(dt){if(window.__q3run)return;return _u.apply(this,arguments)}}
 {const _r=reset;reset=function(){if(window.__p3sel&&S==='menu'&&!window.__q3run){window.__ch3start();return}return _r.apply(this,arguments)}}
 window.__ch3start=function(){window.__ch3direct=1;window.__q3run=1;ch3()};
 
 function c4(){let i=0;const R=[
-{n:'「找到了，辦得好。皇上累了，你也累了。來人，這個挾持皇上的刺客，拿下！」',a:'皇上藏了三個月，是你限我四個時辰替你找。',w:['我是奉太后的口諭，進宮來探望皇上。','帳冊是我一人所偷，與皇上全然無關。','這一切都是誤會，還請國舅多多明察。']},
-{n:'「就算如此，禁軍把皇上關進冷宮，與本公何干？」',a:'蒙面人遺落的半枚承恩玉印，與帳冊上那半枚成對，承恩侯正是國舅。',w:['領頭的是禁軍副統領，國舅不過是被他連累，與此事無關。','那半枚印是廠公的私印，廠公已死，與國舅向來毫無往來。','關押皇上的人是太后，國舅只是替母后傳話的人而已。']},
-{n:'「一枚塗去的印，一個蒙面人，憑什麼說是本公？」',a:'皇上手裡那半枚玉印，與帳冊末頁被朱筆塗去的那半，邊緣正好對得上。',w:['我自幼苦練劍術，一身武藝，足以讓皇上相信我的話。','太后親口說過，她從來沒有懷疑過我今日所說的每一句。','清流領袖願意以三十年清名，替我擔保今天所說的一切。']}
+{s:'國舅負手而立，眼裡沒有笑意。禁軍無聲地圍了上來。',n:'「找到了，辦得好。皇上累了，你也累了。來人，這個挾持皇上的刺客，拿下！」',a:'皇上藏了三個月，是你限我四個時辰替你找。',w:['我是奉太后的口諭，進宮來探望皇上。','帳冊是我一人所偷，與皇上全然無關。','這一切都是誤會，還請國舅多多明察。']},
+{s:'他慢慢轉著拇指上的玉扳指，笑意淡了。刀，離你近了半步。',n:'「就算如此，禁軍把皇上關進冷宮，與本公何干？」',a:'蒙面人遺落的半枚承恩玉印，與帳冊上那半枚成對，承恩侯正是國舅。',w:['領頭的是禁軍副統領，國舅不過是被他連累，與此事無關。','那半枚印是廠公的私印，廠公已死，與國舅向來毫無往來。','關押皇上的人是太后，國舅只是替母后傳話的人而已。']},
+{s:'國舅的目光，第一次落在了皇上的袖口。',n:'「一枚塗去的印，一個蒙面人，憑什麼說是本公？」',a:'皇上手裡那半枚玉印，與拓紙上帳冊末頁被朱筆塗去的那半，邊緣正好對得上。',w:['我自幼苦練劍術，一身武藝，足以讓皇上相信我的話。','太后親口說過，她從來沒有懷疑過我今日所說的每一句。','清流領袖願意以三十年清名，替我擔保今天所說的一切。']}
 ];
- const rd=()=>{const r=R[i],p=ov();scene(p,'#e4d3a3','#9a7e48','對質','throne');el(p,'對質　'+(i+1)+' / '+R.length,TA);el(p,'國舅負手而立，眼裡沒有笑意。',TB);el(p,r.n,'font-size:19px;font-weight:bold;line-height:1.7;margin-bottom:12px');
+ const rd=()=>{const r=R[i],p=ov();scene(p,'#e4d3a3','#9a7e48','對質','throne');el(p,'對質　'+(i+1)+' / '+R.length,TA);el(p,r.s||'國舅負手而立，眼裡沒有笑意。',TB);el(p,r.n,'font-size:19px;font-weight:bold;line-height:1.7;margin-bottom:12px');
   shuf([[r.a,1]].concat(r.w.map(t=>[t,0]))).forEach(x=>btn(p,x[0],()=>{if(x[1]){i++;if(i>=R.length)fin();else rd()}else dieP('國舅冷笑一聲：「皇上，這人胡言亂語，拖下去。」你沒能說服任何人。',c4)}))};
  const fin=()=>{const p=ov();scene(p,'#f0dcae','#b98a5a','尋龍篇終','light');el(p,'牽繩的人',TA);
-  el(p,'皇上從袖中取出半枚玉印，與帳冊末頁合在一處，邊緣嚴絲合縫。國舅臉色一變，終於撕下了面具。「他一坐上龍椅，頭一件事就是翻舊帳。帳一翻，咱們整個外戚，一個也活不了！」',TB);el(p,'冷宮裡一片死寂。皇上緩緩站起，把那半碗涼透的安神湯放下。「禁軍聽令，拿下國舅。」禁軍副統領的刀停在半空，喉結動了動：「末將奉的是密令，不是聖旨。」他望著皇上，單膝跪下，刀落在地上。',TB);
-  el(p,'國舅被押走時，沒有回頭。簾後，太后輕聲說：「哀家只想護著你。」皇上沉默良久：「母后護朕三個月，也關了朕三個月。」他下旨請太后遷居慈寧宮靜養，不再過問朝政。',TB);
-  el(p,'皇上問你想要什麼賞賜。你說，帳冊上被改過的每一筆稅，請還給百姓。皇上點頭：「稅，朕還。可你殺過廠公，罪能赦，京城卻留不得你。」',TB);
+  el(p,'你從懷中取出那張薄紙，皇上把玉印輕輕按了上去。朱筆塗去的半枚印影，與玉印的邊緣嚴絲合縫。冷宮裡一片死寂，只有燈芯輕輕爆了一聲。',TB);
+  el(p,'國舅看著那枚印，忽然笑了，笑得很輕。「十七年。先帝駕崩那年，是我抱著他上的龍椅。廠公替我咬人，太后替我撐腰，我替他守著這座江山。」他抬起眼，「可他一坐穩，頭一件事就是翻舊帳。帳一翻，咱們整個外戚，一個也活不了。繩子的一頭在我手裡，另一頭，早就纏在我自己脖子上了。」',TB);
+  el(p,'皇上緩緩站起，把那半碗涼透的安神湯放下。「舅舅，你教過朕，執繩的人，最怕繩斷。禁軍聽令，拿下國舅。」禁軍副統領的刀停在半空，喉結動了動：「末將奉的是密令，不是聖旨。」皇上看著他：「現在，這是聖旨。」副統領望了他許久，單膝跪下，刀落在地上。',TB);
+  el(p,'國舅被押走時，在門檻邊停了一停，像在等誰喊住他。沒有人開口。簾後，太后輕聲說：「哀家只想護著你。」皇上沉默良久：「母后護朕三個月，也關了朕三個月。」他親手扶起母親，下旨請她遷居慈寧宮靜養，不再過問朝政。「朕不怪母后。只是往後，朕想自己走。」',TB);
+  el(p,'皇上問你想要什麼賞賜。你說，帳冊上被改過的每一筆稅，請還給百姓。皇上點頭：「稅，朕還。」他讓人捧來一個布包，裡頭是你進宮時被收走的兵器。「可你殺過廠公，罪能赦，京城卻留不得你。這是朕能給的，離京的路。」他頓了頓，「朕見過你赤手的樣子。往後，別再替任何人牽著使了。」',TB);
   el(p,'——第三章　尋龍篇　完','font-size:15px;color:#7a1c14;margin:6px 0 10px');
   btn(p,'　尾　聲　',ep)};
- const EP={D1:'午門的鼓聲再響起時，落下的已是別人的頭。那一年秋天，京城的稅，減了一成，沒有人記得，是誰先開的口。',D2:'白旗下的人們在城門口等你。他們沒有多問，只遞給你一碗熱酒。那一年，帳上被改過的每一筆稅，都一一還給了百姓。',D3:'通緝告示一張張被揭下。你走在城外的大道上，行囊裡多了一道皇上親筆的赦令。往後的路，再沒有人攔你。',D4:'你回到南方的小鎮，繼續打鐵。桂花樹下的兵器，再也不用挖出來了。偶爾有人問起京城的事，你只笑笑，把燒紅的鐵放進水裡。滋的一聲，什麼都沒說。',D0:'你走出皇城，沒有回頭。帳上的每一筆，終於有人去還；而你的名字，從此不在任何一本冊子上。'};
+ const EP={D1:'午門的鼓聲再響起時，落下的已是別人的頭。那一年秋天，京城的稅，減了一成，沒有人記得，是誰先開的口。',D2:'白旗下的人們在城門口等你。他們沒有多問，只遞給你一碗熱酒。那一年，帳上被改過的每一筆稅，都一一還給了百姓。',D3:'通緝告示一張張被揭下。你走在城外的大道上，行囊裡多了一道皇上親筆的赦令。往後的路，再沒有人攔你。',D4:'你回到南方的小鎮，繼續打鐵。桂花樹下的兵器，再也不用挖出來了。偶爾有人問起京城的事，你只笑笑，把燒紅的鐵放進水裡。滋的一聲，什麼都沒說。',D0:'你走出皇城，沒有回頭。宮門外那條拴著告示的繩子，被人解了下來。帳上的每一筆，終於有人去還；而你的名字，從此不在任何一本冊子上。往後，沒有人再牽著你，你也不再替任何人牽繩。'};
  const ep=()=>{const p=ov();scene(p,'#f0dcae','#b98a5a','尾聲','light');el(p,'尾　聲',TA);el(p,EP.D0,TB); /* 尾聲主段固定；v487 另補一句青兒的下落，依第二章結局而定 */
-  {const QE={D1:'同押在午門的青衣女子與清流領袖，也在那道赦旨下解了枷。她站在階下，朝你點了點頭。'+(BR.spOK?'她頓了頓，低聲說：「你放過的那些人今天沒能來。可我替他們，記著你。」':'什麼也沒說。'),D2:'城門口白旗下的人群最前面，青衣女子捧著一碗熱酒，眼眶是紅的。她沒有問你去了哪裡，只說：「走吧，帳還有人記得。」',D3:'走到城外大道的盡頭，身後有馬蹄聲追上來，是皇上的內侍。他遞來一封手諭：午門那日，換上刑場的是兩個死囚，真正的青衣女子與清流領袖，一直被太后暗中關在慈寧宮偏殿，只為保他們一命。遠遠的城門口，青兒提著裙角朝你跑來，邊跑邊喊：「你這人，說好的我隨後就到！」',D4:'小鎮院裡的桂花開了。青衣女子坐在窗下，把今年新還的稅，一筆一筆記進帳裡。只是那位清流領袖，再也等不到這一天了。'},E3=(window.BR&&BR.end)||'D3';el(p,QE[E3]||QE.D3,TB)}
+  {const QE={D1:'同押在午門的青衣女子與清流領袖，也在那道赦旨下解了枷。'+(BR.spOK?'青兒揉著被勒紅的手腕，從階下快步走來，在你面前站定，眼睛亮亮的，像是忍了很久。她輕輕拉住你的衣袖，聲音有些啞：「你放過的那些人，今天沒能來。這一路，你一個人扛了多少，我都看見了。」她笑了一下，眼角還是濕的，「他們沒來，我來了。你不是一個人。」她從腰間解下那枚銅鈴，塞進你手心，「你要離京，我攔不住。可這鈴我借你，等你哪天回來，親手還我。我就在城門口等，等多久都行。」':'青兒揉著被勒紅的手腕，走到你面前停住，一時沒有開口。她望著那道赦旨，輕聲說：「帳本成了灰，可說真話的人，還站在這裡。」她抬起眼，眼眶微微發紅，「我欠你一條命。今天不說謝，等我真的還得起，再來找你。」她朝你深深福了一禮。'),D2:'城門口白旗下的人群最前面，青衣女子捧著一碗熱酒，眼眶是紅的。她沒有問你去了哪裡，只說：「走吧，帳還有人記得。」',D3:'走到城外大道的盡頭，身後有馬蹄聲追上來，是皇上的內侍。他遞來一封手諭：午門那日，換上刑場的是兩個死囚，真正的青衣女子與清流領袖，一直被太后暗中關在慈寧宮偏殿，只為保他們一命。遠遠的城門口，青兒提著裙角朝你跑來，邊跑邊喊：「你這人，說好的我隨後就到！」',D4:'小鎮院裡的桂花開了。青衣女子坐在窗下，把今年新還的稅，一筆一筆記進帳裡。只是那位清流領袖，再也等不到這一天了。'},E3=(window.BR&&BR.end)||'D3';el(p,QE[E3]||QE.D3,TB)}
   el(p,'結局　牽繩之人','color:#b3261e;').className='q3big';p.lastChild.style.fontSize='34px';
   el(p,'尋龍篇　終','font-size:15px;color:#7a1c14;letter-spacing:.4em;margin-bottom:10px');
   btn(p,window.__ch3direct?'　回到標題　':'　繼　續　',()=>{window.__q3BR=BR;stop();if(window.__ch3direct){window.__ch3direct=0;S='menu'}else{S='win';endT=0;score+=Math.round(P.hp)*5}})};
@@ -12994,7 +13024,7 @@ window.MECHLZ={st:()=>Q};
  const c1=()=>{let sp=[];try{sp=(JSON.parse(localStorage.getItem('inkP1')||'null')||{}).sp||[]}catch(e){}return sp};
  const _ap=aliPool;
  aliPool=function(){const a=_ap.apply(this,arguments);
-  if(PART!==2||STL||window.__rescue||window.__q3run||!CHAPTERS[1]||!CHAPTERS[1].ally)return a;
+  if(true||PART!==2||STL||window.__rescue||window.__q3run||!CHAPTERS[1]||!CHAPTERS[1].ally)return a; /* 已停用：第二章不再有第一章關主助戰 */
   const sp=c1();for(let i=0;i<22;i++)if((sp[i]===1||sp[i]===3)&&i!==17&&CHAPTERS[1].ally[i]){ALLY[100+i]=CHAPTERS[1].ally[i];a.push(100+i)}
   return a};
  const _ae=allyEnt;
@@ -13115,6 +13145,52 @@ var AAR=[];
   /* 預警：蓄力時落點出現紅色標記 */
   if(!cp&&st===1&&!e.dead){const {tx}=aim0(e),u=Math.min(1,1-((e.tm||0)/wu));g.save();g.globalAlpha=.25+.5*u;g.strokeStyle='#b3261e';g.lineWidth=2;g.beginPath();g.ellipse(tx,GY+2,26-8*u,6-2*u,0,0,TAU);g.stroke();g.beginPath();g.moveTo(tx-6,GY-10);g.lineTo(tx,GY-2);g.lineTo(tx+6,GY-10);g.stroke();g.restore()}};
 }
+
+/* ===== v503 第二章皇城關主：戰場鎖定後，關主定時喚來禁軍弓手 =====
+   適用：御花園、午門、金鑾殿前、司禮監四關的關主戰。每 10 秒喚 2 名（關主半血後每 7 秒喚 3 名），
+   場上弓手上限 4 名（半血後 6 名）；護駕戰與生死問答不適用。調整 CAP／間隔即可改難度。 */
+{const PALN={'御花園':1,'午門':1,'金鑾殿前':1,'司禮監':1};let AT=2;
+ const _l=loadLevel;loadLevel=function(){AT=2;return _l.apply(this,arguments)};
+ const _u=upd;upd=function(dt){const r=_u.apply(this,arguments);
+  if(PART===2&&S==='play'&&boss&&lock&&!boss.dead&&!window.__rescue&&!window.__q3run&&LEVELS[LV]&&PALN[LEVELS[LV].name]){
+   AT-=dt;if(AT<=0){const low=boss.hp<boss.mx*.5,cap=low?6:4,live=E.filter(o=>!o.dead&&o.k==='A').length;AT=low?7:10;
+    if(live<cap){const n=Math.min(cap-live,low?3:2);for(let i=0;i<n;i++)spawn('A',i%2===0?cam+20:cam+W+30);txt('禁軍弓手，列陣！',boss.x,boss.y-150,22,'#b3261e')}}}
+  return r}}
+
+/* ===== v504 禁軍陣形（御花園、午門、金鑾殿前、司禮監）=====
+   前陣：近戰禁軍（官差 n／錦衣衛 J／長矛護衛 S／番子 p）同時只有 2 人貼身輪攻，其餘在外圈列隊待命（第 1 排 120px、之後每排再退 34px），
+         貼身者倒下或被打退，後排補上。
+   後陣：禁軍弓手不會越過同側最後一排的近戰禁軍，站在陣尾後 70px 以上（最遠 340px，仍在畫面內）；該側沒有近戰時才照原本的拉開距離。
+   首次成陣時喊「結陣！盾前弓後」。調整 ENGN（貼身人數）、WAIT0／WSTEP（列隊距離）、BEHIND（弓手退後距離）即可。 */
+{const PN={'御花園':1,'午門':1,'金鑾殿前':1,'司禮監':1},MEL={n:1,J:1,S:1,p:1},ENGN=2,WAIT0=120,WSTEP=34,BEHIND=70;
+ const isP=()=>PART===2&&S==='play'&&LEVELS[LV]&&PN[LEVELS[LV].name]&&!window.__rescue&&!window.__q3run;
+ const mel=e=>MEL[e.k]&&!e.dead&&e!==boss;
+ let ENG=[],say=0,fmOn=0;
+ const _u=upd;upd=function(dt){fmOn=!!isP();
+  if(fmOn){say-=dt;ENG=ENG.filter(e=>mel(e));
+   const ms=E.filter(mel).sort((a,b)=>Math.abs(a.x-P.x)-Math.abs(b.x-P.x));
+   for(const m of ms){if(ENG.length>=ENGN)break;if(ENG.indexOf(m)<0)ENG.push(m)}
+   let r=0;for(const m of ms){if(ENG.indexOf(m)>=0){m.fw=0}else{m.fw=WAIT0+r*WSTEP;r++}}
+   if(say<=0&&ms.length>=2&&E.some(o=>!o.dead&&o.k==='A')){say=14;txt('結陣！盾前弓後',cam+W/2,GY-210,22,'#3e5a6e')}}
+  return _u.apply(this,arguments)};
+ const _e=upE;upE=function(e,dt){
+  if(!fmOn||e.dead||e===boss||!(MEL[e.k]||e.k==='A'))return _e.call(this,e,dt);
+  const x0=e.x,d0=Math.abs(x0-P.x),r=_e.call(this,e,dt);
+  if(MEL[e.k]){
+   /* 外圈待命：不是貼身者，不得走進列隊距離以內 */
+   if(!e.chg&&e.st===0&&e.fw>0&&ENG.indexOf(e)<0){const d1=Math.abs(e.x-P.x);if(d1<e.fw&&d1<d0){e.x=x0;e.mv=0;e.ms=.3}}}
+  else if(e.k==='A'){
+   /* 弓手在盾後：不得越過同側最前面的近戰禁軍 */
+   const side=Math.sign(e.x-P.x)||1;let fd=-1;
+   /* 陣尾位置以「分配到的站位」計：還在路上的近戰，算它最終要站的那一排 */
+   for(const m of E)if(mel(m)&&(Math.sign(m.x-P.x)||1)===side){const dm=Math.abs(m.x-P.x);fd=Math.max(fd,m.fw>0?Math.min(dm,m.fw):dm)}
+   if(fd>=0){
+    /* 同側弓手依序錯開 28px，不疊在同一點 */
+    const mine=E.filter(o=>!o.dead&&o.k==='A'&&(Math.sign(o.x-P.x)||1)===side).sort((u,v)=>(u.sn||0)-(v.sn||0)),idx=Math.max(0,mine.indexOf(e));
+    const lim=Math.min(fd+BEHIND,340)+idx*28,d1=Math.abs(e.x-P.x);
+    if(d1<lim-4){if(d1<d0){e.x=x0;e.mv=0}if(e.st===0){e.x+=side*55*dt;e.mv=1;e.ms=.8}e.x=cl(e.x,cam+24,cam+W-24)}}}
+  return r};
+ const _l=loadLevel;loadLevel=function(){ENG=[];say=0;return _l.apply(this,arguments)}}
 </script>
 
 </body></html>
