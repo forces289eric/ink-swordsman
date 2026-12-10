@@ -2196,7 +2196,7 @@ function man(o){if(o.vis&&VIS[o.vis])o=Object.assign({},o,VIS[o.vis]);const{x,y,
  else if(k==='w'){pl([[-9,-54],[9,-54],[16,-12],[-16,-12]],col(o.rb));g.fillStyle=col('#efe7d2');g.beginPath();g.arc(0,-38,4.5,0,TAU);g.fill();g.fillStyle=K;g.beginPath();g.arc(0,-38,4.5,1.57,4.71);g.fill();g.fillStyle=col(o.ac);g.fillRect(-12,-31,24,3);pl([[-14,-26],[-9,-26],[-9,-16],[-14,-16]],col('#e8c84a'),1.2)}
  else if(k==='h'){pl([[-14,-56],[14,-56],[17,-18],[-17,-18]],col(o.rb));pl([[-6,-56],[6,-56],[3,-36],[-3,-36]],col('#e0b890'),1.5);g.fillStyle=col(o.ac);g.fillRect(-16,-32,32,5);for(const q of[-1,1])pl([[q*18,-58],[q*8,-58],[q*8,-50],[q*18,-52]],col('#6a6a72'),1.6)}
  else{pl([[-13,-56],[13,-56],[17,-18],[-17,-18]],col(o.rb));g.strokeStyle='rgba(179,38,30,.55)';g.lineWidth=1.6;for(let i=0;i<4;i++){g.beginPath();g.moveTo(-14+i*.5,-50+i*8);g.lineTo(14-i*.5,-50+i*8);g.stroke()}g.fillStyle=col('#c99a2e');g.beginPath();g.arc(0,-33,4.5,0,TAU);g.fill();g.lineWidth=1.5;g.strokeStyle=K;g.stroke();
-  if(k0!=='S'&&k0!=='J'&&k0!=='A')for(const q of[-1,1]){pl([[q*10,-57],[q*23,-60],[q*27,-47],[q*12,-46]],col('#3a2a2a'));pl([[q*19,-59],[q*24,-74],[q*26,-57]],col('#cfd3da'),1.5)}g.fillStyle=col('#4a3a30');g.beginPath();g.ellipse(0,-56,14,5,0,0,TAU);g.fill();g.stroke()}
+  if(k0!=='S'&&k0!=='J'&&k0!=='A'&&k0!=='D')for(const q of[-1,1]){pl([[q*10,-57],[q*23,-60],[q*27,-47],[q*12,-46]],col('#3a2a2a'));pl([[q*19,-59],[q*24,-74],[q*26,-57]],col('#cfd3da'),1.5)}g.fillStyle=col('#4a3a30');g.beginPath();g.ellipse(0,-56,14,5,0,0,TAU);g.fill();g.stroke()}
  /* 質感 */
  {const wv=k==='t'||k==='B'?17:k==='f'?9:12;g.fillStyle='rgba(20,20,20,.14)';g.beginPath();g.moveTo(-wv-3,-56);g.lineTo(0,-56);g.lineTo(0,-18);g.lineTo(-wv-5,-18);g.closePath();g.fill();g.strokeStyle='rgba(20,20,20,.22)';g.lineWidth=1.2;for(let i=0;i<3;i++){g.beginPath();g.moveTo(-wv*.8+i*5,-30);g.quadraticCurveTo(-wv*.9+i*5,-24,-wv*1.05+i*5,-18.5);g.stroke()}}
  if(k==='n'&&o.vis!=='smith'){g.fillStyle=col(o.ac);for(const q of[0,1]){g.beginPath();g.moveTo(-6+q*5,-33);g.lineTo(-9+q*5+sw*1.5,-20-q*3);g.lineTo(-4+q*5+sw*1.5,-17-q*3);g.lineTo(-2+q*5,-32);g.closePath();g.fill();g.lineWidth=1.2;g.strokeStyle=K;g.stroke()}}
@@ -2239,7 +2239,7 @@ if(!fl){g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=.9;g.beginPath();g.arc(
  else if(k==='w'){if(k0==='c'){pl([[-23,-62],[0,-83],[23,-62],[0,-58]],col('#cfae6e'),1.6);g.strokeStyle='rgba(90,60,20,.6)';g.lineWidth=1;for(const q of[-11,0,11]){g.beginPath();g.moveTo(0,-83);g.lineTo(q,-60);g.stroke()}}else{g.fillStyle=K;g.beginPath();g.arc(0,-63,10,Math.PI,TAU);g.fill();pl([[-9,-70],[9,-70],[7,-77],[-7,-77]],col('#222'),1.8);g.fillStyle=K;g.beginPath();g.arc(0,-81,4,0,TAU);g.fill()}pl([[-3,-54],[6,-54],[1,-41]],col('#e8e8e8'),1.2)}
  else if(k==='h'){g.fillStyle=col(o.ac);g.fillRect(-10,-71,20,4);ln(1,-68,9,-65.5,K,3.2);ln(-3,-59,9,-58,K,2);g.fillStyle=col('#c99a2e');g.beginPath();g.arc(-9,-60,2,0,TAU);g.fill()}
  else if(k==='j'){g.fillStyle=col(o.rb);for(const x0 of[-9,9]){g.beginPath();g.arc(x0,-68,3.6,0,TAU);g.fill();g.stroke()}g.fillStyle=col('#c99a2e');g.beginPath();g.arc(0,-70,1.8,0,TAU);g.fill()}else if(k==='e'){for(const x0 of[-5,5]){g.fillStyle=col('#e8f0c0');g.strokeStyle=K;g.lineWidth=1.4;g.beginPath();g.arc(x0,-74,3.8,0,TAU);g.fill();g.stroke();g.fillStyle=K;g.beginPath();g.arc(x0,-74,1.6,0,TAU);g.fill()}}else if(k==='u'){g.fillStyle=col(o.ac);g.fillRect(-10,-72,20,3);g.beginPath();g.moveTo(-6,-72);g.lineTo(0,-82);g.lineTo(6,-72);g.closePath();g.fill();g.fillStyle=col('rgba(200,60,40,.6)');g.beginPath();g.arc(-5.5,-58,2.2,0,TAU);g.fill();g.beginPath();g.arc(5.5,-58,2.2,0,TAU);g.fill()}else if(!o.nh){g.fillStyle=K;g.beginPath();g.moveTo(-9,-58);g.lineTo(9,-58);g.lineTo(5,-48);g.lineTo(0,-44);g.lineTo(-5,-48);g.closePath();g.fill();ln(0,-70,9,-58,'#b3261e',2);
-  pl([[-12,-66],[-11,-75],[0,-80],[11,-75],[12,-66]],col('#4a4a52'));ln(-11.5,-69,11.5,-69,col('#c99a2e'),2);g.fillStyle=col('#b3261e');g.beginPath();g.arc(0,-73,2.2,0,TAU);g.fill();g.strokeStyle='#e6e0cc';g.lineWidth=5;if(k0!=='S'&&k0!=='J'&&k0!=='A')for(const q of[-1,1]){g.beginPath();g.moveTo(q*10,-73);g.quadraticCurveTo(q*24,-74,q*21,-93);g.stroke()}}
+  pl([[-12,-66],[-11,-75],[0,-80],[11,-75],[12,-66]],col('#4a4a52'));ln(-11.5,-69,11.5,-69,col('#c99a2e'),2);g.fillStyle=col('#b3261e');g.beginPath();g.arc(0,-73,2.2,0,TAU);g.fill();}
  /* 眼 */
  if(k==='w'){g.fillStyle=fl?'#fff':'#5ad0ff';g.fillRect(3,k0==='c'?-56:-65,4,2)}else if(k==='B'){g.fillStyle=fl?'#fff':(o.eye||'#ff3a2a');g.fillRect(3,-65,4,3)}else if(k==='d'){g.fillStyle=fl?'#fff':'#8fe060';g.fillRect(3,-56,4,2)}else if(k0==='x'){g.fillStyle=fl?'#fff':'#d070ff';g.fillRect(3,-66,5,2.6)}else if(o.fem){}else if(k==='f'){g.fillStyle=fl?'#fff':'#fff';g.fillRect(3,-66,5,2);g.fillStyle=K;g.fillRect(5,-66,2,2)}else if(!o.nh){g.fillStyle=o.eye||K;g.fillRect(3,-65,3,3)}
  visFront(o);
@@ -8259,7 +8259,7 @@ window.toPart2=function(){try{localStorage.setItem('inkP1',JSON.stringify({sp:SP
   if(PART===2&&LV===8&&boss&&lock&&!boss.dead&&!B9){B9=1;p2Guards();if(P2HELP>0){if(P2IDS.length)p2Help();else boss.hp=Math.max(1,Math.round(boss.hp*(1-P2HELP)))}}}}
   /* 第 9 關：禁軍統領帶 5 名文官長矛護衛；被放過的人（最多 3 位）衝入戰場只打護衛，護衛清完就離開 */
 var P2G=[];
-function p2Guards(){P2G=[];for(let j=0;j<5;j++){const g=spawn('S',cam+W-120-j*90);P2G.push(g)}txt('長矛護衛隊！',cam+W-200,GY-190,22,'#b3261e')}
+function p2Guards(){P2G=[];for(let j=0;j<5;j++){const g=spawn(j>=3?'D':'S',cam+W-120-j*90);P2G.push(g)}txt('盾前槍後，護衛隊列陣！',cam+W-200,GY-190,22,'#b3261e')}
 function p2Help(){const h=P2IDS.length;
  txt('援軍來了！',cam+W/2,GY-210,22,'#c99a2e');
  P2IDS.forEach((id,i)=>{const bc=CHAPTERS[1].levels[id].boss,d=CHAPTERS[1].ally[id];
@@ -13162,7 +13162,7 @@ var AAR=[];
          貼身者倒下或被打退，後排補上。
    後陣：禁軍弓手不會越過同側最後一排的近戰禁軍，站在陣尾後 70px 以上（最遠 340px，仍在畫面內）；該側沒有近戰時才照原本的拉開距離。
    首次成陣時喊「結陣！盾前弓後」。調整 ENGN（貼身人數）、WAIT0／WSTEP（列隊距離）、BEHIND（弓手退後距離）即可。 */
-{const PN={'御花園':1,'午門':1,'金鑾殿前':1,'司禮監':1},MEL={n:1,J:1,S:1,p:1},ENGN=2,WAIT0=120,WSTEP=34,BEHIND=70;
+{const PN={'御花園':1,'午門':1,'金鑾殿前':1,'司禮監':1},MEL={n:1,J:1,S:1,p:1,D:1},ENGN=2,WAIT0=120,WSTEP=34,BEHIND=70;
  const isP=()=>PART===2&&S==='play'&&LEVELS[LV]&&PN[LEVELS[LV].name]&&!window.__rescue&&!window.__q3run;
  const mel=e=>MEL[e.k]&&!e.dead&&e!==boss;
  let ENG=[],say=0,fmOn=0;
@@ -13191,6 +13191,132 @@ var AAR=[];
     if(d1<lim-4){if(d1<d0){e.x=x0;e.mv=0}if(e.st===0){e.x+=side*55*dt;e.mv=1;e.ms=.8}e.x=cl(e.x,cam+24,cam+W-24)}}}
   return r};
  const _l=loadLevel;loadLevel=function(){ENG=[];say=0;return _l.apply(this,arguments)}}
+/* ===== v505 禁衛盾兵（D）：第二章皇城關主指揮的重盾前鋒 =====
+   玄鐵重甲、金邊獸面塔盾，盾後一柄短刀。補上禁軍陣形「盾前弓後」缺的那面盾。
+   【正面護盾】舉盾時（沒在出招）正面來的傷害只剩 20%（重擊 45%）、完全不被擊退，並累積「盾勢」；
+              盾勢滿 5 點（重擊算 2 點）→「盾裂」：盾脫手、暈眩 1.5 秒、承傷 +40%。盾勢 1.6 秒沒再被打會慢慢消退。
+   【弱點】出招前搖與出招中盾是放下的——打斷他、或繞到背後（背擊 +25%，不被盾擋）都吃滿傷害。
+   【攻擊】盾擊（短距、擊退）；每第三擊為「推盾」：喊話預警、前搖更長、前衝一步、距離與傷害 +30%。
+   【數值】血量 125、傷害 12、移速慢；隨關卡遞增（同長槍兵公式）。
+   【接線】關主召喚 mn：御花園 ['D','S']、午門 ['D','n']；御花園護衛隊 5 人改為 2 盾在前、3 槍在後；
+          御花園、午門、金鑾殿前的一般小兵約 20% 換成盾兵；加入禁軍陣形 MEL（會參與輪流貼身）。
+          想讓別關關主也帶盾兵：在下方 DMN 加一行，例如 11:['J','D']。 */
+ED.D={hp:125,sp:74,dm:12,s:1.12,rb:'#3a4452',ac:'#d4a73a',rg:80,wu:.5,cd:1.8,g:18};
+WP.D=[30,'rgba(0,0,0,0)',.01];
+{
+ const DMN={8:['D','S'],9:['D','n']},DPAL={'御花園':1,'午門':1,'金鑾殿前':1},DSP=.2,GMAX=5,BRK=1.5;
+ /* 關主召喚清單（放在檔案最後，才蓋得過前面各關的設定） */
+ {const Ls=CHAPTERS[2].levels;for(const k in DMN)if(Ls[k]&&Ls[k].boss)Ls[k].boss.mn=DMN[k]}
+ /* 皇城關卡一般小兵：一部分換成盾兵 */
+ {const _l=loadLevel;loadLevel=function(){const r=_l.apply(this,arguments);
+   if(PART===2&&LEVELS[LV]&&DPAL[LEVELS[LV].name])for(const q of SP)if(q.k==='n'&&Math.random()<DSP)q.k='D';
+   return r}}
+ /* 出生：血量與傷害隨關卡遞增 */
+ {const _sp=spawn;spawn=function(k,x){const e=_sp(k,x);if(k==='D'){const L=PART===2?LV:3;e.hp=e.mx=Math.round(ED.D.hp*(.8+L*.07));e.dmx=.85+L*.04;e.gc=0;e.bk=0;e.gt=0}return e}}
+ /* 盾擊／推盾 */
+ {const _s=strike;strike=function(e){
+   if(e.k==='D'){const d=ED.D,big=((e.n3=(e.n3||0)+1)%3)===0,reach=big?140:92,dx=(P.x-e.x)*e.f;
+    SFX.estrike('w');ink(e.x+e.f*36,e.y-44,big?12:7,'#6a7380');
+    if(dx>-14&&dx<reach&&Math.abs(P.y-e.y)<90)hurtP(Math.round(d.dm*(e.dmx||1)*(big?1.3:1)),e.x);
+    for(const u of PU)if(!u.dead&&(u.x-e.x)*e.f>-14&&(u.x-e.x)*e.f<reach)hurtU(u,Math.round(d.dm),e.x);
+    e.x=cl(e.x+e.f*(big?46:20),cam+20,lock?cam+W-20:LEN-20);if(big)shake=Math.max(shake,.18);return}
+   return _s.apply(this,arguments)}}
+ /* 狀態：盾勢消退、盾裂計時、推盾預警 */
+ {const _u=upE;upE=function(e,dt){
+   if(e.k==='D'&&!e.dead){
+    if(e.bk>0){e.bk-=dt;if(e.bk<=0){e.bk=0;e.gc=0;e.gt=0}}
+    else if(e.gc>0){e.gt=(e.gt||0)+dt;if(e.gt>1.6){e.gt=0;e.gc--}}}
+   const r=_u(e,dt);
+   if(e.k==='D'&&!e.dead){
+    if(e.st===1){if(!e.tw){e.tw=1;if(((e.n3||0)+1)%3===0){e.tm+=.25;txt('推盾！',e.x,e.y-134,20,'#b3261e')}}}else e.tw=0}
+   return r}}
+ /* 受擊：正面擋、背後加傷、盾裂 */
+ {const _he=hurtE;hurtE=function(e,dm,kb,big){
+   if(!e||e.k!=='D'||e.dead)return _he.call(this,e,dm,kb,big);
+   let brk=false;const front=(P.x-e.x)*e.f>0;
+   if(e.bk>0){dm*=1.4}
+   else if(e.st!==1&&e.st!==2&&front){
+    dm=Math.max(1,Math.round(dm*(big?.45:.2)));kb=0;
+    txt('擋',e.x+e.f*30,e.y-124,16,'#5a6068');ink(e.x+e.f*30,e.y-62,4,'#c99a2e');
+    e.gc=(e.gc||0)+(big?2:1);e.gt=0;if(e.gc>=GMAX)brk=true}
+   else if(!front){dm=Math.round(dm*1.25);txt('背擊',e.x,e.y-124,15,'#c99a2e')}
+   if(typeof kb==='number'&&e.bk<=0&&!brk&&front===false)kb*=.5;
+   const r=_he.call(this,e,dm,kb,big);
+   if(brk&&!e.dead){e.gc=0;e.bk=BRK;e.st=3;e.tm=BRK;e.chg=0;e.pend=0;txt('盾裂！',e.x,e.y-134,24,'#b3261e');shake=Math.max(shake,.3);ink(e.x+e.f*26,e.y-50,12,'#c99a2e')}
+   return r}}
+ /* 繪製：玄鐵重甲＋金邊獸面塔盾（底層人形由原本 man() 畫，這裡疊畫甲、盔、盾、短刀） */
+ {const _d=eDraw;eDraw=function(e,cp){if(e.k!=='D'){return _d(e,cp)}
+  const sv=WP.D;WP.D=[30,'rgba(0,0,0,0)',.01];try{_d(e,cp)}finally{WP.D=sv}
+  const d=ED.D,sc=d.s,X=cp?cp.x:e.x,Y=cp?cp.y:e.y,st=cp?0:e.st,K='#1c1c1c',F=cp?!!cp.fl:e.fl>0,
+   ST=F?'#fff':'#3a4452',SD=F?'#fff':'#262e3a',GD=F?'#fff':'#d4a73a',RD=F?'#fff':'#8a2a24',sw=Math.sin(T*3+(e.sn||0)),
+   nb=cp?0:(e.n3||0),bigW=(nb+1)%3===0,bigS=nb>0&&nb%3===0,brk=!cp&&e.bk>0,gc=cp?0:(e.gc||0);
+  const pl=(pts,fc,lw)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=fc;g.fill();g.lineWidth=lw||1.3;g.strokeStyle=K;g.stroke()};
+  /* 與底層 man() 相同的受擊／出招歪斜與位移，疊畫的甲盔才會跟著人形一起動 */
+  let tl=0,ox=0;
+  if(!cp){const sm2=q=>q*q*(3-2*q);
+   if(st===1){const p=sm2(cl(1-e.tm/d.wu,0,1));tl=-.14*p;ox=-4*p}
+   else if(st===2){const q=sm2(cl(1-e.tm/.18,0,1));tl=lp(-.14,.17,q);ox=lp(-4,6,q)}
+   else if(st===3){const q=sm2(cl(1-e.tm/.3,0,1));tl=.17*(1-q);ox=6*(1-q);if(e.tm>.34&&!e.chg){const z=Math.sin(T*11+(e.sn||0));tl=-.08+z*.04;ox=z*1.5}}
+   if(e.chg>0)tl=.26;
+   if(e.hs>0){const h=e.hs/.3;tl-=h*.2;ox-=h*5}}
+  const fvD=(cp||e.fv==null)?e.f:(Math.abs(e.fv)<.06?(e.fv<0?-.06:.06):e.fv),brD=Math.sin(T*3+(X+e.f*ox)*.05)*1.2;
+  g.save();g.translate(X+e.f*ox,Y);g.scale(fvD*sc,sc);g.lineCap='round';g.lineJoin='round';
+  /* ---- 盾與短刀的位置：舉盾／後拉蓄力／前頂／盾裂脫手 ---- */
+  let sx=20,sy=-8,rot=0;
+  if(cp||brk){sx=26;sy=-4;rot=1.25}
+  else if(st===1){const p=cl(1-e.tm/(d.wu+(bigW?.25:0)),0,1);sx=lp(20,bigW?0:8,p);rot=lp(0,-.22,p)}
+  else if(st===2){const q=cl(1-e.tm/.18,0,1);sx=lp(bigW||bigS?0:6,bigS?60:42,q);rot=lp(-.22,.14,q)}
+  else if(st===3){const q=cl(1-e.tm/.3,0,1);sx=lp(bigS?60:42,20,q);rot=lp(.14,0,q)}
+  g.save();g.translate(0,-20+brD*.5);g.rotate(tl);g.translate(0,20);
+  /* 玄鐵札甲：金邊、護心鏡 */
+  pl([[-10,-56],[8,-56],[12,-24],[-13,-24]],ST,1.5);
+  if(!F){g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=1;for(let r=0;r<4;r++){g.beginPath();g.moveTo(-11,-51+r*7);g.lineTo(10,-51+r*7);g.stroke()}
+   g.strokeStyle=GD;g.lineWidth=1.4;g.beginPath();g.moveTo(8,-56);g.lineTo(12,-24);g.stroke();
+   g.fillStyle='#b9c0c8';g.strokeStyle=K;g.lineWidth=1.2;g.beginPath();g.arc(0,-43,4.6,0,TAU);g.fill();g.stroke()}
+  /* 腰帶（深紅）與金牌、鐵裙 */
+  g.strokeStyle=K;g.lineWidth=5;g.beginPath();g.moveTo(-12,-30);g.lineTo(10,-30);g.stroke();g.strokeStyle=RD;g.lineWidth=3;g.beginPath();g.moveTo(-12,-30);g.lineTo(10,-30);g.stroke();
+  pl([[-4,-31],[5,-31],[5,-21],[-4,-21]],GD,1.1);
+  pl([[-13,-21],[12,-21],[10,-12],[-11,-12]],SD,1.3);if(!F){g.strokeStyle=GD;g.lineWidth=1.4;g.beginPath();g.moveTo(-11,-13);g.lineTo(10,-13);g.stroke()}
+  /* 鐵吞肩：金邊 */
+  for(const px of[-9,9]){g.fillStyle=ST;g.strokeStyle=K;g.lineWidth=1.3;g.beginPath();g.ellipse(px,-55,6,5,px<0?-.3:.3,0,TAU);g.fill();g.stroke();
+   if(!F){g.strokeStyle=GD;g.lineWidth=1.2;g.beginPath();g.arc(px,-55,3.6,Math.PI*1.1,Math.PI*1.9);g.stroke()}}
+  /* 玄鐵盔：護頸、金脊、額帶、短紅纓（和長槍兵的鳳翅盔區分） */
+  g.save();g.translate(2,0);
+  pl([[-9,-66],[-13,-57],[-8,-55],[-6,-63]],SD,1.2);pl([[9,-66],[13,-57],[8,-55],[6,-63]],SD,1.2);
+  pl([[-10,-66],[-9,-78],[0,-84],[9,-78],[10,-66],[6,-68],[0,-70],[-6,-68]],ST,1.6);
+  g.strokeStyle=GD;g.lineWidth=2;g.beginPath();g.moveTo(0,-84);g.lineTo(0,-70);g.stroke();g.beginPath();g.moveTo(-9.5,-68);g.lineTo(9.5,-68);g.stroke();
+  g.fillStyle=RD;g.strokeStyle=K;g.lineWidth=1.3;g.beginPath();g.moveTo(-2.4,-83);g.quadraticCurveTo(-4+sw,-93,1,-98);g.quadraticCurveTo(5+sw,-91,2.4,-83);g.closePath();g.fill();g.stroke();
+  g.restore();
+  g.restore();
+  /* 盾後短刀：只露出刀身（前搖舉過頭、出招時從盾上刺出） */
+  if(!cp&&!brk){let bx0=sx-2,by0=-72,bx1=sx+9,by1=-97;
+   if(st===1){const p=cl(1-e.tm/(d.wu+(bigW?.25:0)),0,1);bx1=lp(sx+9,sx-16,p);by1=lp(-97,-108,p)}
+   else if(st===2){bx0=sx+6;by0=-70;bx1=sx+36;by1=-82}
+   g.strokeStyle=K;g.lineWidth=5;g.beginPath();g.moveTo(bx0,by0);g.lineTo(bx1,by1);g.stroke();
+   g.strokeStyle=F?'#fff':'#dfe4ea';g.lineWidth=3;g.beginPath();g.moveTo(bx0,by0);g.lineTo(bx1,by1);g.stroke()}
+  /* 金邊獸面塔盾 */
+  g.save();g.translate(sx,sy);g.rotate(rot);
+  g.beginPath();g.moveTo(-11,0);g.lineTo(11,0);g.lineTo(12,-58);g.quadraticCurveTo(0,-80,-12,-58);g.closePath();
+  g.fillStyle=F?'#fff':'#2f3946';g.fill();
+  g.lineWidth=5;g.strokeStyle=K;g.stroke();g.lineWidth=2.6;g.strokeStyle=GD;g.stroke();
+  if(!F){
+   g.strokeStyle='rgba(212,167,58,.55)';g.lineWidth=1.1;for(const yy of[-14,-52]){g.beginPath();g.moveTo(-10,yy);g.lineTo(10,yy);g.stroke()}
+   g.fillStyle='#d4a73a';g.strokeStyle=K;g.lineWidth=1.2;g.beginPath();g.arc(0,-33,7.2,0,TAU);g.fill();g.stroke();
+   g.fillStyle=K;g.beginPath();g.moveTo(-5,-36);g.lineTo(-1.5,-34);g.lineTo(-4.5,-32);g.closePath();g.fill();g.beginPath();g.moveTo(5,-36);g.lineTo(1.5,-34);g.lineTo(4.5,-32);g.closePath();g.fill();
+   g.strokeStyle=K;g.lineWidth=1.2;g.beginPath();g.moveTo(-3,-29);g.lineTo(3,-29);g.stroke();
+   g.fillStyle='#d4a73a';g.font='bold 10px KaiTi,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('禁',0,-63);
+   /* 盾勢：裂紋隨累積變多 */
+   g.strokeStyle='#0d0d0d';g.lineWidth=1.5;
+   const CR=[[[-8,-22],[-3,-28],[-6,-35]],[[7,-44],[2,-40],[6,-34]],[[-7,-50],[-2,-46],[-5,-40]],[[8,-18],[3,-22],[7,-27]],[[0,-16],[-2,-9]]];
+   for(let i=0;i<Math.min(gc,CR.length);i++){g.beginPath();CR[i].forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}}
+  g.restore();
+  /* 推盾衝撞的風痕 */
+  if(st===2&&e.tm>.06&&bigS)for(let i=1;i<=3;i++){g.strokeStyle='rgba(223,228,234,'+(.5-i*.12)+')';g.lineWidth=2;g.beginPath();g.moveTo(sx-14-i*14,-60);g.lineTo(sx-14-i*14,-14);g.stroke()}
+  /* 盾裂暈眩的星星＋盾勢圓點 */
+  if(!cp&&brk){for(let i=0;i<3;i++){const a=T*5+i*2.09;g.fillStyle='#e8c04a';g.strokeStyle=K;g.lineWidth=1;g.beginPath();g.arc(Math.cos(a)*13,-98+Math.sin(a)*3.5,3,0,TAU);g.fill();g.stroke()}}
+  else if(!cp&&gc>0){for(let i=0;i<GMAX;i++){g.beginPath();g.arc(-10+i*5,-108,1.9,0,TAU);if(i<gc){g.fillStyle='#b3261e';g.fill()}g.strokeStyle=K;g.lineWidth=1;g.stroke()}}
+  g.restore()}}
+}
 </script>
 
 </body></html>
