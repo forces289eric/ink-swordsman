@@ -2239,7 +2239,7 @@ if(!fl){g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=.9;g.beginPath();g.arc(
  else if(k==='w'){if(k0==='c'){pl([[-23,-62],[0,-83],[23,-62],[0,-58]],col('#cfae6e'),1.6);g.strokeStyle='rgba(90,60,20,.6)';g.lineWidth=1;for(const q of[-11,0,11]){g.beginPath();g.moveTo(0,-83);g.lineTo(q,-60);g.stroke()}}else{g.fillStyle=K;g.beginPath();g.arc(0,-63,10,Math.PI,TAU);g.fill();pl([[-9,-70],[9,-70],[7,-77],[-7,-77]],col('#222'),1.8);g.fillStyle=K;g.beginPath();g.arc(0,-81,4,0,TAU);g.fill()}pl([[-3,-54],[6,-54],[1,-41]],col('#e8e8e8'),1.2)}
  else if(k==='h'){g.fillStyle=col(o.ac);g.fillRect(-10,-71,20,4);ln(1,-68,9,-65.5,K,3.2);ln(-3,-59,9,-58,K,2);g.fillStyle=col('#c99a2e');g.beginPath();g.arc(-9,-60,2,0,TAU);g.fill()}
  else if(k==='j'){g.fillStyle=col(o.rb);for(const x0 of[-9,9]){g.beginPath();g.arc(x0,-68,3.6,0,TAU);g.fill();g.stroke()}g.fillStyle=col('#c99a2e');g.beginPath();g.arc(0,-70,1.8,0,TAU);g.fill()}else if(k==='e'){for(const x0 of[-5,5]){g.fillStyle=col('#e8f0c0');g.strokeStyle=K;g.lineWidth=1.4;g.beginPath();g.arc(x0,-74,3.8,0,TAU);g.fill();g.stroke();g.fillStyle=K;g.beginPath();g.arc(x0,-74,1.6,0,TAU);g.fill()}}else if(k==='u'){g.fillStyle=col(o.ac);g.fillRect(-10,-72,20,3);g.beginPath();g.moveTo(-6,-72);g.lineTo(0,-82);g.lineTo(6,-72);g.closePath();g.fill();g.fillStyle=col('rgba(200,60,40,.6)');g.beginPath();g.arc(-5.5,-58,2.2,0,TAU);g.fill();g.beginPath();g.arc(5.5,-58,2.2,0,TAU);g.fill()}else if(!o.nh){g.fillStyle=K;g.beginPath();g.moveTo(-9,-58);g.lineTo(9,-58);g.lineTo(5,-48);g.lineTo(0,-44);g.lineTo(-5,-48);g.closePath();g.fill();ln(0,-70,9,-58,'#b3261e',2);
-  pl([[-12,-66],[-11,-75],[0,-80],[11,-75],[12,-66]],col('#4a4a52'));ln(-11.5,-69,11.5,-69,col('#c99a2e'),2);g.fillStyle=col('#b3261e');g.beginPath();g.arc(0,-73,2.2,0,TAU);g.fill();}
+  if(k==='B'&&!o.vis)bwHelm(o,fl,sw);else{pl([[-12,-66],[-11,-75],[0,-80],[11,-75],[12,-66]],col('#4a4a52'));ln(-11.5,-69,11.5,-69,col('#c99a2e'),2);g.fillStyle=col('#b3261e');g.beginPath();g.arc(0,-73,2.2,0,TAU);g.fill();}}
  /* 眼 */
  if(k==='w'){g.fillStyle=fl?'#fff':'#5ad0ff';g.fillRect(3,k0==='c'?-56:-65,4,2)}else if(k==='B'){g.fillStyle=fl?'#fff':(o.eye||'#ff3a2a');g.fillRect(3,-65,4,3)}else if(k==='d'){g.fillStyle=fl?'#fff':'#8fe060';g.fillRect(3,-56,4,2)}else if(k0==='x'){g.fillStyle=fl?'#fff':'#d070ff';g.fillRect(3,-66,5,2.6)}else if(o.fem){}else if(k==='f'){g.fillStyle=fl?'#fff':'#fff';g.fillRect(3,-66,5,2);g.fillStyle=K;g.fillRect(5,-66,2,2)}else if(!o.nh){g.fillStyle=o.eye||K;g.fillRect(3,-65,3,3)}
  visFront(o);
@@ -4080,6 +4080,45 @@ function dArmor(o,k,fl,sw,mvs,wph){
  for(let i=0;i<n;i++){const x=-W1+sp*(i+.5),a=Math.sin((wph||0)+i*.8)*.09*mv+sw*.025*(i%2?1:-1)+(mv>.3?-.05:0);
   g.save();g.translate(x,-19);g.rotate(a);plate([[-sp*.5+.4,0],[sp*.5-.4,0],[sp*.5-1,11],[0,13.5],[-sp*.5+1,11]],1.3);g.restore()}
 }
+
+
+/* ---------- v503：黑風寨主頭盔——黑鐵獸角盔（骨白牛角、金脊盔縫、鉚釘額箍、骷髏盔徽、後頸甲片、迎風黑纓；殘血狂怒時盔徽雙目與纓內轉亮紅） ---------- */
+function bwHelm(o,fl,sw){
+ const K='#1c1c1c',en=o.en||{},rg=en.rage?1:0,ph=(o.x||0)*.05,fc=c=>fl?'#fff':c,
+  poly=(pts,f,lw)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill();g.lineWidth=lw||1.5;g.strokeStyle=K;g.stroke()},
+  w1=Math.sin(T*4+ph)*3,w2=Math.sin(T*3.3+ph+1.2)*3.4,mvo=o.mv?8:0;
+ g.save();g.lineCap='round';g.lineJoin='round';
+ /* 黑纓：兩束，隨風與走動後飄 */
+ for(const[wd,c]of[[5.4,'#14110f'],[2.4,rg?'#ff5a40':'#a8281e']]){
+  g.strokeStyle=fc(c);g.lineWidth=wd;
+  g.beginPath();g.moveTo(-2,-80);g.bezierCurveTo(-9,-91+w1*.4,-21+w1,-90+w2*.5,-33+w1*1.4-mvo,-77+w2);g.stroke();
+  g.lineWidth=wd*.8;g.beginPath();g.moveTo(-2,-79);g.bezierCurveTo(-8,-85,-15+w2,-82+w1*.4,-26+w2*1.3-mvo*.8,-69+w1);g.stroke()}
+ /* 牛角：骨白、微內彎，左右各一 */
+ for(const m of[-1,1]){
+  poly([[m*9,-70],[m*14,-71.5],[m*18,-80],[m*15.6,-91.5],[m*13.4,-81.5],[m*8.6,-76]],fc('#dcd2b2'),1.5);
+  if(!fl){g.strokeStyle='rgba(110,90,50,.55)';g.lineWidth=.8;for(const[a,b]of[[-75,13.8],[-80,15.2],[-85,15.4]]){g.beginPath();g.moveTo(m*(b-3.2),a);g.lineTo(m*(b+1.6),a-1.2);g.stroke()}}
+  g.fillStyle=fc('#a07a24');g.beginPath();g.ellipse(m*11.6,-72.6,3.4,2.2,m*.5,0,TAU);g.fill();g.lineWidth=1.1;g.strokeStyle=K;g.stroke()}
+ /* 盔體：鋼灰漸層（與肩甲同色系） */
+ const gr=g.createLinearGradient(-12,-79,12,-65);gr.addColorStop(0,'#aab0bc');gr.addColorStop(.45,'#5e6470');gr.addColorStop(1,'#25282f');
+ g.beginPath();g.arc(0,-66,12.6,Math.PI,TAU);g.closePath();g.fillStyle=fl?'#fff':gr;g.fill();g.lineWidth=2;g.strokeStyle=K;g.stroke();
+ if(!fl){
+  g.strokeStyle='rgba(20,20,24,.38)';g.lineWidth=.9;g.beginPath();g.ellipse(0,-66,8.4,12.4,0,Math.PI,TAU);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=1.3;g.beginPath();g.arc(0,-66,10.6,Math.PI*1.1,Math.PI*1.46);g.stroke()}
+ /* 金脊盔縫＋頂座 */
+ g.strokeStyle=fc('#c99a2e');g.lineWidth=1.7;g.beginPath();g.ellipse(0,-66,4.2,12.4,0,Math.PI,TAU);g.stroke();
+ poly([[-2.6,-78.4],[2.6,-78.4],[2.2,-81.4],[0,-83.2],[-2.2,-81.4]],fc('#c99a2e'),1.3);
+ /* 額箍：黑鐵＋金邊＋鉚釘 */
+ g.fillStyle=fc('#2a2c33');g.fillRect(-13,-69.4,26,3.8);g.lineWidth=1.6;g.strokeStyle=K;g.strokeRect(-13,-69.4,26,3.8);
+ g.fillStyle=fc('#c99a2e');g.fillRect(-12.2,-69,24.4,.9);
+ for(const q of[-10.5,-7,-3.5,0,3.5,7,10.5]){g.beginPath();g.arc(q,-67.2,.85,0,TAU);g.fill()}
+ /* 骷髏盔徽（偏向臉前） */
+ g.fillStyle=fc('#e8e0c8');g.lineWidth=1;g.strokeStyle=K;g.beginPath();g.arc(4,-75,3,0,TAU);g.fill();g.stroke();
+ g.fillRect(2.6,-72.6,2.8,1.8);g.strokeRect(2.6,-72.6,2.8,1.8);
+ if(!fl){g.fillStyle=rg?'#ff3a2a':K;for(const q of[2.6,5.4]){g.beginPath();g.arc(q,-75.3,.95,0,TAU);g.fill()}}
+ /* 後頸甲片 */
+ poly([[-13,-67],[-12.6,-56],[-8.4,-53.6],[-6,-57],[-6.4,-66]],fc('#30333b'),1.5);
+ if(!fl){g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=.8;for(const y of[-63.4,-60,-57]){g.beginPath();g.moveTo(-12.4,y);g.lineTo(-6.6,y+.4);g.stroke()}}
+ g.restore()}
 
 /* ---------- v57：反派動作優化 ---------- */
 var CP=[];
