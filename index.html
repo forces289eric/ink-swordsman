@@ -4082,17 +4082,11 @@ function dArmor(o,k,fl,sw,mvs,wph){
 }
 
 
-/* ---------- v503：黑風寨主頭盔——黑鐵獸角盔（骨白牛角、金脊盔縫、鉚釘額箍、骷髏盔徽、後頸甲片、迎風黑纓；殘血狂怒時盔徽雙目與纓內轉亮紅） ---------- */
+/* ---------- v503：黑風寨主頭盔——黑鐵獸角盔（骨白牛角、金脊盔縫、鉚釘額箍、骷髏盔徽、後頸甲片；殘血狂怒時盔徽雙目轉亮紅） ---------- */
 function bwHelm(o,fl,sw){
- const K='#1c1c1c',en=o.en||{},rg=en.rage?1:0,ph=(o.x||0)*.05,fc=c=>fl?'#fff':c,
-  poly=(pts,f,lw)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill();g.lineWidth=lw||1.5;g.strokeStyle=K;g.stroke()},
-  w1=Math.sin(T*4+ph)*3,w2=Math.sin(T*3.3+ph+1.2)*3.4,mvo=o.mv?8:0;
+ const K='#1c1c1c',en=o.en||{},rg=en.rage?1:0,fc=c=>fl?'#fff':c,
+  poly=(pts,f,lw)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill();g.lineWidth=lw||1.5;g.strokeStyle=K;g.stroke()};
  g.save();g.lineCap='round';g.lineJoin='round';
- /* 黑纓：兩束，隨風與走動後飄 */
- for(const[wd,c]of[[5.4,'#14110f'],[2.4,rg?'#ff5a40':'#a8281e']]){
-  g.strokeStyle=fc(c);g.lineWidth=wd;
-  g.beginPath();g.moveTo(-2,-80);g.bezierCurveTo(-9,-91+w1*.4,-21+w1,-90+w2*.5,-33+w1*1.4-mvo,-77+w2);g.stroke();
-  g.lineWidth=wd*.8;g.beginPath();g.moveTo(-2,-79);g.bezierCurveTo(-8,-85,-15+w2,-82+w1*.4,-26+w2*1.3-mvo*.8,-69+w1);g.stroke()}
  /* 牛角：骨白、微內彎，左右各一 */
  for(const m of[-1,1]){
   poly([[m*9,-70],[m*14,-71.5],[m*18,-80],[m*15.6,-91.5],[m*13.4,-81.5],[m*8.6,-76]],fc('#dcd2b2'),1.5);
@@ -7211,7 +7205,7 @@ GCH[21]=()=>({t:'魔宮的去留',a:'魔宮至尊已倒。魔宮的兵、鐵，�
 GCH[16]=()=>({t:'血月刀魔的請求',a:'他求的不是饒命，是停下來。',o:[
  {t:'成全他',f:()=>{SPARED[LV]=3;return{tx:'成全',l:[['旁白','少年想起酒仙那句話：「你收劍那一下，我認得。」'],['旁白','少年握住刀身，把自己的劍鞘緩緩套上去，一寸一寸，把血刀收了進去。地上的血紋一道道褪去。'],['旁白','刀魔閉上眼，像是鬆了一口氣。月光落在他臉上，已經是白的。'],['旁白','少年望著荒原盡頭，細雨飄落，一座斷橋橫在雨中。']]}}},
  {t:'轉身離開，讓他自己撐過這夜',f:()=>{SPARED[LV]=1;return{tx:'放過',l:[['旁白','少年沒有碰那把刀，轉身走向荒原盡頭。'],['血月刀魔','……這一夜，我自己撐。'],['旁白','少年望著荒原盡頭，細雨飄落，一座斷橋橫在雨中。']]}}}]});
-function aliPool(){const a=[];for(let i=0;i<LV&&i<21;i++)if(SPARED[i]===1)a.push(i);return a}
+function aliPool(){const a=[];if(PART===2)return a;/* v506 第二章：被放過的關主不再助戰 */for(let i=0;i<LV&&i<21;i++)if(SPARED[i]===1)a.push(i);return a}
 function allyEnt(id){const bc=LEVELS[id].boss;return{k:bc.k,x:0,y:GY,vx:0,f:1,hp:100,mx:100,st:0,tm:0,cd:0,fl:0,sw:-1,mv:0,chg:0,cs:0,ds:0,ph:0,dead:0,wp:0,ms:0,hs:0,ap:0,sn:Math.random()*6.28,vis:bc.vis,sc:bc.sc||1}}
 function allyNear(x){return E.filter(e=>!e.dead&&Math.abs(e.x-x)<480&&Math.abs(e.y-P.y)<140).sort((u,v)=>Math.abs(u.x-x)-Math.abs(v.x-x))}
 function tryAssist(){const a=aliPool();if(!a.length){ALYT=3;return}
@@ -8298,7 +8292,7 @@ window.toPart2=function(){try{localStorage.setItem('inkP1',JSON.stringify({sp:SP
   if(PART===2&&LV===8&&boss&&lock&&!boss.dead&&!B9){B9=1;p2Guards();if(P2HELP>0){if(P2IDS.length)p2Help();else boss.hp=Math.max(1,Math.round(boss.hp*(1-P2HELP)))}}}}
   /* 第 9 關：禁軍統領帶 5 名文官長矛護衛；被放過的人（最多 3 位）衝入戰場只打護衛，護衛清完就離開 */
 var P2G=[];
-function p2Guards(){P2G=[];for(let j=0;j<5;j++){const g=spawn(j>=3?'D':'S',cam+W-120-j*90);P2G.push(g)}txt('盾前槍後，護衛隊列陣！',cam+W-200,GY-190,22,'#b3261e')}
+function p2Guards(){P2G=[];for(let j=0;j<5;j++){const g=spawn(j>=3?'D':j===0?'W':'S',cam+W-120-j*90);P2G.push(g)}txt('盾前槍後，護衛隊列陣！',cam+W-200,GY-190,22,'#b3261e')}
 function p2Help(){const h=P2IDS.length;
  txt('援軍來了！',cam+W/2,GY-210,22,'#c99a2e');
  P2IDS.forEach((id,i)=>{const bc=CHAPTERS[1].levels[id].boss,d=CHAPTERS[1].ally[id];
@@ -13202,7 +13196,7 @@ var AAR=[];
    後陣：禁軍弓手不會越過同側最後一排的近戰禁軍，站在陣尾後 70px 以上（最遠 340px，仍在畫面內）；該側沒有近戰時才照原本的拉開距離。
    首次成陣時喊「結陣！盾前弓後」。調整 ENGN（貼身人數）、WAIT0／WSTEP（列隊距離）、BEHIND（弓手退後距離）即可。 */
 {const PN={'御花園':1,'午門':1,'金鑾殿前':1,'司禮監':1},MEL={n:1,J:1,S:1,p:1,D:1},ENGN=2,WAIT0=120,WSTEP=34,BEHIND=70;
- const isP=()=>PART===2&&S==='play'&&LEVELS[LV]&&PN[LEVELS[LV].name]&&!window.__rescue&&!window.__q3run;
+ const isP=()=>PART===2&&S==='play'&&LEVELS[LV]&&(PN[LEVELS[LV].name]||window.__bgf)&&!window.__rescue&&!window.__q3run;
  const mel=e=>MEL[e.k]&&!e.dead&&e!==boss;
  let ENG=[],say=0,fmOn=0;
  const _u=upd;upd=function(dt){fmOn=!!isP();
@@ -13356,6 +13350,166 @@ WP.D=[30,'rgba(0,0,0,0)',.01];
   else if(!cp&&gc>0){for(let i=0;i<GMAX;i++){g.beginPath();g.arc(-10+i*5,-108,1.9,0,TAU);if(i<gc){g.fillStyle='#b3261e';g.fill()}g.strokeStyle=K;g.lineWidth=1;g.stroke()}}
   g.restore()}}
 }
+/* ===== v504 禁衛網兵（W）：禁軍陣形的「定身」單位 =====
+   實作上是弓手(A)的變體：沿用弓手的站位（躲在盾兵後）、AI 與繪製，另外加上撒網。
+   【撒網】每 6.5 秒一次：地面先出現預警圈，0.85 秒後落網。圈內且貼地的玩家被網住 1.4 秒（不能移動、跳躍）。
+   【破解】跳起或閃避穿過可完全避開；被網住後連按攻擊每下縮短 0.2 秒，按閃避直接掙破但吃 6 點傷。
+   【保護】掙脫後 0.8 秒內不會再被網住。網兵在冷卻中照常射箭。
+   【接線】SP 裡 'A' 約 35% 換成 'W'；御花園護衛隊末位改網兵；關主 8、9 的召喚清單各加一個 'W'。 */
+{
+const NETR=54,NETD=.85,NETCD=6.5,ROOT=1.4,IMM=.8;
+let NETS=[];
+const isPal=()=>PART===2&&LEVELS[LV]&&({'御花園':1,'午門':1,'金鑾殿前':1,'司禮監':1})[LEVELS[LV].name];
+const _sp=spawn;spawn=function(k,x){if(k==='W'){const e=_sp('A',x);e.net=1;e.ncd=3;return e}return _sp(k,x)};
+const _ll=loadLevel;loadLevel=function(){const r=_ll.apply(this,arguments);NETS=[];if(P)P.rt=0;
+ if(isPal())for(const q of SP){if(q.k==='A'&&Math.random()<.6)q.k='W';else if(q.k==='n'&&Math.random()<.12)q.k='W'}return r};
+const _rs=reset;reset=function(){NETS=[];const r=_rs.apply(this,arguments);if(P)P.rt=0;return r};
+{const Ls=CHAPTERS[2].levels;for(const k of[8,9])if(Ls[k]&&Ls[k].boss&&Ls[k].boss.mn&&Ls[k].boss.mn.indexOf('W')<0)Ls[k].boss.mn.push('W')}
+try{const _pg=p2Guards;p2Guards=function(){_pg();const g=P2G&&P2G[0];if(g&&!g.net&&g.k!=='A'){g.dead=true;g.hp=0;P2G[0]=spawn('W',g.x)}}}catch(_){}
+const _st=strike;strike=function(e){
+ if(e.k==='A'&&e.net&&(e.ncd||0)<=0&&!(P.rt>0)&&(P.rtI||0)<=0&&!NETS.some(n=>n.t<NETD+.1)){
+  e.ncd=NETCD;const tx=cl(P.x+P.vx*.25,cam+30,lock?cam+W-30:LEN-30);
+  NETS.push({x0:e.x+e.f*30,y0:GY-50,tx,t:0,hit:0,dm:ED.A.dm});
+  txt('撒網！',e.x,e.y-130,20,'#8a6a3a');try{SFX.estrike('f')}catch(_){}e.x-=e.f*8;return}
+ return _st.apply(this,arguments)};
+const _ue=upE;upE=function(e,dt){if(e.net)e.ncd=(e.ncd||0)-dt;return _ue(e,dt)};
+const _ub=upBB;upBB=function(dt){_ub(dt);if(S!=='play')return;
+ for(const n of NETS){n.t+=dt;
+  if(!n.hit&&n.t>=NETD){n.hit=1;
+   if(Math.abs(P.x-n.tx)<NETR&&P.y>GY-60&&P.dash<=0&&!(P.rt>0)&&(P.rtI||0)<=0){P.rt=ROOT;P.rtM=ROOT;P.vx=0;P.at=0;P.ab=0;txt('被網住！連按攻擊掙脫',P.x,P.y-110,20,'#8a6a3a');shake=Math.max(shake,.15)}
+   else dust(n.tx,GY,3)}}
+ NETS=NETS.filter(n=>n.t<NETD+.7)};
+const _up=upd;upd=function(dt){
+ if((P.rtI||0)>0)P.rtI-=dt;
+ if(!(P.rt>0)||S!=='play')return _up.apply(this,arguments);
+ P.rt-=dt;
+ if(jp.a){P.rt-=.2;ink(P.x,P.y-40,3,'#8a6a3a')}
+ if(jp.d&&P.rt>0){P.rt=0;P.inv=Math.min(P.inv,0);hurtP(6,P.x+P.f*30);txt('掙破！',P.x,P.y-100,18,'#b3261e')}
+ const h={l:hold.l,r:hold.r,j:hold.j};
+ if(P.rt>0){hold.l=hold.r=hold.j=0;jp.j=jp.a=jp.d=jp.s=0;P.ab=0;P.jb=0;P.at=0;P.vx=0}
+ let r;try{r=_up.apply(this,arguments)}finally{hold.l=h.l;hold.r=h.r;hold.j=h.j}
+ if(P.rt>0)P.vx=0;
+ if(P.rt<=0){P.rt=0;P.rtI=IMM}
+ return r};
+const _dt=drawTrail;drawTrail=function(){_dt.apply(this,arguments);if(S!=='play')return;
+ g.save();g.lineCap='round';
+ const lat=(x,y,rx,ry,al,col)=>{g.globalAlpha=al;g.strokeStyle=col;g.lineWidth=1.4;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();
+  for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(x+i*rx/3.4,y-ry*Math.sqrt(Math.max(0,1-(i/3.4)**2)));g.lineTo(x+i*rx/3.4,y+ry*Math.sqrt(Math.max(0,1-(i/3.4)**2)));g.stroke();
+   g.beginPath();g.moveTo(x-rx*Math.sqrt(Math.max(0,1-(i/3.4)**2)),y+i*ry/3.4);g.lineTo(x+rx*Math.sqrt(Math.max(0,1-(i/3.4)**2)),y+i*ry/3.4);g.stroke()}};
+ for(const n of NETS){
+  if(n.t<NETD){const k=n.t/NETD,x=lp(n.x0,n.tx,k),y=lp(n.y0,GY-6,k)-Math.sin(k*Math.PI)*110;
+   g.globalAlpha=.25+.3*k;g.fillStyle='#8a6a3a';g.beginPath();g.ellipse(n.tx,GY-2,NETR*k,9*k,0,0,TAU);g.fill();
+   g.globalAlpha=.8;g.strokeStyle='#b3261e';g.setLineDash([6,5]);g.lineWidth=2;g.beginPath();g.ellipse(n.tx,GY-2,NETR,10,0,0,TAU);g.stroke();g.setLineDash([]);
+   lat(x,y,10+16*k,6+10*k,.95,'#4a3a22')}
+  else lat(n.tx,GY-4,NETR,10,Math.max(0,1-(n.t-NETD)/.7)*.9,'#4a3a22')}
+ if(P.rt>0){const k=Math.max(.5,P.rt/(P.rtM||ROOT));lat(P.x,P.y-36,34,46,.9,'#4a3a22');
+  g.globalAlpha=1;g.fillStyle='rgba(28,28,28,.7)';g.fillRect(P.x-24,P.y-108,48,6);g.fillStyle='#c99a2e';g.fillRect(P.x-23,P.y-107,46*(P.rt/(P.rtM||ROOT)),4)}
+ g.restore()};
+const _d=eDraw;eDraw=function(e,cp){const r=_d(e,cp);if(!(e&&e.k==='A'&&e.net))return r;
+ const X=cp?cp.x:e.x,Y=cp?cp.y:e.y,f=cp?(cp.f||1):e.f;g.save();g.translate(X,Y);g.lineCap='round';
+ g.strokeStyle='#1c1c1c';g.fillStyle='#b99a62';g.lineWidth=1.4;g.beginPath();g.arc(f*-12,-52,8,0,TAU);g.fill();g.stroke();
+ g.strokeStyle='#4a3a22';g.lineWidth=1;g.beginPath();g.moveTo(f*-12-8,-52);g.lineTo(f*-12+8,-52);g.moveTo(f*-12,-60);g.lineTo(f*-12,-44);g.stroke();
+ const rd=(e.ncd||0)<=0;g.fillStyle=rd?'#b3261e':'#8a8f9a';g.strokeStyle='#efe7d2';g.lineWidth=3;g.font='bold 20px KaiTi,serif';g.textAlign='center';g.textBaseline='middle';g.strokeText('網',0,-112);g.fillText('網',0,-112);
+ g.strokeStyle='#8a6a3a';g.lineWidth=2;g.beginPath();g.moveTo(f*-4,-86);g.quadraticCurveTo(f*-26,-70,f*-18,-40);g.stroke();g.restore();return r};
+}
+
+/* ===== v505 第二章關主調禁軍列陣 =====
+   第二章每個關主（雨夜修羅（護城暗渠）例外；御花園已有專屬護衛隊、戶部／國子監／午門已有各自的護駕機制，這四關不動）都會：
+   ①開戰時喊「禁軍列陣」，帶一小隊隨從：盾兵在最前、槍兵／錦衣衛居中、弓手／網兵在最後貼著關主。
+   ②進入二階段時再補一支較大的隊伍（取代原本從兩側出現的召喚）。
+   ③血量低於 70%、45% 時，若場上隨從全滅，各補一次援軍（最多兩次）。
+   場上有隨從時啟用「盾前弓後」輪流貼身的陣形 AI（原本只有皇城四關有）。
+   調整：下方 R 表每關的 s(開戰)／p(二階段)；字母 D盾 S槍 J錦衣衛 A弓 W網。 */
+{
+const R0={0:{s:['D','S'],p:['D','D','S','A']},1:{s:['D','S'],p:['D','D','S','A']},2:{s:['D','S','W'],p:['D','S','S','A']},
+ 5:{s:['J','J','W'],p:['D','J','J','A','W']},6:{s:['J','J','A'],p:['D','J','J','A','W']},
+ 10:{s:['D','S','A'],p:['D','D','S','S','A','W']},11:{s:['D','J','S','A'],p:['D','D','J','S','A','W']}};
+const RK={D:0,J:1,S:1,A:2,W:2};
+let BG={b:null,rf:0,cd:0};
+const ok=()=>PART===2&&LEVELS[LV]&&R0[LV]&&boss&&!boss.dead&&lock;
+const alive=()=>E.filter(o=>o!==boss&&!o.dead&&!o.cl&&RK[o.k]!=null).length;
+const form=(list,say)=>{const ks=list.slice().sort((a,b)=>RK[a]-RK[b]),n=ks.length,side=P.x>=boss.x?1:-1,lo=cam+36,hi=cam+W-36;
+ ks.forEach((k,i)=>{const x=cl(boss.x+side*(70+(n-1-i)*82),lo,hi),e=spawn(k,x);e.f=P.x>e.x?1:-1;e.ap=.3;e.cd=.8+i*.3;ink(e.x,e.y-40,8,'#6a5a3a')});
+ txt(say,boss.x+side*60,GY-200,24,'#b3261e');try{SFX.intro()}catch(_){}window.__bgf=1};
+const _ll=loadLevel;loadLevel=function(){BG={b:null,rf:0,cd:0};window.__bgf=0;return _ll.apply(this,arguments)};
+const _rs=reset;reset=function(){BG={b:null,rf:0,cd:0};window.__bgf=0;return _rs.apply(this,arguments)};
+const _bp=bossPhase;bossPhase=function(e){
+ if(!(e===boss&&ok()))return _bp(e);
+ const m=e.mn;e.mn=[];try{_bp(e)}finally{e.mn=m}
+ form(R0[LV].p,'全軍壓上！')};
+const _u=upd;upd=function(dt){_u.apply(this,arguments);
+ if(S!=='play'||!ok()||DLG||CHO)return;
+ if(BG.b!==boss){BG={b:boss,rf:0,cd:0};form(R0[LV].s,'禁軍列陣！');return}
+ if(BG.cd>0){BG.cd-=dt;return}
+ const hp=boss.hp/boss.mx;
+ if(BG.rf<2&&hp<(BG.rf?.45:.7)&&alive()===0){BG.rf++;BG.cd=8;form(R0[LV].p.slice(0,4),'援軍到！')}};
+}
+
+/* ===== v508 禁軍統領・號令三軍（御花園關主）=====
+   統領不只自己出手，還會指揮場上的禁軍（盾 D、槍 S、弓／網 A）：
+   ①令旗：開戰時所有隨從受令旗加持，傷害 +10%，頭上有小紅旗。
+   ②盾牆：「盾牆！」盾兵 4 秒內承傷只剩 45%、不被擊退。
+   ③槍陣齊刺：「槍陣——刺！」每名槍兵腳下前方出現紅色預警，0.9 秒後同時突刺，站在預警裡會中招；跳起或退開可避。
+   ④放箭：「放箭！」所有弓手／網兵依序出手。
+   ⑤補位：隨從剩 2 人以下時「補位！」補一盾一槍（最多 2 次）。
+   號令順序：盾牆→槍陣→放箭 循環（二階段間隔變短、多一輪）；號令時有紅線從統領連到被點名的隨從。 */
+{
+const isB=()=>PART===2&&LV===8&&!!boss&&!boss.dead&&!!lock&&boss.vis==='guard'&&S==='play';
+const gs=()=>E.filter(o=>o!==boss&&!o.dead&&!o.cl&&(o.k==='D'||o.k==='S'||o.k==='A'));
+let CM={t:3.5,n:0,rf:0,vol:[],spz:[],ln:0,lk:[],b:null};
+window.CMD=()=>CM;
+const rs=()=>{CM={t:3.5,n:0,rf:0,vol:[],spz:[],ln:0,lk:[],b:null}};
+const _ll=loadLevel;loadLevel=function(){rs();return _ll.apply(this,arguments)};
+const _rs=reset;reset=function(){rs();return _rs.apply(this,arguments)};
+const link=(l,col)=>{CM.lk=l.map(e=>({e,c:col}));CM.ln=1};
+const cast=()=>{const p2=!!boss.ph,G=gs(),seq=p2?['wall','spear','volley','spear','wall','volley']:['wall','spear','volley'];
+ let k=seq[CM.n++%seq.length];
+ if(G.length<=2&&CM.rf<2){k='rally'}
+ const bx=boss.x,by=boss.y-168;
+ if(k==='rally'){CM.rf++;const side=P.x>=boss.x?1:-1;
+  for(const kk of['D','S']){const e=spawn(kk,cl(bx+side*(kk==='D'?150:90),cam+40,cam+W-40));e.f=P.x>e.x?1:-1;e.ap=.3;e.bn=1;e.dmx=(e.dmx||1)*1.1;ink(e.x,e.y-40,8,'#6a5a3a')}
+  txt('補位！',bx,by,26,'#8a2a22');try{SFX.intro()}catch(_){}return}
+ if(!G.length)return;
+ if(k==='wall'){const D=G.filter(e=>e.k==='D');if(!D.length){CM.t=.4;return}
+  for(const e of D)e.wall=4;link(D,'#d4a73a');txt('盾牆！',bx,by,26,'#8a6a1c');try{SFX.slam()}catch(_){}}
+ else if(k==='spear'){const S2=G.filter(e=>e.k==='S');if(!S2.length){CM.t=.4;return}
+  for(const e of S2)CM.spz.push({e,t:0,w:.9,x:e.x,f:e.f,hit:0});link(S2,'#b3261e');txt('槍陣——刺！',bx,by,26,'#8a2a22');try{SFX.estrike('w')}catch(_){}}
+ else{const A=G.filter(e=>e.k==='A');if(!A.length){CM.t=.4;return}
+  A.forEach((e,i)=>CM.vol.push({e,t:i*.22+.3}));link(A,'#3e5a6e');txt('放箭！',bx,by,26,'#3e5a6e');try{SFX.estrike('f')}catch(_){}}};
+const _u=upd;upd=function(dt){_u.apply(this,arguments);
+ if(!isB()){return}
+ if(DLG||CHO||stop>0)return;
+ /* 令旗加持 */
+ for(const e of gs())if(!e.bn){e.bn=1;e.dmx=(e.dmx||1)*1.1}
+ for(const e of gs())if(e.wall>0)e.wall-=dt;
+ if(CM.ln>0)CM.ln-=dt*1.3;
+ CM.t-=dt;if(CM.t<=0){CM.t=boss.ph?4.6:6.2;cast()}
+ /* 槍陣齊刺 */
+ for(const z of CM.spz){if(z.e.dead){z.hit=1;continue}z.t+=dt;if(z.t<z.w-.15){z.x=z.e.x;z.f=z.e.f}
+  if(!z.hit&&z.t>=z.w){z.hit=1;const e=z.e,reach=170,dx=(P.x-z.x)*z.f;
+   ink(z.x+z.f*60,e.y-40,6,'#8a8f9a');shake=Math.max(shake,.15);try{SFX.estrike('w')}catch(_){}
+   e.x=cl(e.x+z.f*18,cam+20,lock?cam+W-20:LEN-20);
+   if(dx>-10&&dx<reach&&Math.abs(P.y-e.y)<90)hurtP(Math.round(ED.S.dm*(e.dmx||1)*1.2),z.x)}}
+ CM.spz=CM.spz.filter(z=>!z.hit||z.t<z.w+.3);
+ /* 放箭 */
+ for(const v of CM.vol){v.t-=dt;if(v.t<=0&&!v.d){v.d=1;if(!v.e.dead)strike(v.e)}}
+ CM.vol=CM.vol.filter(v=>!v.d)};
+const _he=hurtE;hurtE=function(e,dm,kb,big){if(e&&e.k==='D'&&e.wall>0&&!e.dead){dm*=.45;if(typeof kb==='number')kb=0}return _he.call(this,e,dm,kb,big)};
+const _dt=drawTrail;drawTrail=function(){_dt.apply(this,arguments);if(!isB())return;
+ g.save();g.lineCap='round';
+ if(CM.ln>0)for(const l of CM.lk){if(l.e.dead)continue;g.globalAlpha=Math.min(1,CM.ln)*.8;g.strokeStyle=l.c;g.lineWidth=2.4;g.setLineDash([8,6]);g.beginPath();g.moveTo(boss.x,boss.y-90);g.quadraticCurveTo((boss.x+l.e.x)/2,Math.min(boss.y,l.e.y)-150,l.e.x,l.e.y-84);g.stroke();g.setLineDash([])}
+ for(const z of CM.spz){if(z.hit||z.e.dead)continue;const k=Math.min(1,z.t/z.w);g.globalAlpha=.18+.4*k;g.fillStyle='#b3261e';
+  const x0=z.x,x1=z.x+z.f*170;g.beginPath();g.moveTo(x0,GY-2);g.lineTo(x1,GY-2);g.lineTo(x1,GY-30);g.lineTo(x0,GY-30);g.closePath();g.fill();
+  g.globalAlpha=.9;g.strokeStyle='#b3261e';g.lineWidth=2;g.beginPath();g.moveTo(x1,GY-30);g.lineTo(x1+z.f*14,GY-16);g.lineTo(x1,GY-2);g.stroke()}
+ g.restore()};
+const _d=eDraw;eDraw=function(e,cp){const r=_d(e,cp);if(cp||!e||e.dead||!(e.bn||e.wall>0)||!isB())return r;
+ g.save();g.translate(e.x,e.y);
+ if(e.wall>0){const f=e.f;g.globalAlpha=.25+.15*Math.sin(T*8);g.fillStyle='#d4a73a';g.beginPath();g.ellipse(f*18,-44,22,52,0,0,TAU);g.fill();g.globalAlpha=.9;g.strokeStyle='#d4a73a';g.lineWidth=2;g.stroke()}
+ if(e.bn){g.globalAlpha=1;const fx=-14,fy=-132;g.strokeStyle='#1c1c1c';g.lineWidth=2;g.beginPath();g.moveTo(fx,fy+16);g.lineTo(fx,fy);g.stroke();
+  g.fillStyle='#b3261e';g.beginPath();g.moveTo(fx,fy);g.lineTo(fx+14,fy+4+Math.sin(T*6));g.lineTo(fx,fy+9);g.closePath();g.fill();g.stroke()}
+ g.restore();return r};
+}
+
 </script>
 
 </body></html>
