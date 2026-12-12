@@ -11130,6 +11130,7 @@ const wUp=dt=>{
 window.MECHWM={st:()=>WQ};
 }
 
+/* ===== v520 護衛長待命時定格站立（不再原地踏步）。 =====
 /* ===== v519 四衛走路加速：衛士與出手後的護衛長移動速度約 +70%（距離超過 350 時 +150%）。 =====
 /* ===== v517 三衛加強：血量 230、傷害 ×1.4、出招間隔 2.6 秒；每第二招蓄勢強攻；血量過半後「拚命」——每招強攻、間隔 2 秒、傷害再 +15%。 =====
 /* ===== v514 四大高手輪流上場：青衛→白衛→赤衛→護衛長，每人獨自接戰（140 血，每第三招蓄勢強攻），倒下後下一人 1.5 秒後登場；護衛長於三衛盡倒後出手。 =====
@@ -11392,7 +11393,7 @@ const jSpd=dt=>{const mv=e=>{if(!e||e.dead||e.st!==0||e.chg>0||!e.mv)return;cons
 const jUp=dt=>{
  if(boss.x>cam+W-70)return;
  jSpd(dt);
- if(jShield()){const tx=cam+W-210;boss.x=boss.x>tx?Math.max(tx,boss.x-240*dt):tx;boss.cd=Math.max(boss.cd,1);boss.chg=0}
+ if(jShield()){const tx=cam+W-210;boss.cd=Math.max(boss.cd,1);boss.chg=0;if(boss.x>tx+1)boss.x=Math.max(tx,boss.x-240*dt);else{boss.x=tx;boss.mv=0;boss.ms=0;boss.vx=0;if(JQ.wp==null)JQ.wp=boss.wp||0;boss.wp=JQ.wp}}
  const bd=jDm(),lo=cam+60,hi=cam+W-60,p2=JQ.ph;
  if(boss.ph&&!JQ.ph){JQ.ph=1;boss.dmx=(boss.dmx||1)*1.12;JQ.t=Math.min(JQ.t,1.2);dlgStart('p2');txt('四象歸一！',boss.x,boss.y-170,30,'#c9a24a');ink(boss.x,boss.y-60,26,'#1c1c24');bloom([{x:boss.x,y:boss.y-60,r:64}],.7,'255,190,110',.35);shake=Math.max(shake,.3);SFX.slam()}
  JQ.cast=Math.max(0,JQ.cast-dt);JQ.weak=Math.max(0,JQ.weak-dt);if(JQ.weak<=0)JQ.wm=1.25;
