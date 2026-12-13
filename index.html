@@ -11524,7 +11524,8 @@ const jSpd=dt=>{const mv=e=>{if(!e||e.dead||e.st!==0||e.chg>0||!e.mv||(JQ.rh&&JQ
 const jSol=dt=>{if(!JQ.sol)return;for(const e of JQ.sol){if(e.dead)continue;e.cd=99;e.st=0;e.chg=0;e.f=1;e.x+=330*dt;e.mv=1;e.ms=1;e.wp=(e.wp||0)+34*dt;if(e.x>cam+W+50)e.dead=1}};
 const jUp=dt=>{
  jSol(dt);
- if(boss.x>cam+W-70)return;
+ if(!JQ.g)return;/* v531 修正：入場後不再用「x>畫面右緣-70」判斷，否則護衛長被逼到最右邊時整套技能與調度會停擺（卡點） */
+ if(!jShield()&&boss.x>cam+W-60)boss.x=cam+W-60;
  jSpd(dt);
  if(jShield()){const tx=cam+W-210;boss.cd=Math.max(boss.cd,1);boss.chg=0;if(boss.x>tx+1)boss.x=Math.max(tx,boss.x-240*dt);else{boss.x=tx;boss.mv=0;boss.ms=0;boss.vx=0;if(JQ.wp==null)JQ.wp=boss.wp||0;boss.wp=JQ.wp}}
  const bd=jDm(),lo=cam+60,hi=cam+W-60,p2=JQ.ph;
@@ -11668,6 +11669,156 @@ const jQi=(x,y,md,h,w,col,al)=>{g.save();g.translate(x,y);g.scale(md,1);g.global
   if(!jShield()&&JQ.nx>=0){const nm=['青','白','赤','玄'];for(let i=0;i<4;i++){const px=cx-39+i*26,py=boss.y-146*sc,on=JQ.nx===i||JQ.nx===4;g.globalAlpha=on?1:.3;g.fillStyle=JC[i];g.beginPath();g.arc(px,py,on?9:6,0,TAU);g.fill();g.strokeStyle='#1c1c1c';g.lineWidth=1.2;g.stroke();if(on){g.fillStyle=i===1?'#1c1c1c':'#fff';g.font="bold 11px KaiTi,STKaiti,serif";g.textAlign='center';g.textBaseline='middle';g.fillText(nm[i],px,py)}}g.globalAlpha=1}
   if(JQ.weak>0){g.fillStyle='rgba(90,106,122,'+(.5+.3*Math.sin(T*10))+')';g.font='bold 22px KaiTi,STKaiti,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('隙',cx+22*sc,boss.y-128*sc)}}
  g.restore()}}
+
+/* ===== v531 四大高手技能特效強化（只加視覺層，判定／傷害／節奏不變）
+   青衛「青鋒劍氣」：蓄勢時劍尖匯聚碧光；出劍瞬間一道大新月劍弧；劍氣疊三層殘影、貼地風線、碎葉火花與塵土；命中留下十字斬痕。
+   白衛「白虹落劍」：落點收縮光圈＋落劍拖出白虹光尾；著地時衝擊環、地裂、七彩光柱與碎石火花（重斬為赤色並留久一點）。
+   赤衛「赤霄劍陣」：點燃時地面火環、火舌搖曳、餘燼上飄，一柄赤劍插在地上慢慢熄滅。
+   護衛長「玄鐵居合」：蓄勢時藍光向刀鋒聚攏＋放射光芒＋刀尖星芒；拔刀瞬間一線橫斬閃光；落地震波帶地裂、塵柱，兩側劍氣波拖出殘光與火花。衝鋒斬：疾風線、塵尾、回身斬新月。 ===== */
+const JF=[],jfC=['rgba(110,225,175,.95)','rgba(244,246,252,.95)','rgba(255,130,60,.95)','rgba(130,160,240,.95)'];
+const jfQ=()=>(typeof LQ!=='undefined'&&LQ)?.4:1;
+const jsp=(x,y,vx,vy,l,r,c,gr)=>PA.push({x,y,vx,vy,l,m:l,r,c,g:gr==null?300:gr});
+const jfHash=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
+const jfStep=dt=>{
+ for(const f of JF)f.t+=dt;
+ for(let i=JF.length-1;i>=0;i--)if(JF[i].t>=JF[i].d)JF.splice(i,1);
+ if(!JQ||!JQ.g||!boss||boss.dead||!isJB())return;
+ const Q=jfQ();
+ /* 出招起手：施法者身上一圈色環＋四散光點（四色對應青／白／赤／玄） */
+ if(JQ.cast>.6&&!JQ._c){JQ._c=1;const cb=JQ.cg&&!JQ.cg.dead?JQ.cg:boss,gi=cb.gi!=null?cb.gi:3,col=jfC[gi],cs=cb.sc||1,cy=cb.y-56*cs;
+  JF.push({k:'ring',x:cb.x,y:cy,t:0,d:.55,r0:18*cs,r1:96*cs,c:col});
+  for(let i=0;i<Math.round(16*Q);i++){const a=R(0,TAU),v=R(40,120);jsp(cb.x+Math.cos(a)*10,cy+Math.sin(a)*14,Math.cos(a)*v,Math.sin(a)*v-30,R(.35,.7),R(1.5,3),col,-20)}}
+ if(JQ.cast<=0)JQ._c=0;
+ /* ① 青鋒劍氣 */
+ const dh=JQ.dh;
+ if(dh&&dh.o&&!dh.o.dead){const o=dh.o,sc=o.sc||1;
+  if(dh.t<dh.w){const k=dh.t/dh.w,tx=o.x+dh.md*(10+35),ty=o.y-120*sc/1.12*1.0;
+   if(Math.random()<dt*(26+50*k)*Q){const a=R(0,TAU),r=R(36,74);jsp(tx+Math.cos(a)*r,ty+Math.sin(a)*r,-Math.cos(a)*r/.32,-Math.sin(a)*r/.32,.32,R(1.2,2.4),'rgba(140,240,196,.95)',0)}}
+  else{
+   if(dh._fr!==dh.r){dh._fr=dh.r;dh._h=0;
+    JF.push({k:'slash',x:o.x+dh.md*34,y:o.y-58*sc,md:dh.md,rot:-.15,t:0,d:.34,c:'rgba(120,225,180,.85)',s:1.25});
+    JF.push({k:'slash',x:o.x+dh.md*20,y:o.y-46*sc,md:dh.md,rot:.35,t:0,d:.28,c:'rgba(210,255,236,.6)',s:.9});
+    dust(o.x+dh.md*20,GY,Math.round(8*Q));
+    for(let i=0;i<Math.round(14*Q);i++)jsp(o.x+dh.md*30,o.y-R(20,90),dh.md*R(120,380),R(-110,40),R(.3,.6),R(1.5,3),'rgba(150,240,200,.95)',200)}
+   const e=dh.t-dh.w,hd=dh.x0+dh.md*e*1500;
+   for(let i=0;i<Math.round(3*Q);i++){if(Math.random()<.9)jsp(hd,GY-R(4,64),-dh.md*R(20,140),R(-90,-10),R(.25,.5),R(1.3,2.8),Math.random()<.5?'rgba(150,240,200,.95)':'rgba(240,255,248,.95)',160)}
+   if(Math.random()<dt*30*Q)jsp(hd,GY-2,-dh.md*R(30,100),R(-50,-10),R(.3,.55),R(2,4),'rgba(70,60,45,.5)',90);
+   if(dh.h&&!dh._h){dh._h=1;JF.push({k:'hit',x:P.x,y:P.y-42,t:0,d:.4,c:'rgba(150,245,205,.95)'});for(let i=0;i<Math.round(10*Q);i++)jsp(P.x,P.y-40,R(-170,170),R(-190,-20),R(.3,.55),R(1.5,3),'rgba(170,250,215,.95)',500)}}}
+ /* ② 白虹落劍 */
+ const ai=JQ.ai;
+ if(ai)for(const s of ai.sl){const wd=s.hv?42:30;
+  if(s.t<s.w){if(Math.random()<dt*16*Q)jsp(s.x+R(-wd,wd),GY-4,R(-10,10),R(-70,-20),R(.4,.75),R(1,2.2),s.hv?'rgba(255,170,150,.9)':'rgba(255,255,255,.9)',-10)}
+  if(s.h&&!s._f){s._f=1;const hv=s.hv,col=hv?'rgba(255,120,100,.95)':'rgba(255,255,255,.95)';
+   JF.push({k:'shock',x:s.x,y:GY-3,t:0,d:hv?.7:.5,r1:hv?118:74,c:col});
+   JF.push({k:'crack',x:s.x,y:GY-2,t:0,d:hv?2.4:1.1,n:hv?8:6,len:hv?96:62,seed:Math.random()*9,c:hv?'179,38,30':'60,56,50'});
+   JF.push({k:'pillar',x:s.x,y:GY,t:0,d:hv?.45:.32,w:hv?54:36,hv:hv});
+   for(let i=0;i<Math.round((hv?20:13)*Q);i++)jsp(s.x,GY-6,R(-190,190),R(-280,-60),R(.3,.75),R(1.4,3.2),hv?'rgba(255,175,155,.95)':'rgba(255,255,255,.95)',700);
+   dust(s.x,GY,Math.round((hv?12:7)*Q))}}
+ /* ③ 赤霄劍陣 */
+ const ln=JQ.ln;
+ if(ln){if(!ln.fire){ln._e=[]}
+  else{const lw=W/6;if(!ln._e)ln._e=[];
+   for(let k=0;k<6;k++){if(!ln.ig||!ln.ig[k]||k===ln.safe)continue;const cx=ln.x0+k*lw+lw/2,o=ln.dr>0?k:5-k,age=ln.ft-o*.2;
+    if(!ln._e[k]){ln._e[k]=1;
+     JF.push({k:'shock',x:cx,y:GY-3,t:0,d:.55,r1:lw*.62,c:'rgba(255,160,70,.95)'});
+     JF.push({k:'stuck',x:cx,y:GY,t:0,d:1.5});
+     for(let i=0;i<Math.round(16*Q);i++)jsp(cx+R(-lw*.3,lw*.3),GY-R(0,20),R(-40,40),R(-260,-80),R(.55,1.2),R(1.5,3.4),['rgba(255,120,50,.95)','rgba(255,200,90,.95)','rgba(255,240,200,.95)'][i%3],-30)}
+    if(age<.9&&Math.random()<dt*34*Q)jsp(cx+R(-lw*.35,lw*.35),GY-R(0,30),R(-26,26),R(-210,-70),R(.5,1),R(1.2,2.8),Math.random()<.5?'rgba(255,150,60,.95)':'rgba(255,225,150,.95)',-40)}}}
+ /* ④ 玄鐵居合／天降斬 */
+ const sd=JQ.sd;
+ if(sd){const sc=boss.sc||1,k=Math.min(1,sd.t/sd.w),cx=boss.x,cy=boss.y-56*sc;
+  if(Math.random()<dt*(26+70*k)*Q){const a=R(0,TAU),r=R(70,125)*(1.15-.45*k);jsp(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8,-Math.cos(a)*r/.4,-Math.sin(a)*r*.8/.4,.4,R(1.2,2.6),'rgba(150,176,246,.95)',0)}}
+ const qk=JQ.qk;
+ if(qk){const sc=boss.sc||1;
+  if(!qk._c){qk._c=1;JF.push({k:'iai',x:boss.x,y:boss.y-56*sc,f:boss.f||1,t:0,d:.32});for(let i=0;i<Math.round(10*Q);i++)jsp(boss.x+(boss.f||1)*R(10,120),boss.y-56*sc+R(-6,6),(boss.f||1)*R(60,240),R(-60,60),R(.25,.5),R(1.2,2.4),'rgba(200,215,255,.95)',0)}
+  if(qk.im&&!qk._f){qk._f=1;
+   JF.push({k:'shock',x:qk.x,y:GY-3,t:0,d:.75,r1:138,c:'rgba(130,160,240,.95)'});
+   JF.push({k:'crack',x:qk.x,y:GY-2,t:0,d:2.2,n:9,len:112,seed:Math.random()*9,c:'30,40,90'});
+   JF.push({k:'pillar',x:qk.x,y:GY,t:0,d:.5,w:60,hv:2});
+   for(let i=0;i<Math.round(22*Q);i++)jsp(qk.x,GY-6,R(-210,210),R(-300,-60),R(.35,.8),R(1.4,3.2),'rgba(160,188,255,.95)',700);
+   dust(qk.x,GY,Math.round(12*Q))}
+  if(qk.im)for(const r of qk.rg){if(r.t<=0)continue;const rr=r.t*420;if(rr>W+40)continue;
+   for(const s of[-1,1]){const x=qk.x+s*rr;
+    if(Math.random()<dt*42*Q)jsp(x,GY-R(4,44),-s*R(20,130),R(-170,-30),R(.25,.5),R(1.2,2.6),'rgba(160,190,255,.95)',500);
+    if(Math.random()<dt*24*Q)jsp(x,GY-2,-s*R(10,60),R(-40,-10),R(.3,.5),R(2,4),'rgba(70,60,45,.5)',90)}}}
+ /* ⑤ 衝鋒劍招 */
+ const rh=JQ.rh;
+ if(rh&&rh.o&&!rh.o.dead){const o=rh.o;
+  if(rh.ph===0){if(Math.random()<dt*22*Q){const a=R(0,TAU),r=R(40,70);jsp(o.x+Math.cos(a)*r,o.y-50+Math.sin(a)*r*.8,-Math.cos(a)*r/.3,-Math.sin(a)*r*.8/.3,.3,R(1.2,2.2),'rgba(238,242,246,.95)',0)}rh._s=0}
+  else if(rh.ph===1){for(let i=0;i<Math.round(2*Q);i++)jsp(o.x-rh.d*R(0,24),o.y-R(8,76),-rh.d*R(160,380),R(-30,30),R(.15,.3),R(1,2),'rgba(238,242,246,.9)',0);
+   if(Math.random()<dt*40*Q)jsp(o.x-rh.d*10,GY-2,-rh.d*R(20,90),R(-60,-10),R(.3,.5),R(2,4),'rgba(70,60,45,.5)',90)}
+  else if(rh.ph===2&&rh.sh&&!rh._s){rh._s=1;const fx=o.x-rh.d*85;
+   JF.push({k:'slash',x:fx-rh.d*(-30),y:GY-48,md:-rh.d,rot:-.1,t:0,d:.34,c:'rgba(238,242,246,.8)',s:1.5});
+   for(let i=0;i<Math.round(12*Q);i++)jsp(fx,GY-R(10,70),R(-200,200),R(-190,-20),R(.3,.55),R(1.4,2.8),'rgba(238,242,246,.95)',500)}}
+};
+{const _uf=upd;upd=function(dt){const r=_uf.apply(this,arguments);if(S!=='play'||!P||!isJL()){JF.length=0;return r}try{jfStep(dt)}catch(e){}return r}}
+{const _lf=loadLevel;loadLevel=function(){JF.length=0;return _lf.apply(this,arguments)}}
+const jfRainbow=['255,120,160','255,214,120','150,235,190','140,200,255'];
+const jfDraw=f=>{const q=f.t/f.d,al=1-q*q;
+ if(f.k==='ring'){const r=f.r0+(f.r1-f.r0)*(1-Math.pow(1-q,2));g.strokeStyle=f.c;g.globalAlpha=al*.9;g.lineWidth=3*(1-q)+1;g.beginPath();g.arc(f.x,f.y,r,0,TAU);g.stroke();g.globalAlpha=1}
+ else if(f.k==='shock'){const r=f.r1*(1-Math.pow(1-q,2.4)),ry=r*.24;g.globalAlpha=al;g.fillStyle=f.c.replace(/[\d.]+\)$/,'.12)');g.beginPath();g.ellipse(f.x,f.y,r,ry,0,0,TAU);g.fill();g.strokeStyle=f.c;g.lineWidth=4*(1-q)+1;g.beginPath();g.ellipse(f.x,f.y,r,ry,0,0,TAU);g.stroke();
+  if(q<.5){g.lineWidth=2;g.beginPath();g.ellipse(f.x,f.y,r*.6,ry*.6,0,0,TAU);g.stroke()}g.globalAlpha=1}
+ else if(f.k==='crack'){const grow=Math.min(1,f.t/.16),fade=f.t>f.d*.55?1-(f.t-f.d*.55)/(f.d*.45):1;g.strokeStyle='rgba('+f.c+','+(.75*fade)+')';g.lineWidth=2.2;g.lineCap='round';g.lineJoin='round';
+  for(let i=0;i<f.n;i++){const dr=i%2?1:-1,L=f.len*(.45+.55*jfHash(f.seed,i))*grow,vy=(jfHash(f.seed,i+20)-.5)*14;let px=f.x,py=f.y;g.beginPath();g.moveTo(px,py);const sg=5;
+   for(let j=1;j<=sg;j++){const nx=f.x+dr*L*j/sg,ny=f.y+vy*j/sg+(jfHash(f.seed+j,i)-.5)*7;g.lineTo(nx,ny);px=nx;py=ny}g.stroke()}}
+ else if(f.k==='pillar'){const w=f.w*(1-q*.6),h=GY+10,a=al*(f.hv===2?.7:.85);
+  const gr=g.createLinearGradient(f.x-w,0,f.x+w,0);
+  if(f.hv===2){gr.addColorStop(0,'rgba(100,130,230,0)');gr.addColorStop(.5,'rgba(190,210,255,'+a+')');gr.addColorStop(1,'rgba(100,130,230,0)')}
+  else if(f.hv){gr.addColorStop(0,'rgba(255,90,70,0)');gr.addColorStop(.5,'rgba(255,225,210,'+a+')');gr.addColorStop(1,'rgba(255,90,70,0)')}
+  else{gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,'+a+')');gr.addColorStop(1,'rgba(255,255,255,0)')}
+  g.fillStyle=gr;g.fillRect(f.x-w,0,w*2,GY);
+  if(!f.hv){for(let i=0;i<4;i++){const rx=f.x+(i-1.5)*w*.42;g.fillStyle='rgba('+jfRainbow[i]+','+(.45*al)+')';g.fillRect(rx-1.4,0,2.8,GY)}}}
+ else if(f.k==='slash'){const e=1-Math.pow(1-q,2.2),R0=(52+66*e)*(f.s||1);g.save();g.translate(f.x,f.y);g.scale(f.md,1);g.rotate(f.rot||0);g.globalAlpha=al;
+  g.fillStyle=f.c;g.beginPath();g.arc(0,0,R0,-1.15,1.15);g.arc(-R0*.38,0,R0*.84,1.15,-1.15,true);g.closePath();g.fill();
+  g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2.2*(1-q)+.6;g.beginPath();g.arc(0,0,R0,-1.15,1.15);g.stroke();g.restore()}
+ else if(f.k==='iai'){const e=1-Math.pow(1-Math.min(1,q*2.2),3),Ln=300*e,x0=f.x-f.f*40,x1=x0+f.f*Ln;g.save();g.globalAlpha=al;g.lineCap='round';
+  g.strokeStyle='rgba(110,140,230,.45)';g.lineWidth=16*(1-q)+2;g.beginPath();g.moveTo(x0,f.y);g.lineTo(x1,f.y);g.stroke();
+  g.strokeStyle='rgba(245,248,255,.98)';g.lineWidth=5*(1-q)+.8;g.beginPath();g.moveTo(x0,f.y);g.lineTo(x1,f.y);g.stroke();
+  const gr=g.createRadialGradient(f.x,f.y,2,f.x,f.y,70);gr.addColorStop(0,'rgba(190,210,255,.7)');gr.addColorStop(1,'rgba(190,210,255,0)');g.fillStyle=gr;g.fillRect(f.x-70,f.y-70,140,140);g.restore()}
+ else if(f.k==='stuck'){const fd=f.t>f.d*.55?1-(f.t-f.d*.55)/(f.d*.45):1,dr=Math.min(1,f.t/.12),len=70;g.save();g.globalAlpha=fd;
+  const gr=g.createRadialGradient(f.x,GY-8,2,f.x,GY-8,34);gr.addColorStop(0,'rgba(255,170,80,'+(.55*fd)+')');gr.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=gr;g.beginPath();g.arc(f.x,GY-8,34,0,TAU);g.fill();
+  jBlade(f.x+2,GY+6-len*dr,len,Math.PI/2+.07,'#f6d6c4',fd);g.restore()}
+ else if(f.k==='hit'){g.save();g.globalAlpha=al;g.strokeStyle=f.c;g.lineCap='round';const s=18+26*(1-Math.pow(1-q,2));g.lineWidth=4*(1-q)+1;
+  g.beginPath();g.moveTo(f.x-s,f.y-s*.8);g.lineTo(f.x+s,f.y+s*.8);g.moveTo(f.x+s,f.y-s*.8);g.lineTo(f.x-s,f.y+s*.8);g.stroke();g.restore()}};
+{const _df=drawTrail;drawTrail=function(){_df.apply(this,arguments);if(S!=='play'||!isJL()||!JQ||!JQ.g||!boss||boss.dead)return;
+ try{g.save();g.lineCap='round';g.lineJoin='round';
+  /* 青鋒：蓄勢劍光、劍氣殘影與貼地風線 */
+  const dh=JQ.dh;
+  if(dh&&dh.o&&!dh.o.dead){const o=dh.o,sc=o.sc||1;
+   if(dh.t<dh.w){const k=Math.min(1,dh.t/dh.w),tx=o.x+dh.md*45,ty=o.y-120*sc/1.12;const gr=g.createRadialGradient(tx,ty,1,tx,ty,18+22*k);gr.addColorStop(0,'rgba(200,255,230,'+(.6*k+.1)+')');gr.addColorStop(1,'rgba(110,225,175,0)');g.fillStyle=gr;g.beginPath();g.arc(tx,ty,18+22*k,0,TAU);g.fill()}
+   else{const e=dh.t-dh.w,hd=dh.x0+dh.md*e*1500;
+    for(let i=1;i<=3;i++){jQi(hd-dh.md*i*24,GY-36,dh.md,46-i*6,72-i*8,'rgba(90,200,150,1)',.26-i*.06)}
+    for(let i=0;i<6;i++){const yy=GY-8-i*10,a=60+i*30+jfHash(i,Math.floor(T*20))*40;g.strokeStyle='rgba(210,255,236,'+(.5-i*.05)+')';g.lineWidth=1.3;g.beginPath();g.moveTo(hd-dh.md*a,yy);g.lineTo(hd-dh.md*(a-70-i*5),yy);g.stroke()}}}
+  /* 白虹：落點光圈與白虹光尾 */
+  const ai=JQ.ai;
+  if(ai)for(const s of ai.sl){const wd=s.hv?42:30,k=Math.min(1,s.t/s.w);
+   if(s.t<s.w){const rr=wd*(2.1-1.1*k);g.strokeStyle=s.hv?'rgba(179,38,30,'+(.35+.5*k)+')':'rgba(255,255,255,'+(.4+.5*k)+')';g.lineWidth=2;g.beginPath();g.ellipse(s.x,GY-3,rr,rr*.24,0,0,TAU);g.stroke();
+    const by=30+(GY-40)*k*k-110;
+    for(let i=0;i<4;i++){const ox=(i-1.5)*5.5,len=90+i%2*50;const gr=g.createLinearGradient(0,by-len,0,by);gr.addColorStop(0,'rgba('+jfRainbow[i]+',0)');gr.addColorStop(1,'rgba('+jfRainbow[i]+','+(.55*k+.1)+')');g.strokeStyle=gr;g.lineWidth=2.2;g.beginPath();g.moveTo(s.x+ox,by-len);g.lineTo(s.x+ox,by+4);g.stroke()}}
+   else{const f=Math.max(0,1-(s.t-s.w)*3);if(f>0){const gr=g.createRadialGradient(s.x,GY-4,2,s.x,GY-4,wd*2.2);gr.addColorStop(0,s.hv?'rgba(255,200,190,'+(.7*f)+')':'rgba(255,255,255,'+(.8*f)+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(s.x-wd*2.2,GY-wd*2.2,wd*4.4,wd*2.4)}}}
+  /* 赤霄：火舌 */
+  const ln=JQ.ln;
+  if(ln&&ln.fire&&ln.ig){const lw=W/6;
+   for(let k=0;k<6;k++){if(!ln.ig[k]||k===ln.safe)continue;const o=ln.dr>0?k:5-k,age=ln.ft-o*.2;if(age<0||age>1)continue;const cx=ln.x0+k*lw+lw/2,fd=1-Math.max(0,age-.35)/.65;
+    for(let i=0;i<5;i++){const ox=(i-2)*lw*.15+Math.sin(T*9+i*1.7+k)*4,h=(70+38*Math.sin(T*11+i*2.3))*fd*(1-Math.abs(i-2)*.15),bw=lw*.09;
+     const gr=g.createLinearGradient(0,GY,0,GY-h);gr.addColorStop(0,'rgba(255,230,160,'+(.9*fd)+')');gr.addColorStop(.5,'rgba(255,130,50,'+(.75*fd)+')');gr.addColorStop(1,'rgba(200,40,20,0)');g.fillStyle=gr;
+     g.beginPath();g.moveTo(cx+ox-bw,GY);g.quadraticCurveTo(cx+ox-bw*.4,GY-h*.55,cx+ox+Math.sin(T*8+i)*5,GY-h);g.quadraticCurveTo(cx+ox+bw*.4,GY-h*.55,cx+ox+bw,GY);g.closePath();g.fill()}}}
+  /* 玄鐵：蓄勢光芒與刀尖星芒；兩側劍氣波殘光 */
+  const sd=JQ.sd;
+  if(sd&&isJB()){const sc=boss.sc||1,k=Math.min(1,sd.t/sd.w),cx=boss.x,cy=boss.y-56*sc,f=boss.f||1;
+   g.strokeStyle='rgba(170,195,255,'+(.55*k)+')';g.lineWidth=1.6;
+   for(let i=0;i<8;i++){const a=i*TAU/8+T*.9,r1=34+90*(1-k),r2=r1+24;g.beginPath();g.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*.85);g.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2*.85);g.stroke()}
+   if(k>.7){const tl=(36+74*k)*sc,tx=boss.x+f*8*sc+(f>0?Math.cos(-.1):Math.cos(Math.PI+.1))*tl,ty=boss.y-50*sc+(f>0?Math.sin(-.1):Math.sin(Math.PI+.1))*tl,kk=(k-.7)/.3,s=10+14*kk*(.7+.3*Math.sin(T*18));
+    g.strokeStyle='rgba(245,248,255,'+kk+')';g.lineWidth=1.8;g.beginPath();g.moveTo(tx-s,ty);g.lineTo(tx+s,ty);g.moveTo(tx,ty-s);g.lineTo(tx,ty+s);g.stroke()}}
+  const qk=JQ.qk;
+  if(qk&&qk.im)for(const r of qk.rg){if(r.t<=0)continue;const rr=r.t*420,al=Math.max(0,1-rr/(W+60));
+   for(const s of[-1,1]){const x1=qk.x+s*rr,x0=x1-s*Math.min(rr,150);const gr=g.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,'rgba(90,120,220,0)');gr.addColorStop(1,'rgba(180,205,255,'+(.5*al)+')');g.fillStyle=gr;g.fillRect(Math.min(x0,x1),GY-40,Math.abs(x1-x0),24)}}
+  /* 衝鋒：疾風線 */
+  const rh=JQ.rh;
+  if(rh&&rh.o&&!rh.o.dead&&rh.ph===1){const o=rh.o,w=Math.abs(o.x-rh.sx);if(w>4){for(let i=0;i<5;i++){const yy=GY-14-i*11,a=Math.min(w,110+i*24);g.strokeStyle='rgba(238,242,246,'+(.5-i*.05)+')';g.lineWidth=1.3;g.beginPath();g.moveTo(o.x-rh.d*a,yy);g.lineTo(o.x-rh.d*(a*.3),yy);g.stroke()}}}
+  /* 暫態特效（環／地裂／光柱／劍弧…） */
+  for(const f of JF)jfDraw(f);
+  g.restore()}catch(e){try{g.restore()}catch(_){}}}}
 window.MECHJL={st:()=>JQ};
 }
 
