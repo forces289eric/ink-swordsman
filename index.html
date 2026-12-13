@@ -6709,6 +6709,119 @@ function dlgDraw(){
  if(S==='play'&&!DLG&&boss){
   if(!boss.dead&&boss.x<cam+W-90)dlgStart('boss');
   else if(boss.dead&&winT<1.0)dlgStart('end')}}}
+/* v531 虎面擂主．贈冠軍腰帶：放過後擂主把金腰帶舉在手上閃光，說到「這條腰帶，歸你」時拋給主角（拋物線＋金色殘影），主角接住的瞬間才換上裝備 */
+var BFT=null;
+function beltGrant(){const it={s:'p',r:4,g:'佩',n:'冠軍腰帶',v:52,m:2.4,belt:1},cur=EQ.p,oh=EQB.hp;
+ if(!cur||gearVal(it)>gearVal(cur)){if(cur)coin+=3+cur.r*5;EQ.p=it;eqCalc();const dh=EQB.hp-oh;P.mh+=dh;if(dh>0)P.hp+=dh;P.hp=Math.min(P.hp,P.mh)}else coin+=60;
+ txt('接住！',P.x,P.y-118,24,'#2f7f6e');txt('獲得　冠軍腰帶',P.x,P.y-146,22,RC[4]);txt(gearTxt(it),P.x,P.y-170,14,'#1c1c1c');
+ SFX.coin();shake=Math.max(shake,.12);ink(P.x+P.f*10,P.y-38,8,RC[4]);for(let i=0;i<14;i++)PA.push({x:P.x+P.f*10,y:P.y-40,vx:R(-130,130),vy:R(-170,-40),l:.7,m:.7,r:R(1.5,3.4),c:'rgba(230,180,50,.9)'})}
+{const _lb=loadLevel;loadLevel=function(){if(BFT&&BFT.ph===0)beltGrant();BFT=null;return _lb.apply(this,arguments)}}
+var STD=null;
+function beltHand(){const s=STD,sc=ED[boss.k].s*(boss.sc||1);return{x:s.x+s.f*20,y:s.y-66*sc}}
+function stdStep(dt){const s=STD,d=ED[boss.k];s.t+=dt;
+ if(s.ph===0){if(s.want){s.ph=1;s.t=0;txt('嘿！',s.x,s.y-120,22,'#b3261e');dust(s.x,GY,6)}}
+ else if(s.ph===1){const q=Math.min(1,s.t/.95);s.cx=s.x+(s.x1-s.x)*q;if(s.t>=.95){s.x=s.x1;s.ph=2;s.t=0;s.f=P.x>=s.x?1:-1;dust(s.x,GY,8);shake=Math.max(shake,.08);txt('十七場連勝，今日到此！',s.x,s.y-140,18,'#b3261e')}}
+ else if(s.ph===2){s.f=P.x>=s.x?1:-1;if(s.thr){s.ph=3;s.t=0}}
+ else if(s.ph===3){if(s.t>=(d.wu||.3)){s.ph=4;s.t=0}}
+ else if(s.ph===4){if(!s.rel&&s.t>=.09){s.rel=1;const h=beltHand();if(BFT){BFT.x=h.x;BFT.y=h.y;BFT.go=1;BFT.t=0;txt('接著！',s.x,s.y-150,26,'#b3261e');SFX.estrike('w')}}if(s.t>=.3){s.ph=5;s.t=0}}}
+function beltStep(dt){const o=BFT;o.t+=dt;
+ if(!o.go){
+  if(STD){if(STD.ph>=2){const h=beltHand();o.x=h.x;o.y=h.y+Math.sin(T*4)*2;if(Math.random()<.18)PA.push({x:o.x+R(-14,14),y:o.y+R(-10,10),vx:0,vy:R(-30,-10),l:.5,m:.5,r:R(1,2),c:'rgba(240,200,70,.9)'})}return}
+  o.y=o.sy-6+Math.sin(T*4)*3;if(!DLG||DLG.i>=2){o.go=1;o.t=0;txt('接著！',o.sx,o.sy-70,26,'#b3261e');SFX.estrike('w')}return}
+ if(o.ph===0){
+  const tr=Math.max(.04,o.T0-o.t),tx0=P.x+P.f*4,ty0=P.y-38,vx=(tx0-o.x)/tr,vy=(ty0-o.y-420*tr*tr)/tr;
+  o.tr.push({x:o.x,y:o.y});if(o.tr.length>7)o.tr.shift();
+  o.x+=vx*dt;o.y+=vy*dt+420*dt*dt;o.r=T*10;
+  if(Math.random()<.7)PA.push({x:o.x,y:o.y,vx:R(-30,30),vy:R(-40,10),l:.45,m:.45,r:R(1.5,2.8),c:'rgba(240,200,70,.9)'});
+  if(o.t>=o.T0){o.ph=1;o.tr.length=0;beltGrant()}
+ }else{o.h+=dt;if(o.h>.2)BFT=null}}
+{const _ub=upd;upd=function(dt){if(S!=='play'){BFT=null;STD=null}else{
+  if(STD&&boss){if(DLG){if(DLG.i>=1)STD.want=1;if(DLG.i>=2)STD.thr=1}else{STD.want=1;STD.thr=1}stdStep(dt)}
+  if(BFT)beltStep(dt)}
+ return _ub.apply(this,arguments)}}
+{const _lb2=loadLevel;loadLevel=function(){STD=null;return _lb2.apply(this,arguments)}}
+function beltSpr(x,y,r,s){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);
+ const gl=g.createRadialGradient(0,0,2,0,0,30);gl.addColorStop(0,'rgba(255,215,90,.55)');gl.addColorStop(1,'rgba(255,215,90,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,30,0,TAU);g.fill();
+ g.fillStyle='#8a1c14';g.strokeStyle='#1c1c1c';g.lineWidth=2;g.beginPath();g.rect(-19,-5,38,10);g.fill();g.stroke();
+ g.fillStyle='#d9a400';for(const sx of[-14,-8,8,14]){g.beginPath();g.arc(sx,0,1.8,0,TAU);g.fill()}
+ g.fillStyle='#e8b923';g.beginPath();g.ellipse(0,0,11,8,0,0,TAU);g.fill();g.stroke();
+ g.strokeStyle='#8a6a00';g.lineWidth=1;g.beginPath();g.ellipse(0,0,7.5,5.2,0,0,TAU);g.stroke();
+ g.fillStyle='#7a1c14';g.font='bold 9px KaiTi,STKaiti,"Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('擂',0,.5);g.restore()}
+{const _dcb=drawCorpses;drawCorpses=function(){const r=_dcb.apply(this,arguments),o=BFT,s=STD;
+ if(s&&boss){const d=ED[boss.k],sc=d.s*(boss.sc||1),ez=q=>q*q*(3-2*q);
+  const ek=Object.assign({},boss,{dead:0,f:s.f,fv:s.f,hs:0,chg:0,ap:0,cl:0,mv:0,ms:0,wp:0,fl:0,sb:null});
+  g.save();
+  if(s.ph<=1){/* 躺著→坐起→站直：以腳為軸，先撐起上身再站直，帶一點小跳 */
+   const q=s.ph===0?0:Math.min(1,s.t/.95),dr=s.dir;let th,hop=0;
+   if(q<.45)th=dr*(1.5-.9*ez(q/.45));else{const u=(q-.45)/.55;th=dr*.6*(1-ez(u));hop=Math.sin(u*Math.PI)*6}
+   const cx=s.ph===0?s.x:s.cx,cy=s.y-hop;ek.f=-dr;ek.fv=-dr;
+   g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(cx,s.y+1,17*sc,5*sc,0,0,TAU);g.fill();
+   g.translate(cx,cy);g.rotate(th);g.translate(-cx,-cy);eDraw(ek,{x:cx,y:cy,fl:false})}
+  else{let st=0,tm=0;if(s.ph===3){st=1;tm=Math.max(0,(d.wu||.3)*(1-s.t/(d.wu||.3)))}else if(s.ph===4){st=2;tm=Math.max(0,.18*(1-s.t/.18))}
+   ek.x=s.x;ek.y=s.y;ek.st=st;ek.tm=tm;
+   g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(s.x,s.y+1,17*sc,5*sc,0,0,TAU);g.fill();eDraw(ek)}
+  g.restore()}
+ if(o&&o.ph===0&&(o.go||!s||s.ph>=2)){
+  if(o.go)for(let i=0;i<o.tr.length;i++){g.globalAlpha=(i+1)/o.tr.length*.35;beltSpr(o.tr[i].x,o.tr[i].y,(o.r||0)-i*.4,.85);g.globalAlpha=1}
+  beltSpr(o.x,o.y,o.go?(o.r||0):Math.sin(T*3)*.15,1)}
+ return r}}
+/* v530 醉拳酒仙．贈葫蘆：戰鬥結束後酒仙坐在地上，說到「這葫蘆更該給你」時站起身，蓄力一揮，真的把酒葫蘆拋給主角（拋物線飛行、主角伸手接住） */
+var GFT=null,GSIT=null;
+{const _llg=loadLevel;loadLevel=function(){GFT=null;GSIT=null;return _llg.apply(this,arguments)}}
+{const _kg=kill;kill=function(e){if(e===boss&&e.vis==='drunk'&&!e.dead){const dr=e.x>=P.x?1:-1;e.lx=e.x+dr*Math.min(22,8+Math.abs(e.vx||0)*.08)}return _kg.apply(this,arguments)}}
+function giftIdx(d){if(!d||d.kind!=='end')return -1;return d.l.findIndex(x=>x[1].indexOf('酒葫蘆拋給')>=0)}
+function giftLaunch(){const s=ED[boss.k].s*(boss.sc||1);boss.gifted=1;GFT={x:GSIT.x+GSIT.f*22,y:GSIT.y-64*s,t:0,T0:.85,ph:0,h:0,tr:[]};txt('接著！',GSIT.x,GSIT.y-135*s,26,'#8a3a2a');SFX.estrike('w')}
+function sitStep(dt){const s=GSIT,d=ED[boss.k];s.t+=dt;
+ if(s.ph===0){if(s.want){s.ph=1;s.t=0;txt('嘿咻！',s.x,s.y-120,22,'#8a3a2a');dust(s.x,GY,6)}}
+ else if(s.ph===1){if(s.t>=.55){s.ph=2;s.t=0}}
+ else if(s.ph===2){if(s.thr){s.ph=3;s.t=0}}
+ else if(s.ph===3){if(s.t>=(d.wu||.3)){s.ph=4;s.t=0}}
+ else if(s.ph===4){if(!s.rel&&s.t>=.09){s.rel=1;giftLaunch()}if(s.t>=.3){s.ph=5;s.t=0}}}
+function giftStep(dt){const o=GFT;o.t+=dt;
+ if(o.ph===0){
+  const tr=Math.max(.04,o.T0-o.t),tx0=P.x+P.f*4,ty0=P.y-38,vx=(tx0-o.x)/tr,vy=(ty0-o.y-450*tr*tr)/tr;
+  o.tr.push({x:o.x,y:o.y});if(o.tr.length>6)o.tr.shift();
+  o.x+=vx*dt;o.y+=vy*dt+450*dt*dt;o.r=T*9;
+  if(Math.random()<.6)PA.push({x:o.x,y:o.y,vx:R(-30,30),vy:R(-40,10),l:.45,m:.45,r:R(1.5,2.6),c:'rgba(214,160,70,.85)'});
+  if(o.t>=o.T0){o.ph=1;o.h=0;o.tr.length=0;txt('接住！',P.x,P.y-118,24,'#2f7f6e');SFX.coin();ink(P.x+P.f*10,P.y-38,8);dust(P.x,P.y,5);shake=Math.max(shake,.1);for(let i=0;i<6;i++)PA.push({x:P.x+P.f*10,y:P.y-40,vx:R(-90,90),vy:R(-120,-30),l:.6,m:.6,r:R(1.5,3),c:'rgba(214,160,70,.85)'})}
+ }else{o.h+=dt;if(o.h>1.8)GFT=null}}
+{const _ug=upd;upd=function(dt){
+ if(S!=='play'){GFT=null;GSIT=null}
+ else{
+  const gi=giftIdx(DLG);
+  if(!GSIT&&gi>=0&&boss&&boss.dead&&boss.vis==='drunk'&&!boss.gifted){CP=CP.filter(c=>c.e!==boss);GSIT={t:0,ph:0,al:1,x:boss.lx||boss.x,y:boss.y||GY,f:P.x>=(boss.lx||boss.x)?1:-1,want:0,thr:0,rel:0};dust(GSIT.x,GY,6)}
+  if(GSIT&&gi>=0){if(DLG.i>=gi-1)GSIT.want=1;if(DLG.i>=gi)GSIT.thr=1}
+  if(GSIT)sitStep(dt);
+  if(GFT)giftStep(dt)}
+ const d0=DLG;
+ const r=_ug.apply(this,arguments);
+ /* 玩家跳過對白時，也照樣站起來丟一次 */
+ if(S==='play'&&GSIT&&d0&&!DLG&&giftIdx(d0)>=0){GSIT.want=1;GSIT.thr=1}
+ return r}}
+{const _dcg=drawCorpses;drawCorpses=function(){const r=_dcg.apply(this,arguments);const s=GSIT,o=GFT;
+ if(s&&s.al>0&&boss){const d=ED[boss.k],ez=t=>t*t*(3-2*t),sc=d.s*(boss.sc||1);
+  const e1=s.ph===0?0:s.ph===1?ez(Math.min(1,s.t/.55)):1,dy=16*sc*(1-e1),bob=s.ph===0?Math.sin(T*2)*.03:0;
+  let st=s.ph===0?2:0,tm=0;if(s.ph===3){st=1;tm=Math.max(0,(d.wu||.3)*(1-s.t/(d.wu||.3)))}else if(s.ph===4){st=2;tm=Math.max(0,.18*(1-s.t/.18))}
+  const fk=Object.assign({},boss,{dead:0,x:s.ph===0?s.x-s.f*6:s.x,y:s.y,f:s.f,fv:s.f,st:st,tm:tm,hs:0,chg:0,ap:0,cl:0,mv:0,ms:0,wp:0,fl:0,sb:null});
+  g.save();g.globalAlpha=g.globalAlpha*s.al;
+  g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(s.x,s.y+1,17*sc,5*sc,0,0,TAU);g.fill();
+  g.translate(s.x,s.y);g.rotate(bob);g.translate(-s.x,-s.y);
+  /* 真正的坐姿：身體整個往下沉到腰貼地，站姿的腿被地面裁掉，再補上盤起來的雙腿 */
+  g.save();if(dy>.5){g.beginPath();g.rect(s.x-300,s.y-500,600,501);g.clip()}
+  g.translate(0,dy);if(s.ph===0){g.translate(s.x,s.y-20*sc);g.rotate(-s.f*.17);g.translate(-s.x,-(s.y-20*sc))}eDraw(fk);g.restore();
+  if(e1<1){g.save();g.globalAlpha=g.globalAlpha*(1-e1);g.translate(s.x,s.y);g.scale(s.f*sc,sc);g.lineCap='round';g.lineJoin='round';
+   for(const q of[1,0]){const y0=-6-q*0,y1=-4.2-q*2.6,x1=21-q*2.5;/* 沿用站姿的腿：粗黑邊、細褲管、腳掌，整條橫過來 */
+    g.strokeStyle='#1c1c1c';g.lineWidth=5;g.beginPath();g.moveTo(2,y0-q*1.5);g.lineTo(x1,y1);g.stroke();
+    g.strokeStyle='#5a4632';g.lineWidth=2.8;g.beginPath();g.moveTo(11,(y0+y1)/2-q*.8);g.lineTo(x1,y1);g.stroke();
+    g.strokeStyle='#1c1c1c';g.lineWidth=5;g.beginPath();g.moveTo(x1,y1+1);g.lineTo(x1,y1-5);g.stroke()}
+   g.restore()}
+  g.restore()}
+ if(o){g.save();g.lineCap='round';
+  if(o.ph===0){for(let i=0;i<o.tr.length;i++){const q=o.tr[i];g.globalAlpha=.07+.04*i;g.save();g.translate(q.x,q.y);g.rotate((o.r||0)-(o.tr.length-i)*.35);g.scale(1.6,1.6);gourdD(0,0);g.restore()}
+   g.globalAlpha=1;g.save();g.translate(o.x,o.y);g.rotate(o.r||0);g.scale(1.8,1.8);gourdD(0,0);g.restore()}
+  else{const k=Math.min(1,o.h/.25),lift=Math.sin(k*Math.PI)*12;g.globalAlpha=o.h>1.4?Math.max(0,1-(o.h-1.4)/.4):1;g.save();g.translate(P.x+P.f*15,P.y-42-lift);g.rotate(P.f*-.2);g.scale(1.8,1.8);gourdD(0,0);g.restore()}
+  g.restore()}
+ return r}}
 /* 結局場景：最後一關選擇之後，對白底下換成剪影畫面 */
 function endFig(x,y,k,c){const sw=Math.sin(T*2.5+x*.07)*1.5;g.strokeStyle=c||'#1c1c1c';g.fillStyle=c||'#1c1c1c';g.lineWidth=2.2*k;g.lineCap='round';g.beginPath();g.arc(x,y-30*k,4.5*k,0,TAU);g.fill();g.beginPath();g.moveTo(x,y-25*k);g.lineTo(x,y-10*k);g.moveTo(x,y-22*k);g.lineTo(x-6*k,y-14*k+sw);g.moveTo(x,y-22*k);g.lineTo(x+6*k,y-14*k-sw);g.moveTo(x,y-10*k);g.lineTo(x-4*k,y);g.moveTo(x,y-10*k);g.lineTo(x+4*k,y);g.stroke()}
 function endMist(y,al){const q=g.createLinearGradient(0,y-26,0,y+22);q.addColorStop(0,'rgba(255,250,235,0)');q.addColorStop(.5,'rgba(255,250,235,'+al+')');q.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=q;g.fillRect(0,y-26,W,48)}
@@ -6874,7 +6987,8 @@ const OX=(W-720)/2;const CHB=[{x:140+OX,y:170,w:210,h:96},{x:370+OX,y:170,w:210,
 function startChoice(){if(PART===2&&LV===11){CHO={sel:0,t0:T,g:1,G:GCH[11](),n:'',m:'',t:''};return}if(PART===1&&LV===21){CHO={sel:0,t0:T,g:1,G:GCH[21](),n:'',m:'',t:''};return}const d=ALLY[LV];if(!d)return;if(PART===1&&LV===10){CHO={sel:0,t0:T,sw:1,n:d.n,m:d.m,t:d.t};return}if(GCH[LV]){CHO={sel:0,t0:T,g:1,G:GCH[LV](),n:d.n,m:d.m,t:d.t};SPARED[LV]=1;return}if(PART===1&&LV===17&&SW.id===4){CHO={sel:0,t0:T,q:1,o:[0,1,2].sort(()=>Math.random()-.5),n:d.n,m:d.m,t:d.t};return}CHO={sel:0,t0:T,n:d.n,coin:100+LV*12,m:d.m,t:d.t}}
 function doChoice(k){if(!CHO)return;if(CHO.sw)return swChoose(k);if(CHO.q)return qChoose(k);if(CHO.g)return gChoose(k);const d=ALLY[LV],bx=boss?boss.x:P.x,by=boss?boss.y:P.y;
  if(k===0){SPARED[LV]=1;score+=200;P.hp=Math.min(P.mh,P.hp+12);txt('放過',bx,by-130,26,'#2f7f6e');
-  DLG={l:[[d.n,FW[LV]||'你放過我，這條命，我記下了。後會有期。']].map(x=>[x[0],heroT(x[1])]),i:0,c:0,t0:T,kind:'farewell'}}
+  DLG={l:(PART!==2&&LV===0?[[d.n,FW[LV]],['旁白','擂主解下腰間的金色冠軍腰帶，雙手遞了過來。'],[d.n,'十七場連勝，我撐的是這座擂台。今天，換你替村裡撐下去。這條腰帶，歸你。']]:[[d.n,FW[LV]||'你放過我，這條命，我記下了。後會有期。']]).map(x=>[x[0],heroT(x[1])]),i:0,c:0,t0:T,kind:'farewell'};
+  if(PART!==2&&LV===0){/* 擂主贈「冠軍腰帶」：改走飛行動畫，落到主角手中才入裝備（見 BFT） */BFT={x:bx,y:by-70,sx:bx,sy:by-70,t:0,T0:.95,go:0,ph:0,h:0,tr:[]};if(boss&&boss.vis==='champ'){const dr=boss.x>=P.x?1:-1;CP=CP.filter(c=>c.e!==boss);STD={t:0,ph:0,x:boss.x+dr*Math.min(22,8+Math.abs(boss.vx||0)*.08),x1:boss.x+dr*4,y:boss.y||GY,dir:dr,f:-dr,want:0,thr:0,rel:0}}}}
  else{SPARED[LV]=2;coin+=CHO.coin;txt('廢掉武功　銀兩 +'+CHO.coin,bx,by-130,22,'#b3261e');
   DLG={l:(KL[LV]||[['旁白','刀光一閃。'+d.n+'氣海被破、經脈盡斷，再也使不出半分武功。']]).map(x=>[x[0],heroT(x[1])]),i:0,c:0,t0:T,kind:'farewell'}}
  CHO=null;for(const q in jp)jp[q]=0}
