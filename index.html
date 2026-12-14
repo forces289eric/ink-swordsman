@@ -103,7 +103,7 @@ body.ov #ct{display:none}
 <canvas id="c" width="720" height="400"></canvas>
 <button id="mute" aria-label="音效">🔊</button><button id="fs" aria-label="全螢幕">⛶</button>
 <div id="ct"><div id="pad"><span>◀</span><span>▶</span></div><div id="act"><button data-k="j">跳</button><button data-k="d">閃</button><button data-k="s">氣</button><button class="big" data-k="a">斬</button></div></div>
-<small class="kb">鍵盤：←→ 移動　空白 跳（可二段跳）　J 斬（三連擊）　K 劍氣／召喚／連環爆　L 閃避　按住 J 斬集氣、放開使出秘籍（U 亦可）　I 秘籍冊　M 靜音</small><small class="tip">左下滑動控制方向　橫屏體驗更佳</small>
+<small class="kb">鍵盤：←→ 移動　空白 跳（可二段跳）　J 斬（三連擊）　K 劍氣／召喚／連環爆　L 閃避　按住 J 斬集氣、放開使出秘籍（U 亦可）　I 秘籍冊　M 靜音</small><small class="tip">左下滑動控制方向　橫向體驗更佳</small>
 <script>
 'use strict';
 var MPXB=0;function MPX(p){return p===P?100+MPXB:100}
@@ -509,7 +509,7 @@ const SCB=[
  d:L4(c=>{for(let i=0;i<8;i++)stalac(c,R(0,TW),R(50,110),R(90,210),.55);for(const[x,h]of[[180,130],[560,160],[980,110],[1300,150]]){pillar(c,x,26,h,.62,'34,22,48');glow(c,x,GY-h-4,34,'170,110,240',.3)}for(const x of[330,760,1190])stroke(c,x,0,x,118,1.6,ik(.6,'60,50,70'))}),
  gl:gnd({c:'22,16,32',c2:'34,26,46',cc:'rgba(170,110,240,.75)',nt:1}),sun:{x:560,y:90,r:38,c:'150,90,200',a:.3},sky:['rgba(90,50,140,.15)','rgba(0,0,0,0)'],leaf:0}},
 
-/*11 魔宮絕巔（v443 優化：懸空宮闕與血月、窗燈宮牆、刻名臺階、火盆與魔字幡、鎖鏈與豪傑碑；動態：火盆烈焰、幡旗飄動、柱頭血光、閃電與魂火）*/()=>{
+/*11 魔宮絕巔（v443 優化：懸空宮闕與血月、窗燈宮牆、刻名台階、火盆與魔字幡、鎖鏈與豪傑碑；動態：火盆烈焰、幡旗飄動、柱頭血光、閃電與魂火）*/()=>{
  const brz=(c,x)=>wr(x,x=>{stroke(c,x-14,GY,x-6,GY-34,3,ik(.7,'30,22,36'));stroke(c,x+14,GY,x+6,GY-34,3,ik(.7,'30,22,36'));c.fillStyle=ik(.78,'30,22,36');c.beginPath();c.moveTo(x-18,GY-46);c.lineTo(x+18,GY-46);c.lineTo(x+10,GY-32);c.lineTo(x-10,GY-32);c.fill();c.fillStyle='rgba(201,154,46,.6)';c.fillRect(x-18,GY-47,36,3);glow(c,x,GY-56,74,'255,110,60',.26)});
  const ban=(c,x)=>wr(x,x=>{stroke(c,x,GY,x,GY-190,3,ik(.65,'30,22,36'));stroke(c,x-4,GY-188,x+30,GY-188,2.4,'rgba(201,154,46,.55)');c.fillStyle='rgba(201,154,46,.7)';c.beginPath();c.arc(x,GY-194,4,0,TAU);c.fill()});
  const hall=(c,x,w,al)=>wr(x,x=>{c.fillStyle=ik(al,'44,28,60');c.fillRect(x-w/2,GY-96,w,96);for(let k=0;k<Math.floor(w/14);k++)c.fillRect(x-w/2+k*14,GY-104,9,8);roof(c,x,GY-96,w+30,30,al+.04);c.fillStyle='rgba(255,100,80,.7)';for(let k=0;k<4;k++)c.fillRect(x-w/2+10+k*(w-30)/3,GY-64,7,15)});
@@ -2373,7 +2373,7 @@ if(k0==='k'){
   for(let i=-3;i<=3;i++){const ex=BL-16-Math.abs(i)*1.2,ey=i*3.1+s3*1.6*(1+Math.abs(i)*.2);g.fillStyle=i%2?'#d4352a':'#a8281e';g.beginPath();g.moveTo(BL-5,i*.5);g.quadraticCurveTo(BL-9,i*2.4,ex,ey);g.quadraticCurveTo(BL-9,i*2.4+1.6,BL-5,i*.5+1);g.closePath();g.fill()}
   g.fillStyle='#e0b44a';g.strokeStyle=K;g.lineWidth=.9;g.beginPath();g.arc(BL-18,2+s3*1.4,1.8,0,TAU);g.fill();g.stroke()}
 }else if(k0==='n'&&o.vis==='hades'){
- /* 判官筆（水墨版）：黑漆筆桿、宣紙白與硃紅纏繩、飽墨筆鋒帶乾筆梢與墨滴 */
+ /* 判官筆（水墨版）：黑漆筆桿、宣紙白與朱紅纏繩、飽墨筆鋒帶乾筆梢與墨滴 */
  const BL=Math.max(L,34),sx=BL*.6,pz=.5+.5*Math.sin(T*4);
  stk(-7,sx,3.6,fl?'#fff':'#1a1a20');
  fillP([[-9,-3.6],[-4,-3.6],[-4,3.6],[-9,3.6]],fl?'#fff':'#b3261e');
@@ -3676,11 +3676,11 @@ function mirageBody(o,col,pl,ln,sw){const K='#1c1c1c',F=o.fl,gd=col('#d9b24a'),t
  g.fillStyle=F?'#fff':'rgba(140,245,240,'+(.75+.25*pu)+')';g.beginPath();g.arc(0,-43.5,2,0,TAU);g.fill();if(!F){g.fillStyle='rgba(255,255,255,.9)';g.fillRect(-.6,-44.8,1.2,1.2)}
  for(const q of[-1,1]){g.fillStyle=gd;g.strokeStyle=K;g.lineWidth=1.1;g.beginPath();g.ellipse(q*7.6,-53.4,4.2,2.7,q*.35,0,TAU);g.fill();g.stroke();g.fillStyle=tq;g.beginPath();g.arc(q*7.8,-53.4,1.1,0,TAU);g.fill()}}
 
-/* 幽冥判官（水墨寫意版）：墨色濃淡長袍＋飛白筆觸、硃砂紅腰帶與印章、白髯如飛白、卷軸與葫蘆；身後白描圓相、硃日與墨霧、上浮墨痕 */
+/* 幽冥判官（水墨寫意版）：墨色濃淡長袍＋飛白筆觸、朱砂紅腰帶與印章、白髯如飛白、卷軸與葫蘆；身後白描圓相、朱日與墨霧、上浮墨痕 */
 function hadesBack(o){const F=o.fl;if(F)return;const t=T,PW='236,230,214';
  /* 墨霧（地面） */
  for(const m of[[0,-4,32,5,.30],[-16,-9,18,3.6,.22],[16,-10,16,3.2,.22],[2,-14,12,2.6,.16]]){g.fillStyle='rgba('+PW+','+m[4]+')';g.beginPath();g.ellipse(m[0]+Math.sin(t*.8+m[1])*2,m[1],m[2],m[3],0,0,TAU);g.fill()}
- /* 硃日 */
+ /* 朱日 */
  g.fillStyle='rgba(179,38,30,.5)';g.beginPath();g.arc(19,-74,9,0,TAU);g.fill();g.fillStyle='rgba(220,80,60,.25)';g.beginPath();g.arc(19,-74,12,0,TAU);g.fill();
  /* 白描圓相：不閉合的粗細疊筆圓環 */
  g.lineCap='round';const a0=-2.5+Math.sin(t*.6)*.08;
@@ -3702,13 +3702,13 @@ function hadesBody(o,col,pl,ln,sw){const K='#1c1c1c',F=o.fl,RD='#b3261e',PP='#ef
  /* 交領：墨黑＋宣紙白 */
  pl([[-7,-54],[7,-54],[1,-36]],col('#1a1a20'),1.4);
  pl([[-3.4,-54],[3.4,-54],[0,-44]],col(PP),1.1);
- /* 胸前硃砂印章 */
+ /* 胸前朱砂印章 */
  pl([[-3.8,-48],[3.8,-48],[3.8,-40.4],[-3.8,-40.4]],col(RD),1.2);
  if(!F){g.strokeStyle=PP;g.lineWidth=.9;g.strokeRect(-2.6,-46.8,5.2,5.2);g.beginPath();g.moveTo(-2.6,-44.2);g.lineTo(2.6,-44.2);g.moveTo(0,-46.8);g.lineTo(0,-41.6);g.stroke()}
  /* 肩 */
  for(const q of[-1,1]){pl([[q*9,-57],[q*18,-54],[q*19,-46],[q*10,-47]],col('#3a3a42'),1.6);
   if(!F){g.strokeStyle='rgba(236,230,214,.5)';g.lineWidth=1;g.beginPath();g.moveTo(q*10,-55.6);g.lineTo(q*17.4,-53);g.stroke()}}
- /* 硃砂腰帶與垂飄帶 */
+ /* 朱砂腰帶與垂飄帶 */
  pl([[-13.4,-35],[13.4,-35],[13.4,-30.4],[-13.4,-30.4]],col(RD),1.5);
  for(const t of[[-2,-31,-4+sw,-22,-3+sw*2,-12],[1,-31,3,-22,3+sw*1.5,-10]]){g.lineCap='round';g.strokeStyle=K;g.lineWidth=3.4;g.beginPath();g.moveTo(t[0],t[1]);g.quadraticCurveTo(t[2],t[3],t[4],t[5]);g.stroke();g.strokeStyle=col(RD);g.lineWidth=2;g.beginPath();g.moveTo(t[0],t[1]);g.quadraticCurveTo(t[2],t[3],t[4],t[5]);g.stroke()}
  g.fillStyle=col('#7a1a14');g.beginPath();g.arc(0,-32.7,2.6,0,TAU);g.fill();g.lineWidth=1.1;g.strokeStyle=K;g.stroke();
@@ -3733,7 +3733,7 @@ function hadesFront(o){const K='#1c1c1c',F=o.fl,sw=Math.sin(T*3+(o.x||0)*.05),co
  /* 濃眉：筆鋒楔形 */
  g.fillStyle=INK;g.beginPath();g.moveTo(.4,-70.4);g.lineTo(10.2,-67.2);g.lineTo(9.6,-66.2);g.lineTo(1.2,-68.6);g.closePath();g.fill();
  g.beginPath();g.moveTo(-7.4,-69);g.lineTo(-1.6,-67.8);g.lineTo(-2,-67);g.lineTo(-7,-68);g.closePath();g.fill();
- /* 眼：墨點＋硃砂瞳 */
+ /* 眼：墨點＋朱砂瞳 */
  g.fillStyle=F?'#fff':INK;g.beginPath();g.ellipse(6,-65,3.2,1.6,.1,0,TAU);g.fill();
  if(!F){g.fillStyle=RD;g.beginPath();g.arc(6.4,-65,.95,0,TAU);g.fill()}
  /* 鼻、嘴 */
@@ -3751,7 +3751,7 @@ function hadesFront(o){const K='#1c1c1c',F=o.fl,sw=Math.sin(T*3+(o.x||0)*.05),co
  g.beginPath();g.moveTo(-11.4,-73);g.quadraticCurveTo(-14.2,-64,-13.4,-56+sw*.6);g.quadraticCurveTo(-12.8,-49+sw*1.2,-10.8,-45+sw*1.8);g.quadraticCurveTo(-10.2,-52+sw,-10,-58);g.quadraticCurveTo(-9.6,-66,-9.4,-73);g.closePath();g.fill();g.stroke();
  g.beginPath();g.moveTo(-8.6,-72);g.quadraticCurveTo(-7,-66,-7.2,-60);g.quadraticCurveTo(-7,-56.4,-5.6,-54);g.lineTo(-4.4,-54.8);g.quadraticCurveTo(-5,-60,-5.2,-66);g.quadraticCurveTo(-5.8,-70,-6.2,-72.4);g.closePath();g.fill();g.stroke();
  if(!F){g.strokeStyle='rgba(190,190,200,.5)';g.lineWidth=.8;g.beginPath();g.moveTo(-12,-68);g.quadraticCurveTo(-12.8,-58,-11.4,-50+sw);g.stroke()}
- /* 烏紗帽（水墨版）：濃墨帽身＋飛白高光、白描帽翼、硃砂帽圈 */
+ /* 烏紗帽（水墨版）：濃墨帽身＋飛白高光、白描帽翼、朱砂帽圈 */
  const wf=sw*1.2;
  for(const q of[-1,1])pl([[q*9,-78.6],[q*30,-78.4+wf*q*.4],[q*31,-75.4+wf*q*.4],[q*9,-74.6]],col('#1c1c22'),1.5);
  if(!F){for(const q of[-1,1]){g.strokeStyle='rgba(236,230,214,.75)';g.lineWidth=1;g.beginPath();g.moveTo(q*12,-77.2);g.lineTo(q*28,-77.2+wf*q*.35);g.stroke();
@@ -3763,7 +3763,7 @@ function hadesFront(o){const K='#1c1c1c',F=o.fl,sw=Math.sin(T*3+(o.x||0)*.05),co
   g.strokeStyle='rgba(236,230,214,.5)';g.lineWidth=1;g.beginPath();g.moveTo(-7,-83.6);g.quadraticCurveTo(-1,-88.4,6,-85.6);g.stroke();
   /* 帽頂飛白墨痕 */
   g.strokeStyle='rgba(236,230,214,.5)';g.lineWidth=1;for(let i=0;i<3;i++){const ph=Math.sin(T*1.6+i*1.4);g.beginPath();g.moveTo(-4+i*4,-89);g.quadraticCurveTo(-5+i*4+ph*2.4,-95,-3+i*4+ph*3.6,-101+i*1.6);g.stroke()}}
- /* 帽後硃紅垂纓 */
+ /* 帽後朱紅垂纓 */
  g.strokeStyle=F?'#fff':RD;g.lineWidth=1.9;g.beginPath();g.moveTo(-11.4,-73);g.quadraticCurveTo(-16,-67+sw*2,-16.6,-60+sw*3);g.stroke();
  if(!F){g.lineWidth=1.1;for(let i=-1;i<2;i++){g.beginPath();g.moveTo(-16.6,-60+sw*3);g.lineTo(-16.6+i*1.4,-55.6+sw*3.4);g.stroke()}}
 }
@@ -4761,12 +4761,12 @@ const btn=$('button','','連');btn.id='lkb';btn.setAttribute('aria-label','手�
 const pan=$('div');pan.id='lkp';
 pan.innerHTML=`<div class="bx"><h3>手機連線　P2 無線手把</h3>
 <div class="tb"><button data-m="h" class="sel">我是主機<br><small style="font:11px sans-serif">顯示遊戲的裝置</small></button><button data-m="g">我是手機<br><small style="font:11px sans-serif">當 P2 手把</small></button></div>
-<div id="lkH"><div class="row"><button class="pri" id="lkRm">🔢 建立房間號（最快）</button></div><div id="lkRn" style="display:none;text-align:center;font:700 44px/1.3 monospace;letter-spacing:6px"></div><div class="hint">① 按「產生邀請碼」，複製後傳給另一支手機（LINE／AirDrop 皆可）　② 手機回傳「回覆碼」，貼到下方　③ 按「連線」。兩台需在同一 Wi‑Fi（或皆可上網）。</div>
+<div id="lkH"><div class="row"><button class="pri" id="lkRm">🔢 建立房號（最快）</button></div><div id="lkRn" style="display:none;text-align:center;font:700 44px/1.3 monospace;letter-spacing:6px"></div><div class="hint">① 按「產生邀請碼」，複製後傳給另一支手機（LINE／AirDrop 皆可）　② 手機回傳「回覆碼」，貼到下方　③ 按「連線」。兩台需在同一 Wi‑Fi（或皆可上網）。</div>
 <div class="row"><button class="pri" id="lkGen">產生邀請碼</button><button id="lkCp1">複製</button></div>
 <canvas id="lkQ" class="qr"></canvas><div class="hint" id="lkQh" style="display:none">用手機內建相機掃描上方 QR（需遊戲網頁為 http/https 網址）</div><textarea id="lkO" readonly placeholder="邀請碼（也可複製傳送）"></textarea>
 <div>手機的回覆碼：</div><textarea id="lkA" placeholder="貼上回覆碼"></textarea><div class="row"><button id="lkP1">📋 貼上</button><button id="lkS1">📷 掃手機的 QR</button></div>
 <div class="row"><button class="pri" id="lkGo">連線</button></div></div>
-<div id="lkG" style="display:none"><div class="row"><input id="lkRi" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數房間號" style="flex:1;min-width:0;font:700 22px monospace;padding:8px;text-align:center"><button class="pri" id="lkRj">加入</button></div><div class="hint">① 在這支手機開啟同一個遊戲頁面　② 貼上主機的邀請碼，按「產生回覆碼」　③ 複製回覆碼傳回主機，等待主機按「連線」。</div>
+<div id="lkG" style="display:none"><div class="row"><input id="lkRi" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數房號" style="flex:1;min-width:0;font:700 22px monospace;padding:8px;text-align:center"><button class="pri" id="lkRj">加入</button></div><div class="hint">① 在這支手機開啟同一個遊戲頁面　② 貼上主機的邀請碼，按「產生回覆碼」　③ 複製回覆碼傳回主機，等待主機按「連線」。</div>
 <div>主機的邀請碼：</div><textarea id="lkI" placeholder="貼上邀請碼"></textarea><div class="row"><button id="lkP2">📋 貼上</button><button id="lkS2">📷 掃主機的 QR</button></div>
 <div class="row"><button class="pri" id="lkMk">產生回覆碼</button><button id="lkCp2">複製</button></div>
 <canvas id="lkQ2" class="qr"></canvas><div class="hint" id="lkQ2h" style="display:none">請讓主機按「📷 掃手機的 QR」掃描上方 QR</div><textarea id="lkR" readonly placeholder="回覆碼"></textarea></div>
@@ -4830,24 +4830,24 @@ fsB.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tr
 ctl.querySelector('.x').onclick=()=>{try{fsEl2()&&(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(_){}['l','r','j','a','s','d'].forEach(a=>send({t:'k',a,v:0}));reset();ctl.classList.remove('on');clearInterval(mt);try{wl&&wl.release()}catch(_){}};
 if(/^#j=/.test(location.hash)){const c=location.hash.slice(3);try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}setTimeout(()=>{pan.classList.add('on');pan.querySelector('.tb button[data-m=g]').click();q('#lkI').value=c;q('#lkMk').click()},700)}
 
-/* ---- v80 房間號配對：走自己的 Cloudflare Worker（只交換邀請碼／回覆碼，遊戲資料仍走原本的點對點通道） ---- */
+/* ---- v80 房號配對：走自己的 Cloudflare Worker（只交換邀請碼／回覆碼，遊戲資料仍走原本的點對點通道） ---- */
 const WK='https://odd-hill-2201.forces289.workers.dev/';
 let rpT=0;const stopRp=()=>{clearInterval(rpT);rpT=0};
 const wput=(k,v)=>fetch(WK+k,{method:'PUT',body:v}).then(r=>{if(!r.ok)throw new Error('配對服務錯誤 '+r.status)});
 const wget=k=>fetch(WK+k,{cache:'no-store'}).then(r=>r.ok?r.text():'');
 q('#lkRm').onclick=async()=>{stopRp();say('建立房間中…');try{await q('#lkGen').onclick();hideQR();const code=q('#lkO').value;if(!code)return;
  let room='';for(let i=0;i<5;i++){const r=String(Math.floor(Math.random()*1e6)).padStart(6,'0');if(!(await wget(r+'/o'))){room=r;break}}
- if(!room)return say('房間號重複，請再按一次',1);
+ if(!room)return say('房號重複，請再按一次',1);
  await wput(room+'/o',code);
  q('#lkRn').style.display='block';q('#lkRn').textContent=room;
  if(/^https?:/.test(location.href))showQR(q('#lkQ'),location.href.split('#')[0]+'#r='+room,q('#lkQh'));
- say('房間 '+room+'：請手機輸入房間號（或掃 QR），2 分鐘內有效');
+ say('房間 '+room+'：請手機輸入房號（或掃 QR），2 分鐘內有效');
  let n=0,busy=0;rpT=setInterval(async()=>{if(busy)return;if(++n>60){stopRp();say('房間已過期，請重新建立',1);return}
   busy=1;try{const a=await wget(room+'/a');if(a){stopRp();if(!confirm('有手機要加入當 P2，同意嗎？')){say('已拒絕',1);return}q('#lkA').value=a;say('已同意，連線中…');q('#lkGo').click()}}catch(_){}busy=0},2000)
 }catch(e){say(e.message||'失敗',1)}};
-q('#lkRj').onclick=async()=>{const room=q('#lkRi').value.replace(/\D/g,'');if(room.length!==6)return say('請輸入 6 位數房間號',1);stopRp();say('尋找房間…');
+q('#lkRj').onclick=async()=>{const room=q('#lkRi').value.replace(/\D/g,'');if(room.length!==6)return say('請輸入 6 位數房號',1);stopRp();say('尋找房間…');
  let n=0,busy=0;const tick=async()=>{if(busy)return;busy=1;
-  if(++n>12){stopRp();say('找不到這個房間號（或已過期）',1);busy=0;return}
+  if(++n>12){stopRp();say('找不到這個房號（或已過期）',1);busy=0;return}
   try{const o=await wget(room+'/o');if(o){stopRp();q('#lkI').value=o;q('#lkR').value='';await q('#lkMk').onclick();const ans=q('#lkR').value;if(ans){await wput(room+'/a',ans);say('已回覆，等主機同意並連線…')}}}catch(e){stopRp();say(e.message||'配對服務連不上',1)}
   busy=0};
  tick();rpT=setInterval(tick,1500)};
@@ -6058,7 +6058,7 @@ var DLGDATA={
   intro:[
    ['旁白','墨影劍客是個沒有門派的少年，在山中劍廬長大。'],
    ['旁白','師父在一個雨夜失蹤了，只在案上留下一句話：「江湖上有人在替魔宮收羅劍客，你去看看。」'],
-   ['旁白','少年一覺醒來，師父已不在。屋外的泥地上腳印凌亂，門檻上躺著一塊刻著陌生印記的黑色令牌。少年找遍了前山後山，只在後山斷崖邊，看見一地凌亂的腳印和血跡，卻再也沒找到師父。'],
+   ['旁白','少年一覺醒來，師父已不在。屋外的泥地上腳印凌亂，門檻上躺著一塊刻著陌生印記的黑色令牌。少年找遍了前山後山，只在後山斷崖邊，看見斑斑血跡，卻再也沒找到師父。'],
    ['旁白','少年背起墨色長劍，從山腳的村口出發。才剛下山，就撞上一座擂台。'],
    ['旁白','紅綢從台頂垂到地面，風一吹，像一道流不完的血。台柱上貼著一張布告：「凡勝擂主者，村中一切欠款一筆勾銷。」落款的印，是魔宮。'],
    ['旁白','台上的虎面擂主赤膊披著虎皮，腰繫金色冠軍腰帶，已連勝十七場。台下的村民個個神色緊繃，不時偷看台邊一名青衣女子。她腰間掛著銅鈴，正在一本冊子上記帳。'],
@@ -6085,9 +6085,9 @@ var DLGDATA={
    ['墨影劍客','那這座擂台，為何還要搭下去？'],
    ['虎面擂主','因為只要擂台還在，村裡的人就還敢想，有一天能贏。'],
    ['旁白','少年扶起擂主，一把扯下台柱上的布告，撕成了兩半。'],
-   ['村長','少俠……那布告，是我簽的名。擂金，也是我一年一年替村裡去求的。'],
+   ['村長','少俠……那布告，是我簽的名。擂金，也是我一個月一個月替村裡去求的。'],
    ['墨影劍客','那就由你自己，去把名字收回來。'],
-   ['旁白','人群裡，那名青衣女子悄悄退出人群，頭也不回地往北方的長街去了。'],
+   ['旁白','人群裡，那名青衣女子悄悄退了出來，頭也不回地往北方的長街去了。'],
    ['旁白','少年望向北方的長街。下一站，鏢局。']
   ]
  },
@@ -6095,7 +6095,7 @@ var DLGDATA={
   intro:[
    ['旁白','離開村口，少年踏上黃土長街。'],
    ['旁白','街上店鋪紛紛關門，一支鏢車隊伍緩緩前行，鏢旗在風中獵獵作響。'],
-   ['旁白','總鏢頭背插鏢旗，胸前斜掛鏢囊，警惕地盯著每一個路人。'],
+   ['旁白','總鏢頭背插鏢旗，旗上一個斗大的「孫」字。他胸前斜掛鏢囊，警惕地盯著每一個路人，一隻手始終按在鏢車的木匣上。'],
    ['旁白','長街盡頭的茶棚下，一名青衣女子正把銅鈴掛回腰間，在冊子上記下一筆。她抬眼看了少年一下，又低下頭去。'],
    ['青衣女子','鏢車裡的東西，我都記過了。送到了，才算數。'],
    ['總鏢頭','站住！街上盜賊橫行，你一身殺氣，是哪路人馬？'],
@@ -6110,13 +6110,13 @@ var DLGDATA={
    ['旁白','總鏢頭拳腳扎實，還會喊「鏢車過境」：地面出現紅色預警，一瞬後鏢車橫衝而過。跳開！']
   ],
   end:[
-   ['旁白','總鏢頭倒在鏢車旁，鏢囊裡的飛鏢散落一地。'],
+   ['旁白','總鏢頭單膝跪倒在鏢車旁，鏢囊裡的飛鏢散落一地。'],
    ['總鏢頭','咳……是我錯怪你了。你身上，沒有魔宮的腥氣。'],
    ['墨影劍客','你護的究竟是什麼鏢？'],
    ['旁白','木匣被碰落在地，裂開一道縫。裡面不是金銀，而是一塊刻著魔宮印記的黑玉令牌。'],
    ['墨影劍客','……這個印記，和師父失蹤那夜留下的令牌，一模一樣。'],
-   ['總鏢頭','這是魔宮派給殺手的令牌，持令的人，奉命去取一條人命。我接這趟鏢，是為了救我兒子。魔宮說，只要把令牌送進城，就放了他……'],
-   ['墨影劍客','那一夜遺落在劍廬的，也是這樣的令牌……難道師父也是魔宮的人？'],
+   ['總鏢頭','這是魔宮派給殺手的令牌，持令的人，奉命去取一條人命。我接這趟鏢，是為了救我兒子。魔宮說，只要把令牌送進城，就放了他……'],['總鏢頭','他們只交代一件事：匣子要我親手送到，不能經第二個人的手。'],
+   ['墨影劍客','那一夜遺落在劍廬的，也是這樣的令牌……難道師父也是魔宮的人？'],['總鏢頭','……我不知道。這塊令牌，我貼身走了一路，沒讓第二個人碰過。可今天，我想破一次規矩。'],['旁白','總鏢頭撐著鏢車，單膝跪穩，雙手捧著黑玉令牌，遞向少年。'],['總鏢頭','你拿去。比我，更該弄明白它的來路。'],
    ['墨影劍客','那就一起去救他。'],
    ['旁白','少年收起令牌，轉身走向燈火昏黃的醉月客棧。']
   ]
@@ -6192,7 +6192,7 @@ var DLGDATA={
    ['變臉戲霸','紅臉殺，白臉守，一張臉，一個招！'],
    ['墨影劍客','那我不看臉，只聽鑼。'],
    ['變臉戲霸','別看我的臉，看我的鑼。'],
-   ['旁白','戲霸每隔一陣子換臉，鑼聲一響就換。紅臉凶猛、出手更快，但也更容易被打；白臉防禦厚實，被打時還會反擊。看準換臉的時機！']
+   ['旁白','戲霸每隔一陣子換臉，鑼聲一響就換。紅臉兇猛、出手更快，但也更容易被打；白臉防禦厚實，被打時還會反擊。看準換臉的時機！']
   ],
   end:[
    ['旁白','最後一張面具落地，戲霸露出一張蒼白的中年人的臉。'],
@@ -6201,16 +6201,16 @@ var DLGDATA={
    ['墨影劍客','那些被點名的人，後來呢？'],
    ['變臉戲霸','名字從名冊上消失，人就真的不在了。我每演一場，都是一條命。'],
    ['墨影劍客','方才開場那一拍，鑼聲少了一下。那一拍，是寫給誰看的？'],
-   ['變臉戲霸','……你聽出來了？'],
+   ['變臉戲霸','……你聽出來了？'],['變臉戲霸','少一拍，是今晚被點名的人，還活著。孫三那個鏢師，此刻就藏在後台的戲箱裡。台上演的，是他的結局，不是他的人。'],
    ['變臉戲霸','魔宮只聽鑼聲，不看人。我把逃生的暗號藏在每晚的鑼點裡。後台那扇窗，這一年送出了十二個孩子，翻牆下山去報官。'],
    ['變臉戲霸','只有我兒子，他太小，我一直不敢讓他試。'],
-   ['墨影劍客','難怪魔宮查不到你。'],
+   ['墨影劍客','難怪魔宮查不到你。'],['墨影劍客','二樓那位，圈了孫三的名字……'],['變臉戲霸','她圈了，卻從來沒劃。每一次都這樣。'],
    ['旁白','二樓的包廂空無一人，青衣女子不知何時走了，只留下那本名冊。最新一頁寫著一行小字：「戲班，三日後點名。」'],
    ['旁白','少年一劍斬斷後台的鎖，門板轟然倒地。一個七八歲的孩子從戲箱後探出頭，看見父親滿臉油彩，哇地哭了出來。'],
    ['變臉戲霸','兒啊……'],
    ['旁白','窗外屋脊上，不知何時立著一道青影，銅鈴在夜風裡輕輕一響。'],
 ['青衣女子','你救的不是戲班，是名冊上的一個字。'],
-['墨影劍客','那一頁，是妳留給我看的？'],
+['墨影劍客','那一頁，是你留給我看的？'],
 ['青衣女子','我記過的人，從不回頭看。那一夜你拔劍的樣子，我卻一直記不完。'],
 ['旁白','她說完便轉身，一縷青紗被風吹落在瓦上，無聲無息。'],
 ['旁白','少年望向山裡的荒廟，那裡還亮著一盞殘燈。']
@@ -6317,22 +6317,22 @@ var DLGDATA={
  },
  9:{
   intro:[
-   ['旁白','濃霧鎖江，渡口只剩半截斷木。木頭上依稀刻著兩個字，被三十年的江水磨得幾乎看不清。'],
+   ['旁白','濃霧鎖江，渡口只剩半截斷木。木頭上依稀刻著兩個字，被十五年的江水磨得幾乎看不清。'],
    ['旁白','水面無風，卻有槳聲。一下，又一下，由遠而近——霧裡明明沒有船。'],
    ['旁白','霧深處有一點微光，忽明忽滅，轉眼又熄了。'],
    ['旁白','有人在霧中喊道：「要過江，先過我。」'],
    ['追風鬼影','鬼影重重！'],
    ['墨影劍客','我只想過江。'],
-   ['追風鬼影','三十年來，走到這裡的人，不是要我替他們運人，就是要我的命。'],
+   ['追風鬼影','十五年來，走到這裡的人，不是要我替他們運人，就是要我的命。'],
    ['追風鬼影','你腰間那塊令牌，我認得。當年他們就是亮著它，逼我把活人運進礦坑。'],
    ['墨影劍客','這令牌的主人，也想回頭。'],
-   ['追風鬼影','回頭？……三十年前，我若也能回頭就好了。'],
+   ['追風鬼影','回頭？……十五年前，我若也能回頭就好了。'],
    ['追風鬼影','我本是這渡口的船夫。窮人過江，我從不收錢，只在船頭刻了兩個字：渡你。'],
    ['追風鬼影','後來魔宮要我把抓來的人運過江。我不肯，他們便鑿沉了我的船，折斷了我的槳。'],
    ['追風鬼影','最後一夜，有個孩子拉著我的衣角，問：「船夫伯伯，明天你還渡我嗎？」我說，渡。'],
    ['追風鬼影','他說，霧大，他會在岸邊掛一盞小燈，我就不會迷路。'],
    ['追風鬼影','天亮前，魔宮的人來了。從那以後，我再沒看見那盞燈。'],
-   ['追風鬼影','三十年，我在霧裡一遍遍地找。所以每個闖進來的人，我都要試上一試。']
+   ['追風鬼影','十五年，我在霧裡一遍遍地找。所以每個闖進來的人，我都要試上一試。']
   ],
   boss:[
    ['追風鬼影','霧起，影現。你找得到我嗎？'],
@@ -6341,14 +6341,14 @@ var DLGDATA={
   ],
   end:[
    ['旁白','面具碎裂，露出的不是猙獰鬼臉，而是一張被江風刻滿皺紋的、疲憊的臉。'],
-   ['追風鬼影','你……真的找到我了。三十年了，終於有人肯陪我打完這一場，還肯聽我說完這些話。'],
+   ['追風鬼影','你……真的找到我了。十五年了，終於有人肯陪我打完這一場，還肯聽我說完這些話。'],
    ['旁白','他把最後一支船槳交到少年手中，掌心的繭，被江水泡得發白。'],
    ['追風鬼影','這槳是我的，你替我划過去吧。要是遇見一個提著小燈的孩子，替我說一聲：船夫伯伯，來晚了。'],
    ['墨影劍客','好。這一趟，我來渡。'],
    ['旁白','霧，慢慢散了。江面浮出一條小船，船頭刻著兩個字：渡你。'],
    ['旁白','船舷上掛著一盞小小的燈。沒人去點，它卻自己亮了。'],
    ['追風鬼影','……原來，你一直亮著。'],
-   ['旁白','少年登船渡江。回頭望去，霧中的船夫朝他揮了揮手，像三十年前每一次送客那樣。'],
+   ['旁白','少年登船渡江。回頭望去，霧中的船夫朝他揮了揮手，像十五年前每一次送客那樣。'],
    ['旁白','對岸的荒山坡上，無數斷劍插在土裡。']
   ]
  },
@@ -6381,24 +6381,32 @@ var DLGDATA={
  },
  11:{
   intro:[
-   ['旁白','沙漠邊緣，遠方浮現一座金碧輝煌的城池，城門上寫著「六派同心」。'],
-   ['旁白','少年走近，城裡的人竟是六大門派的弟子，正在互相廝殺。'],
-   ['蜃樓幻主','一切皆是幻影！'],
-   ['墨影劍客','那些弟子是真的嗎？'],
-   ['蜃樓幻主','幻影裡的人，從來分不出真假。你殺了他，也不知道殺的是你自己的恐懼。']
-  ],
+   ['旁白','沙漠邊緣，浮現一座金碧輝煌的城池，城門上寫著「六派同心」。'],
+   ['旁白','六派弟子並肩練劍、飲酒、大笑。他們笑得太整齊，連杯中的酒，都在同一瞬間見底。'],
+   ['墨影劍客','這些人是真的嗎？'],
+   ['蜃樓幻主','真的，也是假的。每一張臉，我都親眼見過；每一句笑，我都親耳聽過。只是人死了，我捨不得，就把他們留在這裡。'],
+   ['墨影劍客','六派不是被魔宮分化的嗎？'],
+   ['蜃樓幻主','分化之後，他們互相殺了十年。我一個一個替他們收屍，一個一個請回城裡。在這座城裡，他們永遠不會拔劍。'],
+   ['旁白','城門兩側各立著三座門，掛著六派的牌匾。第七座門空著，匾上什麼也沒有。'],
+   ['墨影劍客','那一座是給誰的？'],
+   ['蜃樓幻主','劍廬。他們從來沒來過。……也好，這座城容不下不肯做夢的人。一切皆是幻影！']],
   boss:[
    ['蜃樓幻主','來吧，看看哪一個才是我！'],
    ['旁白','幻主會施展分身術，分出幾個一模一樣的幻影圍攻你。幻影身形略顯透明，一擊即散，傷不到真身。盯緊那個不透明的真身！']
   ],
   end:[['旁白','幻影一層層褪去，城池化為沙丘。幻主跪在沙中，沒有逃。'],
+   ['旁白','沙地上躺著幾十名身穿六派服飾的人，像剛睡醒，一個接一個坐起來。'],
    ['蜃樓幻主','你以為我是被魔宮逼的？不，是我自己選的。'],
    ['蜃樓幻主','現實裡，六派互相猜忌，死的人比幻影裡多得多。在這座城裡，至少沒有人真的流血。'],
    ['墨影劍客','沒有人流血，也沒有人活著。'],
-   ['旁白','沙丘邊，一名身穿六派服飾的老者撐著身子站起來。'],
+   ['蜃樓幻主','……醒來的人，要面對的是仇人、廢墟，還有自己手上的血。你替他們選哪一個？'],
+   ['墨影劍客','我不替他們選。我只讓他們自己選。'],
+   ['旁白','一名身穿六派服飾的老者撐著身子站起來。'],
    ['六派老者','他沒說錯。六派早在十年前就被魔宮分化，從此互相猜忌。這座城是牢籠，也是我們自己造的夢。'],
    ['六派老者','天下門派，不是被收編，就是被拆散。只有山中的劍廬沒低頭，後來就再沒了消息。'],
    ['墨影劍客','……那是我長大的地方。'],
+   ['蜃樓幻主','第七座門的匾，我題了十年，每次提筆，都寫不出那兩個字。'],
+   ['旁白','少年走到那座空門前，用劍尖刻下兩個字：「劍廬」。'],
    ['墨影劍客','那就讓這幻影，變成真正的聯手。'],
    ['旁白','沙丘盡頭，山路狹窄，一座廟宇懸在崖壁上，鐘聲遠遠傳來。']]
  },
@@ -6438,21 +6446,28 @@ var DLGDATA={
    ['旁白','寨主坐在大堂上，斬馬鬼頭刀橫放膝上。寨中嘍囉列隊相迎，腳步整齊得不像山賊。'],
    ['黑風寨主','護法何在！'],
    ['墨影劍客','你們不是山賊，是魔宮的護法。'],
-   ['黑風寨主','山賊？我們比山賊還苦。我們替魔宮看守這條路，誰過了這寨子，都要留下一個名字。']
+   ['黑風寨主','是又如何。魔宮給我酒，給我刀，給我這座寨。過寨的人，留下名字，留不下名字的，留下命。我從不手軟，江湖上都這麼說。']
   ],
   boss:[
    ['黑風寨主','留下名字，或者留下命！'],
    ['旁白','寨主的刀橫掃扇形範圍。兩名金邊護法在場時，寨主受傷大減；先打倒護法，寨主會破防僵直，趁機猛攻！']
   ],
   end:[
-   ['旁白','寨主倒下，寨旗一面面落下。'],
+   ['旁白','寨主倒下，寨旗一面面落下。嘍囉們沒有圍上來，只齊齊望向堂外。'],
+   ['旁白','堂外的瞭望台上，一個披黑斗篷的人影轉身離去。寨主低聲說：'],
+   ['黑風寨主','走了。魔宮派來看我的人，總算看夠了。'],
    ['旁白','大堂裡有一本名冊，記著每一個被留下名字的人。少年在名冊上看見刀疤頭目的名字，旁邊寫著「已放」。'],
    ['旁白','名冊末頁，墨筆寫著他自己的名字，卻被一道朱線劃去，旁注兩字：「已除」。'],
    ['墨影劍客','……我還活著，為什麼已經除名？'],
-   ['黑風寨主','被魔宮除名的人，只有兩種：死人，和不該活的人。'],
-   ['黑風寨主','雪嶺的劍姬是我的妹妹。魔宮逼我每過一人便記一名。'],
-   ['黑風寨主','我寫的，全是我最不想寫的名字。'],
-   ['墨影劍客','從今以後，不必再寫了。'],
+   ['黑風寨主','因為那一筆，是我劃的。'],
+   ['黑風寨主','魔宮只看名冊。名字旁寫了「已除」，就不會再派人追。我替你報了死，也替每一個過寨的人報了死。'],
+   ['墨影劍客','所以「留下名字」……'],
+   ['黑風寨主','就是留下一條活路。魔宮認得兩種除名：死人，和不該活的人。我替你們造了第三種。'],
+   ['墨影劍客','那你為什麼對我下重手？'],
+   ['黑風寨主','樓上有人看著。我若放水，你過不了這寨，我妹妹也過不了那關。'],
+   ['黑風寨主','雪嶺的劍姬是我妹妹。她那件棉衣，我送了七年，信裡只寫「再等等」。等的，就是今天。'],
+   ['黑風寨主','替我帶句話給她：這一次，不用再等了。'],
+   ['墨影劍客','從今以後，不必再演了。'],
    ['旁白','少年合上名冊，向北望去，雪嶺高聳，風雪漫天。']
   ]
  },
@@ -6499,7 +6514,7 @@ var DLGDATA={
    ['旁白','金身碎裂，火焰熄滅，露出一座空蕩蕩的大殿。'],
    ['旁白','少年取出那塊黑玉令牌，翻到背面。背面刻著一個名字：「孫三」。'],
    ['墨影劍客','這個人，是惡人嗎？'],
-   ['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],
+   ['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],['旁白','少年愣住了。鏢旗上那個斗大的「孫」字，忽然浮上心頭。'],['墨影劍客','他沒有做什麼。他只是個替人護鏢的老實人，這塊令牌，他貼身帶了一路。'],['墨影劍客','鏢在人在，鏢亡人亡……他護的那只匣子，從頭到尾，就是他自己。'],['墨影劍客','魔宮要他親手把自己的死令，送進城裡。'],
    ['羅漢金身','我鑄了三百二十塊令牌，每一塊背面一個名字。一個，我都沒查過。'],
    ['旁白','僧人們從後殿走出，一個個低著頭，有人手裡捧著那本寫滿名字的冊子。'],
    ['旁白','羅漢沉默了很久，舉起鐵錘，砸向自己的爐。爐火熄了。'],
@@ -6582,7 +6597,7 @@ var DLGDATA={
    ['萬毒尊者','我只好把毒煉得越來越烈，烈到魔宮的人也不敢進谷。這片毒霧，是我替藥農築的牆。'],
    ['墨影劍客','所以那些木牌……'],
    ['萬毒尊者','是我沒救成的人。我以為毒能讓人變強，其實只是讓人不敢信任任何人。'],
-   ['旁白','他從蛇杖的毒囊裡，取出一瓶藏了三年的解藥。'],
+   ['旁白','他從蛇杖的毒囊裡，取出一瓶藏了三十年的解藥。'],
    ['萬毒尊者','只夠救谷裡最後一批人。魔宮的人來過很多次，我沒敢拿出來。你拿著。這谷中的毒，還在等有人去解。'],
    ['墨影劍客','我會回來的。'],
    ['旁白','少年收好解藥。前方的山壁上，雷聲轟鳴，一道天梯直通雲霄。']
@@ -6590,22 +6605,32 @@ var DLGDATA={
  },
  19:{
   intro:[
-   ['旁白','天梯高聳入雲，石階上閃著電弧，雷聲一陣接一陣，像在催促。'],
-   ['旁白','少年踏上天梯，每一階都有雷光落下。梯頂有一人，身披雷環，手持一柄巨大的金錘。'],
-   ['雷霆戰神','天雷聽令！'],
-   ['墨影劍客','天雷？你不過是替魔宮借來的威風。'],
-   ['雷霆戰神','借來也好，偷來也好。天道要誰死，雷就劈誰。'],
-   ['雷霆戰神','你若攀到梯頂，就會明白，我不是魔宮的走狗，我是魔宮的天。']
-  ],
+   ['旁白','天梯高聳入雲。每隔幾階就立著一塊焦黑的石碑，碑上不刻名字，只刻罪名：「縱火」「劫鏢」「殺夫」。'],
+   ['旁白','梯頂的人身披雷環，金錘垂地，像在等一個早該到的人。'],
+   ['雷霆戰神','你這一路，放過了不少人。'],
+   ['墨影劍客','你是魔宮的人？'],
+   ['雷霆戰神','魔宮肯讓我劈人，我便替他們守這座天梯。各取所需，不丟人。'],
+   ['雷霆戰神','這些碑，每一塊都是沒人管的案子。官府不審，江湖不問，苦主跪到膝蓋爛掉，只等到一句「查無實據」。我審。'],
+   ['墨影劍客','你劈的人，都該死嗎？'],
+   ['雷霆戰神','我聽說，江上那個收過江稅的，如今換了人坐。你殺他也好，放他也好，你那一劍，改了什麼？'],
+   ['墨影劍客','……改不了。'],
+   ['雷霆戰神','那你的劍，和我的雷，差在哪裡？差在我敢劈。天雷聽令！']],
   boss:[
    ['雷霆戰神','雷落之處，寸草不生！'],
-   ['旁白','戰神會召喚落雷。地面先出現紅色預警圈，一瞬後雷就落下。看到預警圈立刻離開或跳開，再趁空檔近身！']
-  ],
-  end:[['旁白','戰神的雷環漸漸熄滅，他單膝撐在天梯上，沒有倒下。'],
-   ['雷霆戰神','我不是被奪走了初心。劈人，比護人痛快。'],
-   ['雷霆戰神','我師父護了一輩子人，最後死在護不住的人手裡。我換了條路，有錯嗎？'],
-   ['墨影劍客','你沒錯在換路，錯在把別人的命當雷劈。'],
-   ['旁白','雲開了一線，天光落在天梯上。戰神抬頭看了很久，沒有說話。'],
+   ['旁白','戰神會召喚落雷。地面先出現紅色預警圈，一瞬後雷就落下。看到預警圈立刻離開或跳開，再趁空檔近身！']],
+  end:[['旁白','雷環一圈圈熄滅。戰神單膝跪在天梯上，頭仍抬著。'],
+   ['雷霆戰神','打贏我，不等於你對。'],
+   ['墨影劍客','我沒說我對。我答不出，你劈的人裡有沒有冤的，我放的人裡有沒有再害人的。我只知道，雷落下去，就收不回來。'],
+   ['雷霆戰神','我師父是個捕頭。他放了一個偷糧的少年，說，人總會變。後來那少年帶人燒了一座村。師父去攔，死在村口，倒下時還喊著那少年的名字。'],
+   ['雷霆戰神','我替他把那個名字劈了。之後的，我一個也沒放過。'],
+   ['墨影劍客','你師父那一次放人，是錯的嗎？'],
+   ['雷霆戰神','……是。'],
+   ['墨影劍客','那他護了一輩子的人呢？'],
+   ['旁白','戰神沒有答話。天梯兩旁的石碑，在風裡微微發顫。'],
+   ['雷霆戰神','放過惡人，苦的永遠是下一個人。這是我師父拿命換來的教訓。'],
+   ['墨影劍客','那就別再劈沒審過的人。'],
+   ['雷霆戰神','……下山時，替我問問碑下的苦主，他們要的是雷，還是一句交代。'],
+   ['旁白','雲開了一線。戰神抬起金錘，沒有劈下，只輕輕一頓，滿梯電弧同時熄了。'],
    ['旁白','天梯盡頭，幽暗的石階向下延伸，燭火如豆，鬼哭聲隱隱傳來。']]
  },
  20:{
@@ -6629,13 +6654,13 @@ var DLGDATA={
    ['幽冥判官','門檻上那塊令牌，是殺手倉皇間遺落的。你師父不是魔宮的人，他只是沒來得及，替你收走它。那封信，是斷橋上那個人遞的。他也領了同樣的令牌，卻借故沒有上山。'],
    ['幽冥判官','你是他從山腳撿回來的孩子。他從沒告訴你，你們只以師徒相稱。他對外說從不收徒，是怕魔宮順著徒弟找上門，滅你的口。'],['墨影劍客','……他從來沒提過。我一直以為，我只是他的徒弟。'],['幽冥判官','在他眼裡，你是他最想護住的命。'],['幽冥判官','出門之前，他把那句話留在案上，只為把你推出山門。「去看看」，他不是要你報仇，是要你自己看清楚，這筆帳該怎麼算。'],
    ['墨影劍客','師父……'],
-   ['幽冥判官','簿上還有一頁，寫的是他的歸處。你要看嗎？']
+   ['旁白','判官闔上生死簿，雙手托起，遞向少年。'],['幽冥判官','簿上還有一頁，寫的是他的歸處。你要看嗎？']
   ]
  },
  21:{
   intro:[
    ['旁白','絕頂之上，宮殿懸於雲端，金色的日光與血色的雲交錯，腳下是萬山。'],
-   ['旁白','少年一步步走上魔宮的臺階，每一階都刻著一位豪傑的名字。他停下腳步，回頭看見整條下山的路。'],
+   ['旁白','少年一步步走上魔宮的台階，每一階都刻著一位豪傑的名字。他停下腳步，回頭看見整條下山的路。'],
    ['魔宮至尊','魔威蓋世！'],
    ['墨影劍客','你就是那個替魔宮收羅劍客的人？'],
    ['魔宮至尊','我收的，從來不是劍，是人心。'],
@@ -6655,10 +6680,10 @@ var DLGDATA={
   ],
   end:[
    ['旁白','魔宮至尊倒下，雲霧散去，天空澄澈。'],
-   ['旁白','少年把一路拾得的信物、葫蘆、令牌，一一放在絕頂的臺階上。'],
+   ['旁白','少年把一路拾得的信物、葫蘆、令牌，一一放在絕頂的台階上。'],
    ['魔宮至尊','……你贏了。這座宮，沒有我，也會有人坐上來，可是他們不一定會像我，想改變這個世道。'],
    ['墨影劍客','武學的真諦，不是勝過誰，而是知道自己為何握緊兵器。'],
-   ['旁白','風吹過空蕩蕩的大殿。少年望向那一階一階、刻滿豪傑名字的臺階：這座魔宮，該如何處置？']
+   ['旁白','風吹過空蕩蕩的大殿。少年望向那一階一階、刻滿豪傑名字的台階：這座魔宮，該如何處置？']
   ]
  }
 };
@@ -6820,6 +6845,105 @@ function deedStep(dt){const o=DFT;o.t+=dt;
  if(o){if(o.ph===0){for(let i=0;i<o.tr.length;i++){g.globalAlpha=.08+.05*i;deedSpr(o.tr[i].x,o.tr[i].y,o.tr[i].r,0,1.5)}g.globalAlpha=1;deedSpr(o.x,o.y,o.r,0,1.5)}
   else{const fa=o.ph===2&&o.t>1.1?Math.max(0,1-(o.t-1.1)/.3):1;g.save();g.globalAlpha=g.globalAlpha*fa;deedSpr(o.x,o.y,.12,0,1.5);g.restore()}}
  return r}}
+/* v538 總鏢頭．遞黑玉令牌：被打倒後總鏢頭單膝跪在鏢車旁，說到「雙手捧著黑玉令牌，遞向少年」時抬手一送，黑玉令牌（帶一點暗紅光暈）沿一道柔和的弧線飄向主角，主角接過的瞬間浮出字樣，令牌光暈散開後淡出 */
+var ESC=null,TOK=null;
+{const _le=loadLevel;loadLevel=function(){ESC=null;TOK=null;return _le.apply(this,arguments)}}
+function escIdx(d){if(!d||d.kind!=='end')return -1;return d.l.findIndex(x=>x[1].indexOf('雙手捧著黑玉令牌')>=0)}
+function tokSpr(x,y,rot,sz,al){g.save();g.translate(x,y);g.rotate(rot);g.scale(sz,sz);g.lineJoin='round';g.globalAlpha=g.globalAlpha*al;
+ const gl=g.createRadialGradient(0,0,2,0,0,28);gl.addColorStop(0,'rgba(168,50,58,.5)');gl.addColorStop(1,'rgba(168,50,58,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,28,0,TAU);g.fill();
+ g.fillStyle='#161a1d';g.strokeStyle='#0c0e10';g.lineWidth=1.6;g.beginPath();g.moveTo(-7,-12);g.lineTo(7,-12);g.quadraticCurveTo(10,-12,10,-9);g.lineTo(10,9);g.quadraticCurveTo(10,12,7,12);g.lineTo(-7,12);g.quadraticCurveTo(-10,12,-10,9);g.lineTo(-10,-9);g.quadraticCurveTo(-10,-12,-7,-12);g.closePath();g.fill();g.stroke();
+ g.strokeStyle='rgba(130,180,170,.6)';g.lineWidth=1;g.beginPath();g.moveTo(-7,-9);g.lineTo(-7,4);g.stroke();
+ g.strokeStyle='#a8323a';g.lineWidth=1.4;g.beginPath();g.arc(0,0,4.6,0,TAU);g.stroke();g.beginPath();g.moveTo(-3,-3);g.lineTo(3,3);g.moveTo(3,-3);g.lineTo(-3,3);g.stroke();
+ g.restore()}
+function escHand(){const s=ESC,sc=ED[boss.k].s*(boss.sc||1);return{x:s.x+s.f*22,y:s.y-52*sc}}
+function escStep(dt){const s=ESC,d=ED[boss.k];s.t+=dt;
+ if(s.ph===0){if(s.t>=.55){s.ph=1;s.t=0}}
+ else if(s.ph===1){if(s.thr&&s.t>=.2){s.ph=2;s.t=0}}
+ else if(s.ph===2){if(s.t>=(d.wu||.3)){s.ph=3;s.t=0}}
+ else if(s.ph===3){if(!s.rel&&s.t>=.09){s.rel=1;const h=escHand();TOK={x:h.x,y:h.y,t:0,T0:.95,ph:0,r:0,tr:[]};txt('收好。',s.x,s.y-130,24,'#a8741a');SFX.estrike('w')}if(s.t>=.3){s.ph=4;s.t=0}}}
+function tokStep(dt){const o=TOK;o.t+=dt;
+ if(o.ph===0){const tr=Math.max(.04,o.T0-o.t),tx0=P.x+P.f*8,ty0=P.y-40,vx=(tx0-o.x)/tr,vy=(ty0-o.y-180*tr*tr)/tr;
+  o.tr.push({x:o.x,y:o.y,r:o.r});if(o.tr.length>6)o.tr.shift();o.x+=vx*dt;o.y+=vy*dt+180*dt*dt;o.r=Math.sin(o.t*6)*.22;
+  if(Math.random()<.5)PA.push({x:o.x,y:o.y,vx:R(-20,20),vy:R(-30,10),l:.4,m:.4,r:R(1.2,2.4),c:'rgba(168,50,58,.8)'});
+  if(o.t>=o.T0){o.ph=1;o.t=0;o.tr.length=0;txt('接過令牌',P.x,P.y-118,22,'#a8323a');SFX.coin();shake=Math.max(shake,.06);for(let i=0;i<10;i++)PA.push({x:P.x+P.f*8,y:P.y-40,vx:R(-90,90),vy:R(-110,-20),l:.6,m:.6,r:R(1.4,3),c:'rgba(168,50,58,.85)'})}}
+ else{o.x=P.x+P.f*8;o.y=P.y-40+Math.sin(T*5)*1.5;if(o.t>=.6)TOK=null}}
+{const _ue=upd;upd=function(dt){
+ if(S!=='play'){ESC=null;TOK=null}
+ else{
+  const ei=escIdx(DLG);
+  if(!ESC&&!TOK&&ei>=0&&boss&&boss.dead&&boss.vis==='escort'&&!boss.escDone){boss.escDone=1;CP=CP.filter(c=>c.e!==boss);const dr=boss.x>=P.x?1:-1,x=boss.x+dr*Math.min(22,8+Math.abs(boss.vx||0)*.08);ESC={t:0,ph:0,x:x,y:boss.y||GY,f:P.x>=x?1:-1,thr:0,rel:0};dust(x,GY,6)}
+  if(ESC&&ei>=0&&DLG&&DLG.i>=ei)ESC.thr=1;
+  if(ESC)escStep(dt);
+  if(TOK)tokStep(dt)}
+ const d0=DLG;const r=_ue.apply(this,arguments);
+ if(S==='play'&&ESC&&d0&&!DLG&&escIdx(d0)>=0)ESC.thr=1;
+ return r}}
+{const _dce=drawCorpses;drawCorpses=function(){const r=_dce.apply(this,arguments),s=ESC,o=TOK;
+ if(s&&boss){const d=ED[boss.k],ez=q=>q*q*(3-2*q),sc=d.s*(boss.sc||1),e1=s.ph===0?ez(Math.min(1,s.t/.55)):1,dy=11*sc*e1;
+  let st=0,tm=0;if(s.ph===2){st=1;tm=Math.max(0,(d.wu||.3)*(1-s.t/(d.wu||.3)))}else if(s.ph===3){st=2;tm=Math.max(0,.18*(1-s.t/.18))}
+  const fk=Object.assign({},boss,{dead:0,x:s.x,y:s.y,f:s.f,fv:s.f,st:st,tm:tm,hs:0,chg:(e1>.6&&st===0)?1:0,ap:0,cl:0,mv:0,ms:0,wp:0,fl:0,sb:null,nt:null,ha:null,hk:null});
+  g.save();g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(s.x,s.y+1,17*sc,5*sc,0,0,TAU);g.fill();
+  g.save();if(dy>.5){g.beginPath();g.rect(s.x-300,s.y-500,600,501);g.clip()}g.translate(0,dy+Math.sin(T*2)*.6*e1);eDraw(fk);g.restore();
+  if(e1>0){g.save();g.globalAlpha=g.globalAlpha*Math.min(1,e1*1.4);g.translate(s.x,s.y);g.scale(-s.f*sc,sc);g.lineCap='round';g.lineJoin='round';
+   for(const q of[1,0]){const kx=q?5:-5,y1=q?-4.6:-2.8,x1=kx+12.5;
+    g.strokeStyle='#1c1c1c';g.lineWidth=5;g.beginPath();g.moveTo(kx,-6.5);g.lineTo(kx,y1);g.lineTo(x1,y1);g.lineTo(x1+2.6,y1-3.4);g.stroke();
+    g.strokeStyle='#5a4632';g.lineWidth=2.8;g.beginPath();g.moveTo(kx,-6.5);g.lineTo(kx,y1);g.lineTo(x1,y1);g.stroke()}
+   g.restore()}
+  g.restore()}
+ if(o){if(o.ph===0){for(let i=0;i<o.tr.length;i++)tokSpr(o.tr[i].x,o.tr[i].y,o.tr[i].r,1.1,.1+.05*i);tokSpr(o.x,o.y,o.r,1.1,1)}
+  else{const fa=o.t>.35?Math.max(0,1-(o.t-.35)/.25):1;tokSpr(o.x,o.y,0,1.1,fa)}}
+ return r}}
+/* v539 幽冥判官．遞生死簿：打倒後判官站在殿前，說到「雙手托起，遞向少年」時抬手一送，生死簿（青灰光暈）緩緩飄到主角身前懸浮；選「翻開那一頁」時簿子翻開、讀完闔上淡出，選「不看」時簿子飄回判官手中 */
+var JDG=null,BKO=null;
+{const _lj=loadLevel;loadLevel=function(){JDG=null;BKO=null;return _lj.apply(this,arguments)}}
+function jdgIdx(d){if(!d||d.kind!=='end')return -1;return d.l.findIndex(x=>x[1].indexOf('雙手托起')>=0)}
+function bookSpr(x,y,rot,sz,op,al){g.save();g.translate(x,y);g.rotate(rot);g.scale(sz,sz);g.lineJoin='round';g.globalAlpha=g.globalAlpha*al;
+ const gl=g.createRadialGradient(0,0,3,0,0,36);gl.addColorStop(0,'rgba(120,200,190,.5)');gl.addColorStop(1,'rgba(120,200,190,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,36,0,TAU);g.fill();
+ if(!op){g.fillStyle='#1c1c28';g.strokeStyle='#0c0c14';g.lineWidth=1.6;g.beginPath();g.rect(-13,-17,26,34);g.fill();g.stroke();
+  g.fillStyle='#2e2e44';g.fillRect(-13,-17,5,34);g.strokeStyle='rgba(232,220,184,.5)';g.lineWidth=.8;for(let i=-13;i<=11;i+=6){g.beginPath();g.moveTo(-10.5,i);g.lineTo(-10.5,i+2);g.stroke()}
+  g.fillStyle='#e8dcb8';g.fillRect(-4,-12,10,24);g.fillStyle='#1c1c28';g.font='bold 7px KaiTi,STKaiti,"Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('生',1,-7);g.fillText('死',1,0);g.fillText('簿',1,7)}
+ else{g.fillStyle='#efe3c0';g.strokeStyle='#1c1c1c';g.lineWidth=1.4;g.beginPath();g.moveTo(0,-14);g.quadraticCurveTo(-10,-17,-22,-13);g.lineTo(-22,15);g.quadraticCurveTo(-10,12,0,16);g.quadraticCurveTo(10,12,22,15);g.lineTo(22,-13);g.quadraticCurveTo(10,-17,0,-14);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.moveTo(0,-14);g.lineTo(0,16);g.stroke();g.strokeStyle='rgba(60,50,40,.45)';g.lineWidth=.9;for(let i=0;i<4;i++){g.beginPath();g.moveTo(-18,-8+i*6);g.lineTo(-4,-8+i*6);g.moveTo(5,-8+i*6);g.lineTo(18,-8+i*6);g.stroke()}
+  g.fillStyle='#b3261e';g.fillRect(8,-10,7,5)}
+ g.restore()}
+function jdgHand(){const s=JDG,sc=ED[boss.k].s*(boss.sc||1);return{x:s.x+s.f*26,y:s.y-58*sc}}
+function jdgStep(dt){const s=JDG,d=ED[boss.k];s.t+=dt;s.f=P.x>=s.x?1:-1;
+ if(s.ph===0){if(s.want){s.ph=1;s.t=0}}
+ else if(s.ph===1){if(s.t>=(d.wu||.3)){s.ph=2;s.t=0}}
+ else if(s.ph===2){if(!s.rel&&s.t>=.09){s.rel=1;const h=jdgHand();BKO={x:h.x,y:h.y,t:0,T0:1.15,ph:0,r:0,op:0,tr:[]};txt('接著。',s.x,s.y-150,24,'#3a6a6a');SFX.estrike('w')}if(s.t>=.3){s.ph=3;s.t=0}}}
+function bookStep(dt){const o=BKO;o.t+=dt;const ch=(typeof CHO!=='undefined')&&CHO;
+ if(o.ph===0){const tr=Math.max(.04,o.T0-o.t),tx0=P.x+P.f*26,ty0=P.y-62,vx=(tx0-o.x)/tr,vy=(ty0-o.y-120*tr*tr)/tr;
+  o.tr.push({x:o.x,y:o.y,r:o.r});if(o.tr.length>6)o.tr.shift();o.x+=vx*dt;o.y+=vy*dt+120*dt*dt;o.r=Math.sin(o.t*5)*.18;
+  if(Math.random()<.5)PA.push({x:o.x,y:o.y,vx:R(-20,20),vy:R(-30,10),l:.45,m:.45,r:R(1.2,2.4),c:'rgba(120,200,190,.8)'});
+  if(o.t>=o.T0){o.ph=1;o.t=0;o.tr.length=0;txt('接過生死簿',P.x,P.y-130,22,'#3a6a6a');SFX.coin();shake=Math.max(shake,.05);for(let i=0;i<10;i++)PA.push({x:P.x+P.f*26,y:P.y-62,vx:R(-90,90),vy:R(-110,-20),l:.6,m:.6,r:R(1.4,3),c:'rgba(120,200,190,.85)'})}}
+ else if(o.ph===1){o.x=P.x+P.f*26;o.y=P.y-62+Math.sin(T*3)*3;o.r=Math.sin(T*2)*.06;
+  const ln=(DLG&&DLG.kind==='farewell'&&DLG.l[DLG.i])?DLG.l[DLG.i][1]:'';
+  if(ln.indexOf('少年翻開那一頁')>=0)o.op=1;
+  if(ln.indexOf('合上生死簿')>=0){o.op=0;o.ph=3;o.t=0}
+  else if(ln.indexOf('我替你留著')>=0){o.ph=2;o.t=0;o.sx=o.x;o.sy=o.y}
+  else if(!DLG&&!ch&&BR.book){if(BR.book==='skip'){o.ph=2;o.t=0;o.sx=o.x;o.sy=o.y}else{o.ph=3;o.t=0}}}
+ else if(o.ph===2){const q=Math.min(1,o.t/.8),e=q*q*(3-2*q),h=(JDG&&boss)?jdgHand():{x:o.sx,y:o.sy-40};o.x=o.sx+(h.x-o.sx)*e;o.y=o.sy+(h.y-o.sy)*e-Math.sin(q*Math.PI)*18;o.r=Math.sin(o.t*8)*.15;
+  if(Math.random()<.4)PA.push({x:o.x,y:o.y,vx:R(-20,20),vy:R(-30,10),l:.4,m:.4,r:R(1.2,2.2),c:'rgba(120,200,190,.8)'});
+  if(o.t>=.8)BKO=null}
+ else{o.y-=dt*14;if(Math.random()<.5)PA.push({x:o.x+R(-14,14),y:o.y+R(-12,12),vx:0,vy:R(-40,-15),l:.5,m:.5,r:R(1,2),c:'rgba(120,200,190,.85)'});if(o.t>=.7)BKO=null}}
+{const _uj=upd;upd=function(dt){
+ if(S!=='play'){JDG=null;BKO=null}
+ else{
+  const ji=jdgIdx(DLG);
+  if(!JDG&&!BKO&&ji>=0&&boss&&boss.dead&&boss.vis==='hades'&&!boss.bookDone){boss.bookDone=1;CP=CP.filter(c=>c.e!==boss);JDG={t:0,ph:0,x:boss.x,y:boss.y||GY,f:P.x>=boss.x?1:-1,want:0,rel:0}}
+  if(JDG&&ji>=0&&DLG&&DLG.i>=ji)JDG.want=1;
+  if(JDG)jdgStep(dt);
+  if(BKO)bookStep(dt)}
+ const d0=DLG;const r=_uj.apply(this,arguments);
+ if(S==='play'&&JDG&&d0&&!DLG&&jdgIdx(d0)>=0)JDG.want=1;
+ return r}}
+{const _dcj=drawCorpses;drawCorpses=function(){const r=_dcj.apply(this,arguments),s=JDG,o=BKO;
+ if(s&&boss){const d=ED[boss.k],sc=d.s*(boss.sc||1);let st=0,tm=0;if(s.ph===1){st=1;tm=Math.max(0,(d.wu||.3)*(1-s.t/(d.wu||.3)))}else if(s.ph===2){st=2;tm=Math.max(0,.18*(1-s.t/.18))}
+  const fk=Object.assign({},boss,{dead:0,x:s.x,y:s.y,f:s.f,fv:s.f,st:st,tm:tm,hs:0,chg:0,ap:0,cl:0,mv:0,ms:0,wp:0,fl:0,sb:null,nt:null,ha:null,hk:null});
+  g.save();g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(s.x,s.y+1,17*sc,5*sc,0,0,TAU);g.fill();eDraw(fk);g.restore()}
+ if(o){if(o.ph===0){for(let i=0;i<o.tr.length;i++)bookSpr(o.tr[i].x,o.tr[i].y,o.tr[i].r,1.2,0,.1+.05*i);bookSpr(o.x,o.y,o.r,1.2,0,1)}
+  else{const fa=o.ph===3?Math.max(0,1-o.t/.7):1;bookSpr(o.x,o.y,o.r,1.2,o.op,fa)}}
+ return r}}
 /* v530 醉拳酒仙．贈葫蘆：戰鬥結束後酒仙坐在地上，說到「這葫蘆更該給你」時站起身，蓄力一揮，真的把酒葫蘆拋給主角（拋物線飛行、主角伸手接住） */
 var GFT=null,GSIT=null;
 {const _llg=loadLevel;loadLevel=function(){GFT=null;GSIT=null;return _llg.apply(this,arguments)}}
@@ -6879,7 +7003,7 @@ function giftStep(dt){const o=GFT;o.t+=dt;
  return r}}
 /* v533 全關主．倒下後坐著講話：除了已有跪姿／坐姿的（漁霸、酒仙、禁軍統領、幻主、劍姬）之外，其餘關主被打倒、進入結尾對白時，都像酒仙一樣坐在地上說話 */
 var SIT2=null;
-const SIT2_SKIP=['angler','drunk','guard','mirage','frost','thunder','shura','emperor'];
+const SIT2_SKIP=['angler','drunk','guard','mirage','frost','thunder','shura','emperor','escort','hades'];/* 總鏢頭由 v538 ESC 專屬跪姿接手，不能再疊一個坐姿 */
 /* 只有結尾會出現「放過」選項的關主才坐下；主角不會放過的（沒有選項）就維持原樣 */
 const SIT2_CAN=()=>(PART===2&&LV===11)||(PART===1&&LV===21)||!!ALLY[LV];
 {const _l=loadLevel;loadLevel=function(){SIT2=null;return _l.apply(this,arguments)}}
@@ -7253,15 +7377,19 @@ function gDraw(){const F='KaiTi,STKaiti,"Noto Serif TC",serif',G=CHO.G,n=G.o.len
  g.restore()}
 /* --- 依旗標變化的對白 --- */
 {const B=(l,k)=>DLGDATA[l][k].slice(),sp=l=>SPARED[l]===1;
+ DLGALT['13end']=()=>{const a=B(13,'end');if(SPARED[8]===1||SPARED[8]===3){BR.scar8=1;const i=a.findIndex(x=>x[1]&&x[1].indexOf('堂外的瞭望台上')===0);if(i>=0)a.splice(i,3,['旁白','堂外的瞭望台上，一個披黑斗篷的人影轉身離去。斗篷下擺掀起的一瞬，露出一對熟悉的雙刀。'],['墨影劍客','……刀疤頭目？'],['黑風寨主','你在竹林放過他，是不是？'],['黑風寨主','魔宮把他放在竹林三年，專看闖進來的人，哪一個肯信一句「我也怕」。信的，他就一路盯到寨前，再報上去。'],['墨影劍客','他說，是他逃出來的。'],['黑風寨主','逃是真的，怕也是真的。可怕和恨，從來不衝突。他讓你來打我，是想借你的手，除掉我這顆不聽話的棋。'],['墨影劍客','……我放過他，他卻替魔宮量了我的刀。'],['黑風寨主','走了。魔宮派來看我的人，總算看夠了。'])}return a};
  DLGALT['10end']=()=>{const a=B(10,'end');if(BR.sword==='forge')a.splice(a.length-1,0,['旁白','長劍上「勿忘初心」四個小字，映著碑前的天光。']);else if(BR.sword==='armor')a.splice(a.length-1,0,['旁白','少年按了按身上老匠所贈的護具，想起那句「天下的劍已經夠多了」。']);return a};
- DLGALT['14intro']=()=>B(14,'intro').slice(0,4).concat(sp(13)?[['霜刃劍姬','……哥哥託人帶信上來了。他說，若遇見一個放過他的人，請我手下留情。'],['霜刃劍姬','可魔宮只給我一條路：殺了你，他才能活命。對不起，我沒有選擇。']]:[['霜刃劍姬','我哥哥的刀，昨夜在風雪裡斷了。是你做的？'],['墨影劍客','……'],['霜刃劍姬','冰封千里——今日，我替他討回來！']]);
- DLGALT['14end']=()=>sp(13)?[['旁白','霜華劍斷在雪中，劍姬跪坐在雪地上。'],['霜刃劍姬','我不想殺任何人……'],['旁白','少年解下披風，蓋在她身上。'],['墨影劍客','那就不殺。你我一起，把雪嶺的路走通，讓魔宮自己來找我們。'],['霜刃劍姬','哥哥說得對。放過一個人，也是放過自己。'],['旁白','劍姬拾起斷劍，向山下黑風寨的方向望了一眼。「我去找他。」'],['旁白','風雪漸歇。山下，一座禪院燃起了熊熊烈火。']]:[['旁白','霜華劍斷在雪中，劍姬跪坐在雪地上。'],['霜刃劍姬','我不想傷任何人……可你，廢了他的武功。'],['旁白','少年沒有辯解，解下披風，蓋在她身上。'],['墨影劍客','我欠你一個交代。等魔宮倒下，你要的，我都還。'],['霜刃劍姬','……我只要他往後，再也不用握刀。'],['旁白','風雪漸歇。少年在雪中為那柄斷刀立了一塊小小的碑。山下，一座禪院燃起了熊熊烈火。']];
+ DLGALT['14intro']=()=>B(14,'intro').slice(0,4).concat([['霜刃劍姬','我在這座關樓守了七年。魔宮說，我替他們攔住雪嶺，哥哥就能活。'],['霜刃劍姬','他在黑風寨，聽的也是同一句話。我們誰也不能先鬆手。'],['墨影劍客','魔宮的承諾，從來不算數。'],['霜刃劍姬','我知道。可「再等等」這三個字，我聽了七年，只剩這一句可以信了。']],sp(13)?[['霜刃劍姬','……哥哥託人帶信上來了。他說，若遇見一個放過他的人，請我手下留情。'],['霜刃劍姬','這冰，我只用來留人，不用來殺人。可關樓上有人看著，今天，我必須真打。']]:[['霜刃劍姬','我哥哥的刀，昨夜在風雪裡斷了。是你做的？'],['墨影劍客','……'],['霜刃劍姬','冰封千里——今日，我替他討回來！']]);
+ DLGALT['14end']=()=>{const a=[['旁白','霜華劍斷在雪中。劍身裂開的剎那，整座山響起細碎的冰裂聲。'],['霜刃劍姬','……來了。'],['旁白','關樓後的冰壁一層層融開。冰裡站著人，一個、兩個，直到四十一個。睫毛上的霜化成水，他們一個接一個，吸進了第一口氣。'],['墨影劍客','他們是……'],['霜刃劍姬','被魔宮點了名的人。哥哥劃一筆「已除」，我就把他們凍進這座山。劍在，冰就在；劍斷，冬天才算過完。']];
+  if(sp(13))a.push(['霜刃劍姬','可我自己折不了它。魔宮的人一直在看，我必須輸給一個，值得讓他們相信我輸了的人。'],['墨影劍客','你哥哥讓我帶句話。他說，這一次，不用再等了。'],['旁白','劍姬怔了很久，睫毛上凝著的霜，終於化成了水。'],['霜刃劍姬','原來……七年的冬天，是可以過完的。'],['旁白','少年解下披風，蓋在她肩上。她攥緊披風，像攥著那件每年冬天都會寄來的棉衣。'],['霜刃劍姬','下山的路，我陪他們走。你往南去，山腳那座禪院，火已經燒了三天，煙裡有鐵的味道。'],['旁白','風雪漸歇。少年向山下望去，禪院的方向，燃起了熊熊烈火。']);
+  else a.push(['霜刃劍姬','我不想傷任何人……可你，廢了他的武功。'],['旁白','少年沒有辯解，解下披風，蓋在她身上。'],['墨影劍客','我欠你一個交代。等魔宮倒下，你要的，我都還。'],['霜刃劍姬','……我只要他往後，再也不用握刀。'],['旁白','風雪漸歇。少年在雪中為那柄斷刀立了一塊小小的碑。山下，一座禪院燃起了熊熊烈火。']);
+  return a};
  DLGALT['15intro']=()=>B(15,'intro').slice(0,4).concat(sp(12)?[['羅漢金身','沒有人逼我。魔宮給我一份名單，上面全是惡人。我鑄一塊令牌，就除一個惡。這是怒目金剛的慈悲。'],['旁白','山下遠遠傳來鐘聲，羅漢手裡的錘，頓了一下。'],['墨影劍客','聽見了嗎？有人，還在替別人守著。'],['羅漢金身','阿彌陀佛。……施主，得罪了。']]:[['羅漢金身','沒有人逼我。魔宮給我一份名單，上面全是惡人。我鑄一塊令牌，就除一個惡。這是怒目金剛的慈悲。'],['羅漢金身','山下的鐘聲，再也沒有響過。有人說，鐵佛師兄武功被廢，再也敲不動那口鐘了。'],['墨影劍客','……他是為了守住那座鐘。'],['羅漢金身','他守的是人，我守的是理。請施主，也讓我守住這一殿。']]);
-  DLGALT['15end']=()=>{const a=[['旁白','金身碎裂，火焰熄滅，露出一座空蕩蕩的大殿。'],['旁白','少年取出那塊黑玉令牌，翻到背面。背面刻著一個名字：「孫三」。'],['墨影劍客','這個人，是惡人嗎？'],['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],['羅漢金身','我鑄了三百二十塊令牌，每一塊背面一個名字。一個，我都沒查過。']];
+  DLGALT['15end']=()=>{const a=[['旁白','金身碎裂，火焰熄滅，露出一座空蕩蕩的大殿。'],['旁白','少年取出那塊黑玉令牌，翻到背面。背面刻著一個名字：「孫三」。'],['墨影劍客','這個人，是惡人嗎？'],['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],['旁白','少年愣住了。鏢旗上那個斗大的「孫」字，忽然浮上心頭。'],['墨影劍客','他沒有做什麼。他只是個替人護鏢的老實人，這塊令牌，他貼身帶了一路。'],['墨影劍客','鏢在人在，鏢亡人亡……他護的那只匣子，從頭到尾，就是他自己。'],['墨影劍客','魔宮要他親手把自己的死令，送進城裡。'],['羅漢金身','我鑄了三百二十塊令牌，每一塊背面一個名字。一個，我都沒查過。']];
    if(sp(12))a.push(['旁白','山下傳來熟悉的鐘聲，鐵佛尊者拄杖登階，與羅漢相視合十。']);else a.push(['旁白','山下那座鐘，再也敲不響了。僧人們從後殿走出，一個個低著頭，有人手裡捧著那本寫滿名字的冊子。']);
    a.push(['旁白','羅漢沉默了很久，舉起鐵錘，砸向自己的爐。爐火熄了。'],['羅漢金身','我鑄過的，收不回來。從今天起，這座爐，只打鋤頭。'],['旁白','少年走出禪院，北方的荒原上，一輪血色的月亮正緩緩升起。']);return a};
   DLGALT['20intro']=()=>{const a=B(20,'intro');if(BR.hu)a.splice(2,0,['旁白',BR.hu==='drink'?'腰間的酒葫蘆早已空了，少年想起酒仙那句「路也不能一個人走」。':'腰間的酒葫蘆仍是滿的，少年想起酒仙那句「路也不能一個人走」。']);return a};
- DLGALT['21intro']=()=>{const a=B(21,'intro');if(BR.book==='read')a.splice(10,0,['魔宮至尊','你師父的名字，我記得。他是唯一一個，不曾踏上這些臺階，卻讓你站到這裡的人。'],['墨影劍客','他的路，我來走完。']);else if(BR.book==='skip')a.splice(10,0,['魔宮至尊','你連師父的那一頁都不敢看，還敢站在我面前？'],['墨影劍客','那一頁，我自己會去翻。']);return a};
+ DLGALT['21intro']=()=>{const a=B(21,'intro');if(BR.book==='read')a.splice(10,0,['魔宮至尊','你師父的名字，我記得。他是唯一一個，不曾踏上這些台階，卻讓你站到這裡的人。'],['墨影劍客','他的路，我來走完。']);else if(BR.book==='skip')a.splice(10,0,['魔宮至尊','你連師父的那一頁都不敢看，還敢站在我面前？'],['墨影劍客','那一頁，我自己會去翻。']);return a};
  DLGALT['21end']=()=>{const a=B(21,'end');if(BR.sword==='forge')a.splice(2,0,['旁白','長劍上「勿忘初心」四個小字，在日光下閃了一下。']);return a}}
 
 /* ===== 第22關結局分支：魔宮的去留（見 GCH[21]）=====
@@ -7423,13 +7551,13 @@ function p1EndScreen(){
 const GB=()=>BR.book==='read'?[['墨影劍客','師父，我走到了。']]:BR.book==='skip'?[['墨影劍客','師父那一頁，我不看了。你在這裡，就夠了。']]:[];
 /* 共同尾聲：下山、回劍廬 */
 const SPK=i=>SPARED[i]===1||SPARED[i]===3;
-const RETX=k=>k===14&&!SPK(13)?'霜刃劍姬扶著武功盡廢的哥哥走下雪嶺，在山腳為那柄斷刀立了一塊小小的碑':RETN[k];
+const RETX=k=>k===8&&BR.scar8?'刀疤頭目的雙刀，掛在黑風寨的瞭望台上，再沒有人見他下來過':k===14&&!SPK(13)?'霜刃劍姬扶著武功盡廢的哥哥走下雪嶺，在山腳為那柄斷刀立了一塊小小的碑':RETN[k];
 const FOLLOWL=()=>{const a=['酒仙守在隊尾','老匠扛著鐵錘'];if(SPK(6))a.push('傘客縫了一面白旗');if(SPK(12)||SPK(15))a.push('僧人在後頭敲著一口小鐘');return a.join('，')};
-const RETN={0:'虎面擂主在擂台上，教村裡的孩子摔跤',1:'總鏢頭抱著失散的兒子，遠遠朝少年抱拳',2:'醉拳酒仙坐在客棧門口，葫蘆又滿了',3:'鐵鉤漁霸改行打魚，過江不再收一文稅',4:'變臉戲霸的戲班，排了一齣新戲',5:'荒廟道人日日點著那盞燈',6:'古道楓林下，兩把紅傘並排，一大一小',7:'鑄劍老匠的爐，只打鋤頭和鐵鍋',8:'刀疤頭目回了黑風寨，一個一個找他的兄弟',9:'追風鬼影終於劃起了那條「渡你」的船，船頭的小燈，夜夜不滅',10:'守墓劍奴在碑前，把那柄木劍擦了又擦',11:'六派弟子在沙丘上，一起重蓋了一座真的城',12:'鐵佛尊者的鐘，每天五更準時敲響，山下的人說，那是在叫人回家',13:'黑風寨主把那本名冊燒了',14:'霜刃劍姬陪著哥哥，走下了雪嶺，七年的冬天，終於過完了',15:'羅漢金身的爐，也只打鋤頭',16:'血月刀魔收了刀，在荒原上替五位同門立了五塊碑',17:'雨夜修羅在斷橋邊，修起了一座新橋',18:'毒谷的綠霧散了，藥農們一個個從山洞裡走出來，萬毒尊者朝少年深深一揖',19:'雷霆戰神放下金錘，在天梯下開了一間武館',20:'幽冥判官的簿子上，多了許多新生的名字'};
+const RETN={0:'虎面擂主在擂台上，教村裡的孩子摔跤',1:'總鏢頭抱著失散的兒子，遠遠朝少年抱拳',2:'醉拳酒仙坐在客棧門口，葫蘆又滿了',3:'鐵鉤漁霸改行打魚，過江不再收一文稅',4:'變臉戲霸的戲班，排了一齣新戲',5:'荒廟道人日日點著那盞燈',6:'古道楓林下，兩把紅傘並排，一大一小',7:'鑄劍老匠的爐，只打鋤頭和鐵鍋',8:'刀疤頭目回了黑風寨，一個一個找他的兄弟',9:'追風鬼影終於劃起了那條「渡你」的船，船頭的小燈，夜夜不滅',10:'守墓劍奴在碑前，把那柄木劍擦了又擦',11:'六派弟子在沙丘上，一起重蓋了一座真的城',12:'鐵佛尊者的鐘，每天五更準時敲響，山下的人說，那是在叫人回家',13:'黑風寨主把那本名冊燒了',14:'霜刃劍姬陪著哥哥，走下了雪嶺，七年的冬天，終於過完了',15:'羅漢金身的爐，也只打鋤頭',16:'血月刀魔收了刀，在荒原上替五位同門立了五塊碑',17:'雨夜修羅在斷橋邊，修起了一座新橋',18:'毒谷的綠霧散了，藥農們一個個從山洞裡走出來，萬毒尊者朝少年深深一揖',19:'雷霆戰神把天梯的石碑一塊塊搬下山，在天梯下開了一間武館，門口只立一塊新碑：先問，再劈',20:'幽冥判官的簿子上，多了許多新生的名字'};
 const NMN={0:'虎面擂主',1:'總鏢頭',2:'醉拳酒仙',3:'鐵鉤漁霸',4:'變臉戲霸',5:'荒廟道人',6:'楓林傘客',7:'鑄劍老匠',8:'刀疤頭目',9:'追風鬼影',10:'守墓劍奴',11:'蜃樓幻主',12:'鐵佛尊者',13:'黑風寨主',14:'霜刃劍姬',15:'羅漢金身',16:'血月刀魔',17:'雨夜修羅',18:'萬毒尊者',19:'雷霆戰神',20:'幽冥判官'};
 /* 愛情結局：依放過人數與魔宮去留決定。2＝同行、1＝留鈴、0＝鈴斷（旗標 BR.love） */
 const LOVET=()=>{const n=SPN();let t=n>=14?2:n>=7?1:0;if(BR.end==='Cb')t=0;else if(BR.end==='Cg')t=Math.max(t,1);BR.love=t;return t};
-const LOVEL=()=>{const t=LOVET();return t===2?[['旁白','門外傳來一聲極輕的銅鈴響，是那串斷了繩、又被人重新縫起來的銅鈴。'],['青衣女子','名冊最後一行，我不想再替你寫了。'],['墨影劍客','那妳來，陪我寫。'],['旁白','她在門檻上站了很久，終於跨了進來，把那本冊子輕輕放在案上，翻到空白的新一頁。'],['青衣女子','這一頁，不記帳。我們一起，慢慢寫。']]:t===1?[['旁白','門環上繫著一串銅鈴，風一吹，輕輕地響。鈴下壓著一張字條：「帳已清。人，待你想清楚再來問。——青兒」'],['墨影劍客','……我會去的。']]:[['旁白','門環上掛著一串斷了繩的銅鈴，沒有人再來取。'],['旁白','少年把鈴握在手心，很久沒有鬆開。'],['墨影劍客','她大概，是不會再回來了。']]};
+const LOVEL=()=>{const t=LOVET();return t===2?[['旁白','門外傳來一聲極輕的銅鈴響，是那串斷了繩、又被人重新接起來的銅鈴。'],['青衣女子','名冊最後一行，我不想再替你寫了。'],['墨影劍客','那你來，陪我寫。'],['旁白','她在門檻上站了很久，終於跨了進來，把那本冊子輕輕放在案上，翻到空白的新一頁。'],['青衣女子','這一頁，不記帳。我們一起，慢慢寫。']]:t===1?[['旁白','門環上繫著一串銅鈴，風一吹，輕輕地響。鈴下壓著一張字條：「帳已清。人，待你想清楚再來問。——青兒」'],['墨影劍客','……我會去的。']]:[['旁白','門環上掛著一串斷了繩的銅鈴，沒有人再來取。'],['旁白','少年把鈴握在手心，很久沒有鬆開。'],['墨影劍客','她大概，是不會再回來了。']]};
 const LOVES=()=>BR.love===2?'落款處，並排寫著兩個名字：'+(CH?HNAME():'墨影')+'，與青兒。':BR.love===1?'落款處沒有名字，只有一個小小的銅鈴印。':'落款處空著，只有一道被雨水暈開的墨痕。';
 const EPI=()=>{
  const ret=[],kil=[];for(let i=0;i<21;i++){const v=SPARED[i];if(v===1||v===3)ret.push(i);else if(v===2)kil.push(i)}
@@ -7438,9 +7566,9 @@ const EPI=()=>{
  for(let i=0;i<ret.length;i+=3)L.push(['旁白',ret.slice(i,i+3).map(k=>RETX(k)).join('；')+'。']);
  if(BR.tax)L.push(['旁白','古道旁那戶人家，院裡曬著新收的稻穀。老農遠遠朝少年作揖，孩子站在門口，學他揮劍。']);
  if(kil.length)L.push(['旁白','也有幾個人，武功盡廢，退出了江湖：'+kil.map(k=>NMN[k]).join('、')+'。']);
- L.push(SPARED[4]===2?['旁白','戲樓後台，一位叫孫三的鏢師抱著個孩子，靜靜站著。他的名字，還在名冊上。']:['旁白','戲樓後台，一位叫孫三的鏢師，靜靜鼓著掌。他的名字，還在名冊上。']);
+ L.push(SPARED[4]===2?['旁白','戲樓後台，總鏢頭孫三抱著戲班的孩子，靜靜站著。他的名字，還在名冊上。']:['旁白','戲樓後台，總鏢頭孫三靜靜鼓著掌。他的名字，還在名冊上。']);
  L.push(['旁白','山中劍廬，門檻上積著薄薄的灰。少年推開門，案上的燈，還是那一夜的位置。']);
- return L.concat(GB(),[['旁白','他把燈點上。山風穿過劍廬，像有人輕輕應了一聲。']].concat(LOVEL(),[['旁白','案上，那本冊子的最後一行，不知何時被人補上了結局：「'+({A:'他熔了魔宮的兵器，沒有熔掉這個世道。',B:'他領了最後一道令，一個人走完了。',Cg:'他沒有動刀，這本帳，替天下人說了話。',Cm:'他進了京，也成了新的名字。',Cb:'他也成了他最想推翻的人。'}[BR.end]||'他走完了。')+'」。'+LOVES()]]))};
+ return L.concat(GB(),[['旁白','他把燈點上。山風穿過劍廬，像有人輕輕應了一聲。']].concat(LOVEL(),[['旁白','案上，那本冊子的最後一行，不知何時被人補上了結局：「'+({A:'他熔了魔宮的兵器，沒有熔掉這個世道。',B:'他領了最後一道令，一個人走完了。',Cg:'他沒有動刀，這本帳，替天下人說了話。',Cm:'他進了京，也成了新的名字。',Cb:'他也成了他最想推翻的人。'}[BR.end]||'他走完了。')+'」'+LOVES()]]))};
 GCH[21]=()=>({t:'魔宮的去留',a:'魔宮至尊已倒。魔宮的兵、鐵，和那個宦官，該如何處置？',o:[
  {t:'遣散魔宮的兵，把兵器熔掉',f:()=>{BR.end='A';return{tx:'兵器入爐',l:[['旁白','少年下令，魔宮的兵一隊一隊放下兵器。礦坑裡的僧人與農戶，被一個個接出地面。'],['旁白','玄鐵運來的車，轉頭往南，不再往北。爐火裡，刀劍熔成了鋤頭、鐵鍋和釘。'],SPN()>=14?['旁白','被放過的人一個接一個登上山來。僧人、船夫、戲班、鏢師……有人搬鐵，有人添火。']:['旁白','山下無人上來。少年一個人，守著爐火，熔了三天三夜。'],['旁白','百姓有了鋤頭，可京城裡的宦官還在，稅，還是一年重過一年。'],['墨影劍客','我拆得了魔宮，拆不了這個世道。']].concat(EPI())}}},
  {t:'拿走最後一塊令牌，獨自進京',f:()=>{BR.end='B';return{tx:'孤身入京',l:[['旁白','至尊的案上，還剩一塊黑玉令牌，背面一個字也沒有。'],['旁白','令牌，從來都是派給殺手的。這一次，少年自己領了命。'],['旁白','他在背面，刻下京城裡那個人的名字，那個讓天下人餓著肚子的人。'],['墨影劍客','魔宮收人心，我不收。我只取一個人的命。'],['旁白','少年把令牌揣進懷裡，下山北上。身後，魔宮的黑旗在風中，一寸一寸垂了下去。'],['旁白','第二章　入朝篇']]}}},
@@ -7452,7 +7580,7 @@ GCH[21]=()=>({t:'魔宮的去留',a:'魔宮至尊已倒。魔宮的兵、鐵，�
 GCH[16]=()=>({t:'血月刀魔的請求',a:'他求的不是饒命，是停下來。',o:[
  {t:'成全他',f:()=>{SPARED[LV]=3;return{tx:'成全',l:[['旁白','少年想起酒仙那句話：「你收劍那一下，我認得。」'],['旁白','少年握住刀身，把自己的劍鞘緩緩套上去，一寸一寸，把血刀收了進去。地上的血紋一道道褪去。'],['旁白','刀魔閉上眼，像是鬆了一口氣。月光落在他臉上，已經是白的。'],['旁白','少年望著荒原盡頭，細雨飄落，一座斷橋橫在雨中。']]}}},
  {t:'轉身離開，讓他自己撐過這夜',f:()=>{SPARED[LV]=1;return{tx:'放過',l:[['旁白','少年沒有碰那把刀，轉身走向荒原盡頭。'],['血月刀魔','……這一夜，我自己撐。'],['旁白','少年望著荒原盡頭，細雨飄落，一座斷橋橫在雨中。']]}}}]});
-function aliPool(){const a=[];if(PART===2)return a;/* v506 第二章：被放過的關主不再助戰 */for(let i=0;i<LV&&i<21;i++)if(SPARED[i]===1)a.push(i);return a}
+function aliPool(){const a=[];if(PART===2)return a;/* v506 第二章：被放過的關主不再助戰 */for(let i=0;i<LV&&i<21;i++)if(SPARED[i]===1&&!(i===8&&BR.scar8))a.push(i);return a}
 function allyEnt(id){const bc=LEVELS[id].boss;return{k:bc.k,x:0,y:GY,vx:0,f:1,hp:100,mx:100,st:0,tm:0,cd:0,fl:0,sw:-1,mv:0,chg:0,cs:0,ds:0,ph:0,dead:0,wp:0,ms:0,hs:0,ap:0,sn:Math.random()*6.28,vis:bc.vis,sc:bc.sc||1}}
 function allyNear(x){return E.filter(e=>!e.dead&&Math.abs(e.x-x)<480&&Math.abs(e.y-P.y)<140).sort((u,v)=>Math.abs(u.x-x)-Math.abs(v.x-x))}
 function tryAssist(){const a=aliPool();if(!a.length){ALYT=3;return}
@@ -7566,7 +7694,7 @@ const AMBTX={
  e:[
  ['青衣女子','你比名冊上寫的，難記多了。'],
  ['青衣女子','我替你記過的每一筆，都對得上。只有你，對不上。'],
-['墨影劍客','是我的錯，還是妳的帳錯了？'],
+['墨影劍客','是我的錯，還是你的帳錯了？'],
 ['青衣女子','……我不知道。'],
 ['旁白','她低頭翻頁，眉間第一次蹙了一下，像是帳怎麼也對不上。耳邊的碎髮，被她別了又別。']]},
 15:{a:[
@@ -7598,9 +7726,9 @@ const AMBTX={
  ['旁白','最後一名黑衣人倒下。青衣女子握著斷了繩的銅鈴，沒有再搖。'],
   ['墨影劍客','這十幾個人，沒有一個是魔宮的精銳。你一路的每一陣，都留了餘地。'],
   ['青衣女子','你看出來了。每一陣，我都算準人數與時辰，只想讓上頭看見：我在盡力。我若不出手，他們會換更狠的人來。'],
-  ['墨影劍客','妳到底是誰？'],
+  ['墨影劍客','你到底是誰？'],
   ['青衣女子','我叫青兒，原是宮裡的帳房。這串鈴，是我父親給的。他也是帳房，一輩子沒寫過一筆假帳。'],
-  ['青衣女子','那位大人要他把稅銀的缺口，改成「天災」。他不肯。三天後，他的名字被人用朱筆圈了，從此再沒回過家。'],
+  ['青衣女子','那位大人要他把稅銀的缺口，改成「天災」。他不肯。三天後，他的名字被人用朱筆圈了，從此再沒回過家。'],['青衣女子','被圈名之前的那一夜，父親把我送到渡口，託給一個不收錢的船夫，說天亮前來接我。他沒有來。'],['青衣女子','我在岸邊掛了一盞小燈，說霧大，他才找得到。等了一夜，天亮時，船沒了，霧也散了。'],['墨影劍客','……那個船夫，我見過。'],['青衣女子','什麼？'],['墨影劍客','他在霧裡找了你十五年。他讓我帶一句話：「船夫伯伯，來晚了。」'],['旁白','青兒握著銅鈴，很久沒有出聲。'],['青衣女子','……原來，不是我走丟了。是他，一直在找。'],
   ['青衣女子','我發過誓，要替他討回這筆債。可憑我一個人，扳不倒宮裡的大人。魔宮想推翻朝廷，我便投了魔宮。'],
   ['青衣女子','我替魔宮管名冊、記帳，對自己說：借魔宮的刀，斬朝廷的根，我只記帳，不沾血。真帳，藏在冊子的夾層裡，總有一天要見光。'],
   ['青衣女子','可名冊上被圈的人，一個個都沒了。我才明白，為了報仇，我記下的每一筆，都是在替魔宮遞刀。'],
@@ -8492,7 +8620,7 @@ registerPart(2,{name:'入朝篇',levels:[{name:'京郊驛道',tag:'驛',yd:1,len
 0:{intro:[['旁白','數日後，少年循官道逼近京城。路邊餓殍橫陳，流民一路北去。驛道上，一隊押糧官攔住了去路。'],['押糧官','站住！京畿驛道，閒人不得通行！'],['流民','官爺，行行好，孩子三天沒吃了……'],['押糧官','官糧是供宮裡的，誰敢動一粒，按謀逆論處！'],['墨影劍客','糧倉堆滿了，路邊卻在餓死人。這就是你們的王法？']],boss:[['押糧官','拿下！']],end:[['旁白','押糧官倒在糧車旁，麻袋裂開，白米傾瀉而出。流民愣了半晌，才一擁而上。'],['流民','恩人……這糧，我們分得起嗎？'],['墨影劍客','這本就是你們的糧。'],['旁白','少年從糧車旁撿起一塊腰牌，上面刻著「司禮監」三字，抬頭望向遠處的京城。']]},
 1:{intro:[['旁白','京城南門前，守軍盤查往來行人，每人身上都要搜出銀子才肯放行。'],['青衣女子','別硬闖。守門千戶是廠公的人，進出的每個人都記在名冊上。'],['墨影劍客','那就從正門進去。']],boss:[['守門千戶','哪來的刁民，敢在城門鬧事！']],end:[['旁白','城門吱呀洞開，守軍紛紛後退。'],['青衣女子','名冊上少了一個千戶，廠公今晚就會知道你來了。'],['墨影劍客','讓他知道。']]},
 2:{intro:[['旁白','夜市燈火通明，人人卻都壓低了聲音。一個賣麵的老漢被東廠番子按在攤前，鍋翻了一地。'],['東廠番子頭','說，昨夜是誰在牆上寫了反詩？'],['老漢','官爺，小老兒大字不識一個……'],['東廠番子頭','不識字？那就是同黨！帶走！'],['墨影劍客','光天化日抓人，不問證據？'],['東廠番子頭','東廠辦案，要什麼證據？']],boss:[['東廠番子頭','連你一起拿下！']],end:[['旁白','番子頭倒在翻倒的麵湯裡。夜市靜了一會，有人悄悄遞來一碗熱麵。'],['老漢','恩人，快走吧，東廠的人很快就到。'],['青衣女子','趁夜深，我們去戶部。']]},
-3:{intro:[['旁白','戶部衙門深夜燈火未滅。青兒翻開夾層裡的真帳，一頁一頁，對上了戶部存檔的帳冊。'],['青衣女子','稅銀的缺口，全被改成了天災。每一筆，都是同一個人的筆跡。'],['戶部侍郎','深夜闖衙，毀壞官府帳冊，是要滿門抄斬的！'],['墨影劍客','你改過多少筆帳，心裡有數。']],boss:[['戶部侍郎','來人！把帳冊燒了！']],end:[['旁白','侍郎癱坐在帳冊堆裡，手裡還攥著半本燒焦的帳。'],['戶部侍郎','你們以為……憑一本帳，就動得了廠公？'],['青衣女子','一本不夠，那就再找第二本、第三本。'],['旁白','青兒把證據收進懷裡。窗外鐘聲響起，是國子監的方向。']]}
+3:{intro:[['旁白','戶部衙門深夜燈火未滅。青兒翻開夾層裡的真帳，一頁一頁，對上了戶部存檔的帳冊。'],['青衣女子','稅銀的缺口，全被改成了天災。每一筆，都是同一個人的筆跡。'],['戶部侍郎','深夜闖衙，毀壞官府帳冊，是要滿門抄斬的！'],['墨影劍客','你改過多少筆帳，心裡有數。'],['戶部侍郎','……一百零八筆。你以為我數不清嗎？']],boss:[['戶部侍郎','來人！把帳冊燒了！']],end:[['旁白','侍郎癱坐在帳冊堆裡，手裡還攥著半本燒焦的帳。'],['戶部侍郎','你們以為……憑一本帳，就動得了廠公？'],['青衣女子','一本不夠，那就再找第二本、第三本。'],['戶部侍郎','……第二本，在我袖子裡。'],['旁白','他從袖中摸出一冊油布包著的薄簿，封面只有三個字：「晴雨簿」。'],['戶部侍郎','每一年，我把稅銀改成「天災」，回家就把當年真正的天氣，一日一日記下來。哪天晴，哪天雨，哪個縣沒有旱。'],['戶部侍郎','改帳的是我的手。記這本的，是我的心。'],['青衣女子','……你用它，替自己贖罪？'],['戶部侍郎','贖不了。我只是……沒法子讓自己忘了。'],['旁白','青兒把兩本帳都收進懷裡。窗外鐘聲響起，是國子監的方向。']]}
 }});
 
 /* 入朝篇第 5～8 關 */
@@ -8500,8 +8628,8 @@ registerPart(2,{name:'入朝篇',levels:[{name:'京郊驛道',tag:'驛',yd:1,len
 {name:'錦衣衛詔獄',tag:'獄',len:3400,tint:'#cbbfae',w:'spore',wc:'rgba(255,150,90,.5)',sc:17,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'詔獄指揮',vis:'official',hp:270,sc:1.3,dmx:1.3,ab:['combo','blink','fan'],mn:['n'],sh:'進了詔獄，沒有活著出去的！'}},
 {name:'東廠大牢',tag:'牢',len:3600,tint:'#c6b8a6',w:'spore',wc:'rgba(255,150,90,.5)',sc:17,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'督主心腹',vis:'official',hp:310,sc:1.3,dmx:1.35,ab:['combo','wave','blink','fan'],mn:['n'],sh:'東廠的刑具，會讓你開口。'}},
 {name:'護城暗渠',tag:'渠',len:3800,tint:'#b8c0bc',w:'spore',wc:'rgba(255,150,90,.5)',sc:15,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'雨夜修羅',vis:'storm',hp:360,sc:1.3,dmx:1.4,ab:['combo','blink','wave'],mn:['n'],sh:'今夜，我不再缺席！'}});Object.assign(c.dlg,{
-4:{intro:[['旁白','國子監的書聲未散，一位白髮老儒橫戒尺，擋在藏書閣前。'],['清流領袖','老夫上書三十次，三十次石沉大海。你們江湖人的刀，能比奏摺管用？'],['青衣女子','大人，這是戶部的真帳。'],['清流領袖','真帳在誰手裡，誰就是下一個被抄家的。我憑什麼信你們？'],['墨影劍客','憑我們現在站在這裡。']],boss:[['清流領袖','要談，先過老夫這一關！']],end:[['旁白','老儒收起戒尺，緩緩坐下。'],['清流領袖','好……老夫信你們一回。明日早朝，我上第三十一道奏摺。'],['青衣女子','大人保重。'],['旁白','離開時，藏書閣外的更夫低聲說：東廠的人，正往詔獄去了。']]},
-5:{intro:[['旁白','詔獄深處，鐵鏈聲此起彼落。一間間牢房裡，關著上過奏摺的忠臣。'],['老臣','年輕人……別管老夫，帳本要緊。'],['詔獄指揮','劫獄？按律當斬。'],['墨影劍客','先放人，再說律。']],boss:[['詔獄指揮','鎖門，一個也別放走！']],end:[['旁白','牢門一扇扇打開，囚犯們互相攙扶著走出黑暗。'],['老臣','老夫在牢裡寫了一份名單，記著宦官黨羽和每一筆贓款。拿去。'],['青衣女子','又多了一份證據。']]},
+4:{intro:[['旁白','國子監的書聲未散，一位白髮老儒橫持戒尺，擋在藏書閣前。'],['清流領袖','老夫上書三十次，三十次石沉大海。你們江湖人的刀，能比奏摺管用？'],['青衣女子','三十道奏摺，我都讀過。彈劾的全是宦官，一個外戚也沒有。'],['清流領袖','……外戚的事，輪不到老夫置喙。'],['青衣女子','大人，這是戶部的真帳。'],['清流領袖','真帳在誰手裡，誰就是下一個被抄家的。我憑什麼信你們？'],['墨影劍客','憑我們現在站在這裡。']],boss:[['清流領袖','要談，先過老夫這一關！']],end:[['旁白','老儒收起戒尺，緩緩坐下。'],['清流領袖','好……老夫信你們一回。明日早朝，我上第三十一道奏摺。'],['青衣女子','大人保重。'],['旁白','離開時，藏書閣外的更夫低聲說：東廠的人，正往詔獄去了。']]},
+5:{intro:[['旁白','詔獄深處，鐵鏈聲此起彼落。一間間牢房裡，關著上過奏摺的忠臣。'],['老臣','年輕人……別管老夫，帳本要緊。'],['詔獄指揮','劫獄？按律當斬。'],['墨影劍客','先放人，再說律。'],['詔獄指揮','這裡一百一十三個人，一年了，一個沒死，一個沒走。你以為是誰的功勞？'],['詔獄指揮','東廠要人，我就要三司會審的文書。我拿一條「律」，擋了他們一年。你一開門，這一年就白擋了。'],['墨影劍客','門不開，他們遲早也是死。'],['詔獄指揮','那就別怪我——鎖門！今夜，由我說了算！']],boss:[['詔獄指揮','鎖門，一個也別放走！']],end:[['旁白','指揮收刀跪地，繡春刀插進石縫，刀尖微微發顫。'],['詔獄指揮','……好刀。可你記著，他們是我擋了一年的人。'],['詔獄指揮','出了這道門，往後，換你替他們擋。'],['墨影劍客','我擋。'],['旁白','牢門一扇扇打開，囚犯們互相攙扶著走出黑暗。'],['老臣','老夫在牢裡寫了一份名單，記著宦官黨羽和每一筆贓款。拿去。'],['老臣','這一年，他查房，從來沒翻過老夫的稿紙。每個月，還有個披蓑衣的人，替我們送酒。'],['墨影劍客','……披蓑衣？'],['青衣女子','又多了一份證據。還有一個，替我們擋了一年的人。']]},
 6:{intro:[['旁白','東廠大牢，刑具森然。名冊上，青兒的名字被朱筆圈了，有人出賣了她。'],['督主心腹','青兒，你偷了帳，想拿它去哪？'],['青衣女子','拿去給天下人看。'],['督主心腹','你父親也這麼說，最後呢？'],['墨影劍客','他沒能說完的話，由我們替他說。']],boss:[['督主心腹','東廠的規矩，進來的人都得開口。']],end:[['旁白','督主心腹倒在刑架旁，嘴角卻扯出一絲冷笑。'],['督主心腹','你們以為……一路都是靠自己闖過來的？替你們開路的，另有其人。'],['青衣女子','他在說什麼？'],['旁白','少年望向大牢深處，那條通往城牆下的暗渠，水聲正在作響。']]},
 7:{intro:[['旁白','暗渠水聲潺潺，一個披蓑衣的身影，立在斷水閘前。'],['雨夜修羅','我說過，等你走到最上面，會有人告訴你。我來，是想親口說完。'],['雨夜修羅','這十年，我在錦衣衛底下討飯吃，這把繡春刀，就是他們給的。這條暗渠，我走過不下百遍。'],['墨影劍客','師父那一夜，是你遞的信。'],['雨夜修羅','是我。也是我，沒敢回去。'],['雨夜修羅','今夜我不再缺席。拔劍吧，讓我知道，師父沒有白死。']],boss:[['雨夜修羅','來！']],end:[['旁白','修羅收刀入鞘，轉身扳動閘門，渠水轟然退去，露出一條通往宮牆的暗道。'],['雨夜修羅','我拿到了繡春刀，還是贏不了你。'],['墨影劍客','師父說劍是用來停的。你今夜收手，就是學會了。'],['雨夜修羅','東廠的人快追來了。這條路，我替你守。'],['墨影劍客','一起走。'],['雨夜修羅','師父一個人走過一次。這一次，換我。'],['旁白','少年還想再開口，修羅已把閘門在身後關上。']]}
 })}
@@ -8512,9 +8640,9 @@ registerPart(2,{name:'入朝篇',levels:[{name:'京郊驛道',tag:'驛',yd:1,len
 {name:'金鑾殿前',tag:'殿',len:4400,tint:'#e6c98e',w:'spore',wc:'rgba(255,150,90,.5)',sc:15,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'廠公護衛長',vis:'official',hp:650,sc:1.3,dmx:1.55,ab:['combo','blink','wave','fan'],mn:['n'],sh:'廠公之前，任何人不得越過！'}},
 {name:'司禮監',tag:'監',len:4800,tint:'#d9b98a',w:'spore',wc:'rgba(255,150,90,.5)',sc:17,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'廠公',vis:'official',hp:1200,sc:1.3,dmx:1.7,ab:['combo','blink','wave','fan'],mn:['n'],sh:'咱家執掌天下三十年，豈會敗給你們？'}});Object.assign(c.dlg,{
 8:{intro:[['旁白','御花園內，桂花落了一地，禁軍列陣如牆。統領拄刀立在石橋中央。'],['禁軍統領','末將職責所在，不問是非。廠公有令，擅入宮禁者，殺無赦。'],['青衣女子','統領可知，你守的宮牆內，每年有多少人因一筆假帳而死？'],['禁軍統領','……軍令如山。'],['旁白','統領身後，一名副統領按刀而立，始終一言不發，只盯著青兒懷裡的帳冊。'],['墨影劍客','那就讓我打破這座山。']],boss:[['禁軍統領','列陣！']],end:[['旁白','統領單膝跪地，刀插入土中。'],['禁軍統領','末將輸了。宮門的鑰匙，在那棵桂樹下。'],['墨影劍客','你不攔我們？'],['禁軍統領','末將只守宮牆，不守奸臣。'],['旁白','副統領默默收刀。他沒看統領，也沒看少年，目光只在帳冊上停了一息，像在確認什麼，然後轉身往宮裡去了。'],['禁軍統領','……他今晚若再回來，你便當他是外人。']]},
-9:{intro:[['旁白','午門前，文武百官分列兩側，無人敢出聲。大內總管尖聲宣讀聖旨。'],['大內總管','奉旨：逆賊闖宮，格殺勿論！百官誰敢包庇，同罪！'],['旁白','百官低頭，唯有一位白髮老儒顫巍巍走出隊列。'],['清流領袖','老夫有本要奏！戶部侍郎篡改稅帳，每一筆，皆有真帳為證！'],['大內總管','大膽！給咱家拿下！'],['墨影劍客','要拿他，先過我這關。']],boss:[['大內總管','反了反了！']],end:[['旁白','總管倒在午門前，聖旨散落一地。百官怔怔望著，不知是誰先跪了下去，隨後，百官紛紛向清流領袖行禮。'],['清流領袖','今日之後，朝堂不會再一樣了。'],['青衣女子','還剩最後一個人。']]},
+9:{intro:[['旁白','午門前，文武百官分列兩側，無人敢出聲。大內總管尖聲宣讀聖旨。'],['大內總管','奉旨：逆賊闖宮，格殺勿論！百官誰敢包庇，同罪！'],['旁白','百官低頭，唯有一位白髮老儒顫巍巍走出隊列。'],['清流領袖','老夫有本要奏！戶部侍郎篡改稅帳，每一筆，皆有真帳為證！'],['旁白','他展開奏摺，目光從青兒懷裡的帳冊上掠過，在末頁停了一瞬，又很快移開。'],['大內總管','大膽！午時三刻，宣旨的人，不聽奏摺。給咱家拿下！'],['墨影劍客','這道旨，你自己信嗎？'],['大內總管','咱家的嘴，只管念。念錯一個字，掉的是腦袋；念的是什麼，不歸咱家管。'],['墨影劍客','要拿他，先過我這關。']],boss:[['大內總管','奉旨——誅！'],['旁白','總管不肯近身，只在遠處宣旨、召人護駕。日晷光柱落下前要一直移動；先清掉護駕的人，他孤立無援時，趁機猛攻！']],end:[['旁白','總管跌坐在日晷旁，手裡還攥著半截黃綾。'],['墨影劍客','這道旨，是誰給你的？'],['大內總管','慈寧宮。蠟封，不經內閣，咱家只管念。'],['大內總管','……可咱家認得字。這三個月，咱家宣的每一道旨，只有墨字，沒有朱批。'],['墨影劍客','朱批？'],['大內總管','皇上的筆。'],['旁白','少年不明白這句話的分量，只把它記在心裡。'],['青衣女子','三個月。我記下了。'],['旁白','總管倒在午門前，聖旨散落一地。百官怔怔望著，不知是誰先跪了下去，隨後，百官紛紛向清流領袖行禮。'],['清流領袖','今日之後，朝堂不會再一樣了。'],['青衣女子','還剩最後一個人。']]},
 10:{intro:[['旁白','金鑾殿前，四名黑衣高手肅立如鐵，各據一方。'],['青衛','喲，來了來了！一路殺進宮還站得直，我還當是三頭六臂，原來跟我差不多年紀嘛！'],['白衛','……話多。'],['赤衛','哈哈哈！老子在這殿前站了三年，骨頭都鏽了！小子，今天可得陪我好好活動筋骨！'],['廠公護衛長','肅靜。廠公在殿內等你。要見他，須勝過我們四人。'],['墨影劍客','一個一個，還是一起上？'],['廠公護衛長','殿前有規矩：一人一陣，輪番接戰。我們不佔人多的便宜，你也別想佔時間的便宜。']],g0:[['旁白','刀槍出鞘，禁軍層層圍上，將墨影劍客困在核心。'],['禁軍','逆賊休走！拿下！'],['廠公護衛長','都退下。'],['禁軍','可是，護衛長——'],['廠公護衛長','此人武功極高，你們不是他的對手。退下！'],['旁白','禁軍面面相覷，收刀退去。殿前只剩四道黑影。'],['青衛','我先來！第一陣歸我，誰也別搶！'],['赤衛','憑什麼他先？老子站得比他久！'],['廠公護衛長','按序。青、白、赤，最後是我。'],['白衛','……可。']],g1:[['青衛','不……不服……再給我一次……'],['白衛','退下。丟人。'],['白衛','白衛。一劍。請。']],g2:[['白衛','……好劍。'],['赤衛','哈哈！輪到老子了！別愣著，放馬過來！劍越快，越痛快！']],g3:[['赤衛','痛快……哈哈……痛快！'],['廠公護衛長','三衛已敗。令旗，歸位。'],['廠公護衛長','這陣由我親自領教。廠公待我不薄，你，過不去。']],p2:[['廠公護衛長','十年了。第一次有人逼我拔刀。'],['廠公護衛長','四象——歸一！']],end:[['廠公護衛長','好刀……是我輸了。進去吧。廠公他，也等這一天很久了。'],['旁白','四名高手相繼倒下，殿門在風中緩緩洞開。'],['青衣女子','帳本在我這裡。無論結局如何，我陪你進去。']]},
-11:{intro:[['旁白','司禮監深處，燈火通明。廠公端坐簾後，把玩著一枚玉扳指。'],['廠公','來了。咱家等你們很久了。'],['青衣女子','我父親的名字，在你的朱筆下。'],['廠公','哦？你是那個帳房的女兒。咱家記得他，寫得一手好字，可惜不肯改帳。'],['墨影劍客','你的帳，今日清算。'],['廠公','憑你？咱家執掌天下三十年，豈會敗給一個江湖人？']],boss:[['廠公','來人！']],end:[['旁白','廠公倒在朱筆與帳冊之間，玉扳指滾落階前，碎成兩半。'],['廠公','咱家……不過是……這朝廷養出來的一條狗……'],['墨影劍客','誰養的？說！'],['廠公','咱家……不會說……說了……你們，活不過今夜……'],['旁白','帳冊最末一頁，蓋著半枚被朱筆塗去的印。少年當它是廠公的私印，沒有多想。'],['旁白','廠公閉上眼的那一刻，簾外傳來腳步聲，清流領袖與禁軍趕到。'],['旁白','禁軍副統領的目光，在帳冊與屍身之間停了一瞬。那目光裡，沒有半分驚訝。少年心頭一沉，卻抓不住是哪裡不對。']]}
+11:{intro:[['旁白','司禮監深處，燈火通明。廠公端坐簾後，把玩著一枚玉扳指。'],['廠公','來了。咱家等你們很久了。'],['青衣女子','我父親的名字，在你的朱筆下。'],['廠公','哦？你是那個帳房的女兒。咱家記得他，寫得一手好字，可惜不肯改帳。'],['墨影劍客','你的帳，今日清算。'],['廠公','憑你？咱家執掌天下三十年，豈會敗給一個江湖人？']],boss:[['廠公','來人！']],end:[['旁白','廠公倒在朱筆與帳冊之間，玉扳指滾落階前，碎成兩半。'],['廠公','咱家……不過是……這朝廷養出來的一條狗……'],['墨影劍客','誰養的？說！'],['廠公','咱家……不會說……說了……你們，活不過今夜……'],['旁白','他的手在帳冊上摸索，停在最末一頁。'],['廠公','這一頁……是你父親的字。這麼多年，咱家沒敢燒。'],['青衣女子','……為什麼不燒？'],['廠公','咱家不是好人。留著它，是怕哪天牽繩的人，要咱家的命。……沒想到，先來的，是你們。'],['旁白','青兒翻開末頁。那是一頁泛黃的原稿，筆跡端正，稅銀的缺口一筆一筆，寫得清清楚楚。頁角，蓋著半枚被朱筆塗去的印。'],['青衣女子','……是爹的字。'],['廠公','那印……不是咱家的。咱家，從來不敢蓋在這一頁。'],['旁白','廠公閉上眼的那一刻，簾外傳來腳步聲，清流領袖與禁軍趕到。'],['旁白','禁軍副統領的目光，在帳冊與屍身之間停了一瞬。那目光裡，沒有半分驚訝。少年心頭一沉，卻抓不住是哪裡不對。']]}
 });{const d=c.dlg[11],raw=JSON.stringify(d.end);window.NM8=()=>'禁軍副統領';const _ll=loadLevel;loadLevel=function(){if(PART===2)d.end=JSON.parse(raw.split('禁軍統領').join(NM8()));return _ll.apply(this,arguments)}}c.gch[11]=()=>({t:'宦官的下場',a:'廠公臨終不吐一字。罪證在手，百官在側，朝廷該如何收場？',o:[
  {t:'把罪證交給朝廷，依法審判',f:()=>{let p1=null;try{p1=JSON.parse(localStorage.getItem('inkP1')||'null')}catch(e){}const sp1=(p1&&p1.sp)||[],N1=sp1.filter(v=>v===1||v===3).length,fn=[];for(let i=0;i<22&&fn.length<4;i++)if((sp1[i]===1||sp1[i]===3)&&i!==17&&CHAPTERS[1].ally[i])fn.push(CHAPTERS[1].ally[i].n);const ok=N1+SPN()>=14&&!(p1&&p1.end==='B');BR.spOK=N1+SPN()>=14;BR.end=ok?'D2':'D1';const A=[['旁白','少年把帳本與名單'+(SPARED[9]===1?'、大內總管獻上的宮中名冊':'')+'呈上，青兒親手翻開父親那一頁。清流領袖以三十年清名擔保，三司會審，一個不漏。'],[NM8(),'帳本事關重大，今夜由末將率禁軍看守，送刑部封存。'],['旁白','少年握著帳本，想起那一瞬毫無驚訝的目光，遲遲沒有鬆手。'],['清流領袖','你若連朝廷法度都不信，這案子，就只剩刀能審了。老夫以三十年清名擔保。'],['旁白','少年終於鬆手。他解下劍，交到'+NM8()+'手中：「廠公是我殺的，這罪我認。帳，請諸位審。」'],['旁白','當夜，禁軍看守封存的刑部走了水。帳本、名單、口供，燒得只剩一地灰。'],['旁白','罪名早已擬好，只等廠公一死。天亮時，一道懿旨自慈寧宮傳出：墨影劍客勾結魔宮餘孽，弒殺朝廷重臣，謀逆作亂；青衣女子為其同黨；清流領袖結黨包庇，一併收押。'],['青衣女子','真的那本……被人燒了。他們早就等在這裡。'],['清流領袖','老夫查了三十年的案，到頭來，審的是自己。'],['旁白','三日後，午門。監斬的是當朝國舅，太后的親兄。帳冊上被朱筆塗去的那半枚印，正是他府上的。外戚諸府的老爺們，在棚下看熱鬧。']];const B=ok?[['旁白','鼓聲未落，人群裡忽然揚起一面白旗。被放過的人，一個接一個從人群裡走了出來：'+(fn.length?fn.join('、')+'……':'酒仙、老匠……')+'。'],['旁白','刑場大亂。刀落下前一瞬，少年、青兒、清流領袖，被人從斷頭台上拖了下來。'],['清流領袖','老夫斷了三十年的案，今日才知道，天下還有人，肯為「公道」二字拔刀。'],['青衣女子','走！人還在，帳，就還有人記得！'],['旁白','一行人在被放過的人護送下，連夜出了京。懸賞告示貼滿了城門，可京城裡，國舅的臉色，一夜比一夜難看。'],['墨影劍客','廠公只是條狗。牽繩的人，總有一天要露面。']]:[['墨影劍客','廠公說得對……他只是條狗。'],['旁白','鼓聲三響，劊子手高舉鬼頭刀。台下沒有白旗，沒有一個人出聲。'],['旁白','刀懸在半空。監斬台上，國舅緩緩抬起了手。']];return{tx:ok?'劫法場':'午門問斬',l:A.concat(B)}}},
  {t:'帶青兒連夜出京，隱姓埋名',f:()=>{BR.end='D4';return{tx:'隱姓埋名',l:[['旁白','百官散去後，少年在殿中站了很久。廠公臨終那句「活不過今夜」，一直在耳邊轉。'],['旁白','少年想起'+NM8()+'那一瞬毫無驚訝的目光：狗死了，牽繩的人，卻一點也不意外。'],['旁白','少年先去找清流領袖，勸他帶著帳本，連夜一同出京。'],['清流領袖','老夫查了三十年，三十年清名，不信這朝廷敢動。帳本是證物，離了朝堂，就成了贓物，只能留在老夫手裡。'],['墨影劍客','廠公說，活不過今夜。那不是氣話。'],['清流領袖','老夫若走，這案子就沒人審了。你帶青兒走，不必管老夫。'],['旁白','少年勸不動，只得把帳本留下。他回頭對青兒說：「人，跟我走，今夜就走。」'],['青衣女子','可是清流大人他們……'],['墨影劍客','他不肯走，我們不能陪他賭。我信不過這座宮。'],['旁白','二人換上粗布衣裳，混在出城的流民裡，連夜出了京。'],['旁白','三日後，身後傳來消息：刑部失火，帳本無存。又過數日，城門貼出告示，清流領袖及其同黨，問斬午門；墨影劍客與青衣女子，畫影圖形，通緝天下。'],['青衣女子','要是我們留下……'],['墨影劍客','留下，這張告示上，就是三個人的名字，而且，都在刑場上。'],['旁白','南方一座小鎮，多了一對教書與打鐵的外鄉人。沒有人知道，那位沉默的鐵匠，曾是名動江湖的墨影劍客。'],['旁白','兵器埋在後院的桂花樹下。有人問起來歷，只說是路過的逃難人。江湖再無那個名字，可京城裡，有人夜夜睡不安穩。']]}}},
@@ -9797,7 +9925,7 @@ const sgFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05),dk=F?'#
  /* 胸前長白鬚 */
  if(!F){g.fillStyle='#f4f1ea';g.strokeStyle=K;g.lineWidth=1.1;g.beginPath();g.moveTo(3,-58);g.quadraticCurveTo(10,-52,8+sw,-38);g.quadraticCurveTo(5+sw*1.6,-30,3+sw*2,-27);g.quadraticCurveTo(0+sw,-38,1,-52);g.closePath();g.fill();g.stroke();
   g.strokeStyle='rgba(160,156,148,.7)';g.lineWidth=.7;for(let i=0;i<2;i++){g.beginPath();g.moveTo(4+i*2,-52);g.quadraticCurveTo(5+i*2+sw,-42,4+i*2+sw*1.6,-31);g.stroke()}}
- /* 橫戒尺與寬袖 */
+ /* 橫持戒尺與寬袖 */
  g.save();g.translate(12,-37);g.rotate(-.1+sw*.03);g.fillStyle=F?'#fff':'#2a2018';g.strokeStyle=K;g.lineWidth=1.5;g.beginPath();g.rect(-6,-3,60,6);g.fill();g.stroke();
  if(!F){g.fillStyle='#d4a73a';for(const x of[2,24,46])g.fillRect(x,-3,3.6,6)}g.restore();
  pl([[4,-48],[14,-45],[17,-33],[6,-32]],F?'#fff':'#5a6a80',1.4);
@@ -12227,7 +12355,7 @@ window.MECHCG={st:()=>CQ};
   intro:[['旁白','劍廬後山，斷崖之下。霧沉在谷底，像一口蓋著的井。'],['墨影劍客','……石壁後面，有兵刃聲。'],['旁白','少年順著崖壁的藤梯，一階一階往下。越往下，越冷。谷底插滿了歷代劍廬弟子留下的舊劍，如今，成了殺手們的掩體。'],['墨影劍客','那夜山路塌了。他們出不去，他也出不去。'],['墨影劍客','……師父，我來了。']],
   boss:[['黑玉令使','令牌在手，不論死活，總得有人給魔宮交差。'],['墨影劍客','魔宮已經沒了。你的令，不作數了。'],['黑玉令使','令牌，只認令，不認人。']],
   end:[['旁白','令使倒下，那塊黑玉令牌在他手中裂成兩半。谷底殘存的殺手，一個接一個，放下了刀。'],['旁白','洞口的暗處，一個白髮的人，拄著半截斷劍，慢慢站了起來。'],['墨影劍客','……師父。'],['師父','……你來了。比我想的，晚了些。'],['墨影劍客','我沒有翻那一頁。我想，自己下來看。'],['師父','翻了也沒用。那一頁，是魔宮寫給天下人看的。他們要所有人，都以為我死了。'],['師父','山路塌了，他們出不去，我也出不去。我守著洞口，不讓他們上山。只要我還站著，劍廬的燈，就還有人回來點。'],['師父','我只留了「去看看」三個字。這一路，你看清了嗎？'],['墨影劍客','看清了。我熔了魔宮的兵器，可熔不掉這個世道。'],['師父','能看清這一點，就夠了。扶我一把，我們回家。']]};
- const FIN=()=>[['旁白','山中劍廬，天剛亮。少年背著師父，一階一階爬出了谷底。'],['旁白','案上的燈，還是那一夜的位置。師父坐在門檻上，看少年把燈點上。'],['旁白','山風穿過劍廬。這一次，有人輕輕應了一聲。']].concat(LOVEL(),[['旁白','案上，冊子的末頁，多了一行小字，是師父的筆跡：「看完了，就回家。」'],['旁白','案上，那本冊子的最後一行，不知何時被人補上了結局：「他熔了魔宮的兵器，沒有熔掉這個世道。」。'+LOVES()]]);
+ const FIN=()=>[['旁白','山中劍廬，天剛亮。少年背著師父，一階一階爬出了谷底。'],['旁白','案上的燈，還是那一夜的位置。師父坐在門檻上，看少年把燈點上。'],['旁白','山風穿過劍廬。這一次，有人輕輕應了一聲。']].concat(LOVEL(),[['旁白','案上，冊子的末頁，多了一行小字，是師父的筆跡：「看完了，就回家。」'],['旁白','案上，那本冊子的最後一行，不知何時被人補上了結局：「他熔了魔宮的兵器，沒有熔掉這個世道。」'+LOVES()]]);
  DLGDATA[22]=D22;if(CHAPTERS[1])CHAPTERS[1].dlg[22]=D22;
  /* 遣散兵器的尾聲：「不看」的玩家在推開劍廬門那一句截斷，接上敲石壁聲 */
  const wrapG=G=>{const _g=G[21];if(!_g||_g.__gk)return;const w=function(){const r=_g.apply(this,arguments);const a=r&&r.o&&r.o[0];if(a&&!a.__gk){const _f=a.f;a.f=function(){const x=_f.apply(this,arguments);if(PART===1&&BR.book==='skip'&&x&&x.l){const j=x.l.findIndex(q=>String(q[1]).indexOf('山中劍廬')===0);if(j>=0)x.l=x.l.slice(0,j+1).concat(KNOCK)}return x};a.__gk=1}return r};w.__gk=1;G[21]=w};
@@ -12688,7 +12816,7 @@ function stop(){window.__q3run=0;const o=document.getElementById('q3ov');if(o)o.
 
 const PL=[
 {n:'慈寧宮',l:'東路',t:'老太監躬身道：「皇上龍體違和，正在養心殿靜養，誰也不見。」他的袖口，沾著一片青苔。',c:'慈寧宮太監說皇上在養心殿靜養；他袖口卻沾著背陰處才長的青苔。'},
-{n:'養心殿',l:'中軸',t:'掃地的宮女低聲說：「殿門鎖了三個月，榻上沒人睡過，案上的硃砂早乾成了塊。」',c:'養心殿鎖了三個月，榻冷、硃砂乾，皇上不在這裡。'},
+{n:'養心殿',l:'中軸',t:'掃地的宮女低聲說：「殿門鎖了三個月，榻上沒人睡過，案上的朱砂早乾成了塊。」',c:'養心殿鎖了三個月，榻冷、朱砂乾，皇上不在這裡。'},
 {n:'御藥房',l:'南面',t:'藥吏翻著簿子：「每日卯時一帖安神湯，慈寧宮的人來取，說是送去『聽不見晨鐘的院子』。三個月，沒斷過一天。」',c:'慈寧宮每日取一帖安神湯，送往「聽不見晨鐘的院子」。'},
 {n:'欽天監',l:'東北',t:'監正拈鬚道：「晨鐘自東華門鐘樓敲響，傳遍全宮。唯獨西北角那座院子，三面高牆，鐘聲進不去。」',c:'全宮聽得見晨鐘，只有西北角三面高牆的院子聽不見。'},
 {n:'冷宮',l:'西北角',t:'守衛橫刀喝道：「荒了十年的地方，沒人！滾！」你卻注意到，荒院門口，站著兩班慈寧宮的護衛。',c:'冷宮號稱荒了十年，門口卻站著兩班慈寧宮的護衛。'}];
@@ -12729,9 +12857,9 @@ function endBehead(tag,msg){
  const b=btn(p,'　回到標題　',()=>{stop();try{P.hp=0}catch(_){}window.__ch3direct=0;S='menu'});b.classList.add('q3e-b','q3e-t');b.style.animationDelay='3.3s'}
 function dieP(msg,again){endBehead('尋龍篇　答錯，即被斬首',msg+'刀光一閃，你被當場斬首。')}
 function c1(){const p=ov();scene(p,'#d9c9a6','#8a7a64','案一');el(p,'第三章　案一：真旨',TA);
- el(p,'國舅的人給你換上侍衛的衣裳，連夜把你帶到宮門前。換衣時，你隨身的兵器被收走了，說是宮中不得帶刃。可守衛只認真聖旨。你亮出國舅給的令牌，上頭刻著「承恩」二字，守衛看都不看。轎中的聲音提點了一句：「皇上批摺，從來只用硃筆。」而皇上，已失蹤三個月。三道聖旨攤在你面前，只有一道是真的：',TB);
- shuf([['三個月零五日前所下','硃筆御批','蓋全印',1],['上月所下','墨筆書寫','蓋全印',0],['昨日所下','硃筆書寫','蓋全印，印泥猶新',0]]).forEach(x=>card(p,'<b style="color:#7a1c14;letter-spacing:.3em">聖　旨</b><br>時間：'+x[0]+'<br>筆跡：'+x[1]+'<br>印鑑：'+x[2],()=>{
-  if(x[3]){const q=ov();scene(q,'#d6e0cf','#6f8a76','真旨');el(q,'真旨驗過',TA);el(q,'守衛驗過硃批，躬身放行，還給了你一個多出來的時辰。',TB);btn(q,'　入　宮　',()=>c2(1))}else dieP('你遞上的是假旨。守衛當場拿下：「矯詔，立斬！」',c1)}))}
+ el(p,'國舅的人給你換上侍衛的衣裳，連夜把你帶到宮門前。換衣時，你隨身的兵器被收走了，說是宮中不得帶刃。可守衛只認真聖旨。你亮出國舅給的令牌，上頭刻著「承恩」二字，守衛看都不看。轎中的聲音提點了一句：「皇上批摺，從來只用朱筆。」而皇上，已失蹤三個月。三道聖旨攤在你面前，只有一道是真的：',TB);
+ shuf([['三個月零五日前所下','朱筆御批','蓋全印',1],['上月所下','墨筆書寫','蓋全印',0],['昨日所下','朱筆書寫','蓋全印，印泥猶新',0]]).forEach(x=>card(p,'<b style="color:#7a1c14;letter-spacing:.3em">聖　旨</b><br>時間：'+x[0]+'<br>筆跡：'+x[1]+'<br>印鑑：'+x[2],()=>{
+  if(x[3]){const q=ov();scene(q,'#d6e0cf','#6f8a76','真旨');el(q,'真旨驗過',TA);el(q,'守衛驗過朱批，躬身放行，還給了你一個多出來的時辰。',TB);btn(q,'　入　宮　',()=>c2(1))}else dieP('你遞上的是假旨。守衛當場拿下：「矯詔，立斬！」',c1)}))}
 /* ===== v491 護駕戰：沿用主遊戲戰鬥引擎，劍被收走，赤手空拳（傷害×0.6、無劍氣），打倒領頭人過關 ===== */
 const CL2=o=>Object.assign(Array.isArray(o)?[]:{},o),SW2=(t,s)=>{for(const k of Object.keys(t))delete t[k];Object.assign(t,s)};
 let RS=null;
@@ -12816,7 +12944,7 @@ window.__ch3start=function(){window.__ch3direct=1;window.__q3run=1;ch3()};
 
 function c4(){let i=0;const R=[
 {s:'國舅負手而立，眼裡沒有笑意。禁軍無聲地圍了上來。',n:'「找到了，辦得好。皇上累了，你也累了。來人，這個挾持皇上的刺客，拿下！」',a:'皇上藏了三個月，是你限我四個時辰替你找。',w:['我是奉太后的口諭，進宮來探望皇上。','帳冊是我一人所偷，與皇上全然無關。','這一切都是誤會，還請國舅多多明察。']},
-{s:'他慢慢轉著拇指上的玉扳指，笑意淡了。刀，離你近了半步。',n:'「就算如此，禁軍把皇上關進冷宮，與本公何干？」',a:'蒙面人遺落的半枚承恩玉印，與帳冊上那半枚成對，承恩侯正是國舅。',w:['領頭的是禁軍副統領，國舅不過是被他連累，與此事無關。','那半枚印是廠公的私印，廠公已死，與國舅向來毫無往來。','關押皇上的人是太后，國舅只是替母后傳話的人而已。']},
+{s:'他慢慢轉著拇指上的玉扳指，笑意淡了。刀，離你近了半步。',n:'「就算如此，禁軍把皇上關進冷宮，與本公何干？」',a:'蒙面人遺落的半枚承恩玉印，與帳冊上那半枚成對，承恩侯正是國舅。',w:['領頭的是禁軍副統領，國舅不過是被他連累，與此事無關。','那半枚印是廠公的私印，廠公已死，與國舅向來毫無往來。','皇上是自己躲進冷宮的，國舅從頭到尾毫不知情。']},
 {s:'國舅的目光，第一次落在了皇上的袖口。',n:'「一枚塗去的印，一個蒙面人，憑什麼說是本公？」',a:'皇上手裡那半枚玉印，與拓紙上帳冊末頁被朱筆塗去的那半，邊緣正好對得上。',w:['我自幼苦練劍術，一身武藝，足以讓皇上相信我的話。','太后親口說過，她從來沒有懷疑過我今日所說的每一句。','清流領袖願意以三十年清名，替我擔保今天所說的一切。']}
 ];
  const rd=()=>{const r=R[i],p=ov();scene(p,'#e4d3a3','#9a7e48','對質','throne');el(p,'對質　'+(i+1)+' / '+R.length,TA);el(p,r.s||'國舅負手而立，眼裡沒有笑意。',TB);el(p,r.n,'font-size:19px;font-weight:bold;line-height:1.7;margin-bottom:12px');
@@ -12824,6 +12952,7 @@ function c4(){let i=0;const R=[
  const fin=()=>{const p=ov();scene(p,'#f0dcae','#b98a5a','尋龍篇終','light');el(p,'牽繩的人',TA);
   el(p,'你從懷中取出那張薄紙，皇上把玉印輕輕按了上去。朱筆塗去的半枚印影，與玉印的邊緣嚴絲合縫。冷宮裡一片死寂，只有燈芯輕輕爆了一聲。',TB);
   el(p,'國舅看著那枚印，忽然笑了，笑得很輕。「十七年。先帝駕崩那年，是我抱著他上的龍椅。廠公替我咬人，太后替我撐腰，我替他守著這座江山。」他抬起眼，「可他一坐穩，頭一件事就是翻舊帳。帳一翻，咱們整個外戚，一個也活不了。繩子的一頭在我手裡，另一頭，早就纏在我自己脖子上了。」',TB);
+  el(p,'皇上低聲問：「舅舅，朕還想問一件事。清流領袖那三十道奏摺，每一道，都先過了你的手，是不是？」國舅沒有否認：「他彈劾的，是我要他彈劾的人。他的兒子在我府上當差，他自己，也想活得體面。那個帳房的女兒翻到末頁的那天，她的名字，也是他親手遞進東廠的。」你想起東廠大牢裡，那個被朱筆圈了的名字；想起午門前，他的目光在帳冊末頁停了一瞬，又移開。國舅輕輕笑了：「三十年清名，是我替他立的碑。碑立久了，他自己也信了。」',TB);
   el(p,'皇上緩緩站起，把那半碗涼透的安神湯放下。「舅舅，你教過朕，執繩的人，最怕繩斷。禁軍聽令，拿下國舅。」禁軍副統領的刀停在半空，喉結動了動：「末將奉的是密令，不是聖旨。」皇上看著他：「現在，這是聖旨。」副統領望了他許久，單膝跪下，刀落在地上。',TB);
   el(p,'國舅被押走時，在門檻邊停了一停，像在等誰喊住他。沒有人開口。簾後，太后輕聲說：「哀家只想護著你。」皇上沉默良久：「母后護朕三個月，也關了朕三個月。」他親手扶起母親，下旨請她遷居慈寧宮靜養，不再過問朝政。「朕不怪母后。只是往後，朕想自己走。」',TB);
   el(p,'皇上問你想要什麼賞賜。你說，帳冊上被改過的每一筆稅，請還給百姓。皇上點頭：「稅，朕還。」他讓人捧來一個布包，裡頭是你進宮時被收走的兵器。「可你殺過廠公，罪能赦，京城卻留不得你。這是朕能給的，離京的路。」他頓了頓，「朕見過你赤手的樣子。往後，別再替任何人牽著使了。」',TB);
