@@ -1739,8 +1739,8 @@ function visBack2(o){const v=o.vis,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05);
  return}
   if(v==='scar'){/* 刀疤頭目（v359）：背後鼓鼓的贓物包袱（露出金幣）、斜插的備用刀柄與紅穗 */
   const F=o.fl,c=a=>F?'#fff':a,ln=(a,b,c0,d,cl,w)=>{g.strokeStyle=cl;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(a,b);g.lineTo(c0,d);g.stroke()};
-  ln(-4,-42,-14,-72,K,5);ln(-4,-42,-14,-72,c('#5a3a26'),3);ln(-14.6,-72,-15.6,-75,K,4);ln(-14.6,-72,-15.6,-75,c('#c99a2e'),2);
-  if(!F){g.strokeStyle='#b3261e';g.lineWidth=1.6;g.beginPath();g.moveTo(-15.6,-75);g.quadraticCurveTo(-21,-72+sw*2,-20,-64+sw*3);g.stroke()}
+  if(!o.nwp){ln(-4,-42,-14,-72,K,5);ln(-4,-42,-14,-72,c('#5a3a26'),3);ln(-14.6,-72,-15.6,-75,K,4);ln(-14.6,-72,-15.6,-75,c('#c99a2e'),2);
+  if(!F){g.strokeStyle='#b3261e';g.lineWidth=1.6;g.beginPath();g.moveTo(-15.6,-75);g.quadraticCurveTo(-21,-72+sw*2,-20,-64+sw*3);g.stroke()}}
   g.fillStyle=c('#7a5c3a');g.strokeStyle=K;g.lineWidth=1.6;g.beginPath();g.moveTo(-6,-56);g.bezierCurveTo(-26,-60,-32,-34,-22,-26);g.bezierCurveTo(-14,-22,-6,-30,-5,-36);g.closePath();g.fill();g.stroke();
   g.fillStyle=c('#6a4a2e');g.beginPath();g.moveTo(-12,-60);g.bezierCurveTo(-18,-66,-22,-60,-17,-55);g.bezierCurveTo(-14,-56,-12,-58,-12,-60);g.fill();g.stroke();
   if(!F){g.strokeStyle='rgba(30,18,10,.5)';g.lineWidth=.9;g.beginPath();g.moveTo(-24,-44);g.quadraticCurveTo(-18,-40,-9,-42);g.stroke();
@@ -1750,7 +1750,7 @@ function visBack2(o){const v=o.vis,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05);
   if(v==='smith'){/* 鑄劍老匠（v358）：爐火熱暈、背後斜插三柄劍胚（一柄燒紅、一柄斷尖）、飛濺爐火星 */
   const F=o.fl,c=a=>F?'#fff':a,pu=.5+.5*Math.sin(T*4+(o.x||0)*.03);
   if(!F){const gr=g.createRadialGradient(0,-42,4,0,-42,60);gr.addColorStop(0,'rgba(255,130,50,'+(.26+.12*pu)+')');gr.addColorStop(1,'rgba(255,130,50,0)');g.fillStyle=gr;g.fillRect(-64,-104,128,124)}
-  for(const[a,L,t]of[[-.3,52,0],[-.54,58,1],[-.78,48,2]]){g.save();g.translate(-3,-36);g.rotate(a);
+  for(const[a,L,t]of(o.nwp?[]:[[-.3,52,0],[-.54,58,1],[-.78,48,2]])){g.save();g.translate(-3,-36);g.rotate(a);
    if(t===2&&!F){g.strokeStyle='rgba(255,120,40,'+(.3+.2*pu)+')';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(0,-14);g.lineTo(0,-L+2);g.stroke()}
    g.beginPath();g.moveTo(-2.8,-4);g.lineTo(-2.8,-L);
    if(t===1){g.lineTo(-.6,-L+3.4);g.lineTo(1.2,-L+.6);g.lineTo(2.8,-L+4)}else g.lineTo(0,-L-8);
@@ -2181,7 +2181,7 @@ function man(o){if(o.vis&&VIS[o.vis])o=Object.assign({},o,VIS[o.vis]);const{x,y,
  /* 腿 */
  const lw=k==='t'||k==='B'?7:k==='f'?4:5,lc={n:'#5a4632',f:'#e8dcc0',t:'#7a7a7a',d:'#3a4a30',B:'#3a2a2a',a:'#1f1f2a',w:'#e8e0cc',h:'#4a3a2a',j:'#2a2a2a',e:'#2f5a3a',u:'#b8a888',x:'#2a2638',k:'#3a1a1a',s:'#244a4a',v:'#1f1a2e'}[k0==='x'?'x':k];
  for(const q of[-1,1]){const fx=q*5-q*w,fy=-1-lf(q),ky=-10-lf(q)*.5;g.strokeStyle=K;g.lineWidth=lw;g.beginPath();g.moveTo(q*5,-20);g.lineTo(fx,fy);g.stroke();ln(q*5-q*w*.6,ky,fx,fy,col(lc),lw-2.2);ln(fx-1,fy,fx+5,fy,K,lw)}
- const lft=o.hr||0,gdv=o.gd||0,hX=lp(lp(11,9,gdv),4,lft),hY=lp(lp(-45,-35,gdv),-72,lft),eX=lp(lp(4,2,gdv),-1,lft)+sw*.25*(1-lft),eY=lp(lp(-41,-40,gdv),-63,lft);
+ const lft=o.hr||0,gdv=o.gd||0,hX=o.nwp?11:lp(lp(11,9,gdv),4,lft),hY=o.nwp?-25:lp(lp(-45,-35,gdv),-72,lft),eX=o.nwp?6:lp(lp(4,2,gdv),-1,lft)+sw*.25*(1-lft),eY=o.nwp?-38:lp(lp(-41,-40,gdv),-63,lft);
  g.save();g.translate(0,-20+br*.5);g.rotate(lean);g.translate(0,20);
  const limb=(x0,y0,x1,y1,w0,w1,c,dk)=>{const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;g.beginPath();g.moveTo(x0+nx*w0,y0+ny*w0);g.lineTo(x1+nx*w1,y1+ny*w1);g.lineTo(x1-nx*w1,y1-ny*w1);g.lineTo(x0-nx*w0,y0-ny*w0);g.closePath();g.fillStyle=c;g.fill();if(dk){g.fillStyle='rgba(20,20,20,.32)';g.fill()}g.strokeStyle=K;g.lineWidth=1.4;g.stroke()};
  /* 後側手臂（較暗，先畫被身體遮住） */
@@ -2218,7 +2218,7 @@ function man(o){if(o.vis&&VIS[o.vis])o=Object.assign({},o,VIS[o.vis]);const{x,y,
   g.strokeStyle='rgba(255,250,235,.55)';g.lineWidth=1;g.beginPath();g.arc(x-r*.3,y-r*.35,r*.35,3.4,4.5);g.stroke()};
  
  /* 持械手臂（前側）：上臂、前臂、袖口、握拳 */
- {const aw=o.nh?1.45:o.fem?.8:(k==='B'||k==='t'?1.15:1),elx=eX,ely=eY,wx=hX,wy=hY;
+ {const aw=(o.nwp?1.3:1)*(o.nh?1.45:o.fem?.8:(k==='B'||k==='t'?1.15:1)),elx=eX,ely=eY,wx=hX,wy=hY;
   limb(3,-52,elx,ely,3.3*aw,2.8*aw,col(o.rb));
   limb(elx,ely,wx,wy,2.8*aw,2.3*aw,col(o.rb));
   limb(wx-2.6,wy+.8,wx,wy,2.5*aw,2.4*aw,col(o.ac));}
@@ -2257,7 +2257,7 @@ if(k0==='h'||k0==='v'){/* 軟武器：由繩索模擬決定形狀 */}
 else if(sa>.05)L=Math.max(12,Math.min(L,(-2-hY)/sa));
 const stk=(x0,x1,w,c)=>{g.strokeStyle=K;g.lineWidth=w+2;g.beginPath();g.moveTo(x0,0);g.lineTo(x1,0);g.stroke();g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x0,0);g.lineTo(x1,0);g.stroke()};
 const fillP=(pts,c)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=c;g.fill();g.strokeStyle=K;g.lineWidth=1.4;g.stroke()};
-g.save();if(k0==='h'||k0==='v')g.translate(hX,hY+br*.5);else{g.translate(0,-20+br*.5);g.rotate(lean);g.translate(0,20);g.translate(hX,hY)}g.rotate(ca);g.lineCap='round';g.lineJoin='round';if(o.nwp)g.globalAlpha=0;
+g.save();if(k0==='h'||k0==='v')g.translate(hX,hY+br*.5);else{g.translate(0,-20+br*.5);g.rotate(lean);g.translate(0,20);g.translate(hX,hY)}g.rotate(ca);g.lineCap='round';g.lineJoin='round';if(!o.nwp){
 if(k0==='k'){
  /* 紅袖刀姬：柳葉彎刀＋圓盤護手＋飄動紅綢 */
  dFx(o.st,L,'255,110,100');
@@ -2728,7 +2728,7 @@ if(1){drawGS(o,L,fl)}else{
  stk(0,L-10,2.2,fl?'#fff':'#6a4a2a');
  g.fillStyle=fl?'#fff':'#3f7f6a';g.beginPath();g.ellipse(L-7,0,4.2,5.6,0,0,TAU);g.fill();g.strokeStyle=K;g.lineWidth=1.4;g.stroke();
  g.strokeStyle='#b3261e';g.lineWidth=1.6;g.beginPath();g.moveTo(L-7,-5.6);g.lineTo(L-5,-8);g.stroke();
-}
+}}
 hd(0,0,k==='B'||k==='t'?4.4:3.6);g.restore();if(k0==='r'){g.save();g.translate(0,-20+br*.5);g.rotate(lean);g.translate(0,20);g.fillStyle=col('#5a6068');g.beginPath();g.arc(0,-65,10.5,Math.PI,TAU);g.fill();g.lineWidth=1.8;g.strokeStyle=K;g.stroke();g.fillRect(-10.5,-65.5,21,3);ln(0,-76,0,-71,K,3);g.save();g.translate(16,o.ang<-1?-26:-36);g.rotate(o.ang<-1?.35:0);g.scale(.75,1);g.fillStyle=col('#8a6a3a');g.beginPath();g.arc(0,0,16,0,TAU);g.fill();g.lineWidth=2.4;g.strokeStyle=K;g.stroke();g.lineWidth=1.4;g.beginPath();g.arc(0,0,10,0,TAU);g.stroke();ln(0,-9,0,9,col('#b3261e'),3);ln(-9,0,9,0,col('#b3261e'),3);g.fillStyle=col('#d9b24a');g.beginPath();g.arc(0,0,3,0,TAU);g.fill();g.restore();g.restore()}else if(k0==='m'){const wd=o.ang<-.5;g.save();g.translate(0,-20+br*.5);g.rotate(lean);g.translate(0,20);g.save();g.translate(-14,-38);g.rotate(-.1);g.fillStyle=col('#7a5230');g.fillRect(-7,-10,14,20);g.lineWidth=1.8;g.strokeStyle=K;g.strokeRect(-7,-10,14,20);ln(-7,-4,7,-4,K,1.6);ln(-7,4,7,4,K,1.6);g.fillStyle=col('#d4572a');g.font='bold 9px KaiTi,serif';g.textAlign='center';g.fillText('火',0,2);ln(0,-10,-3,-17,K,1.6);g.fillStyle=col('#ffb030');g.beginPath();g.arc(-3,-18,2+Math.sin(T*40)*1.1,0,TAU);g.fill();g.restore();ln(-10,-66,10,-66,col('#d4572a'),3);g.restore();if(wd&&!fl){g.fillStyle='rgba(255,60,30,'+(.22+.2*Math.sin(T*45))+')';g.beginPath();g.arc(0,-40,28,0,TAU);g.fill()}}else if(k0==='q'){g.save();g.translate(0,-20+br*.5);g.rotate(lean);g.translate(0,20);g.fillStyle=col('#2f7f6e');g.fillRect(-12,-34,24,5);g.lineWidth=1.8;g.strokeStyle=K;g.fillStyle=col('#c9a94a');g.beginPath();g.arc(13,-27,5,0,TAU);g.fill();g.stroke();g.beginPath();g.arc(13,-34,3.4,0,TAU);g.fill();g.stroke();g.restore();if(!fl){g.strokeStyle='rgba(47,127,110,'+(.35+.25*Math.sin(T*4))+')';g.lineWidth=2;g.beginPath();g.arc(0,-40,30,0,TAU);g.stroke()}}g.restore()}
 function dust(x,y,n){for(let i=0;i<n;i++)PA.push({x:x+R(-10,10),y:y-2,vx:R(-70,70),vy:R(-60,-10),l:R(.25,.45),m:.45,r:R(2,4),c:'rgba(70,60,45,.55)'})}
 function atkPose(k,pr){const w=k===3?.35:.22,le=k===3?.75:.55,xe=k===3?18:13,ge=k===3?1.25:1,ae=k===2?(CH===0?-2.4:-2.1):k===3?2.0:k===4?.1:CH===0?.35:1.9,o={ang:.9,lean:0,lg:0,lx:0,hop:0,ext:0};
@@ -4135,7 +4135,7 @@ function eDraw(e,cp){
  const X=cp?cp.x:e.x,Y=cp?cp.y:e.y,F=(rope||cp||e.fv==null)?e.f:(Math.abs(e.fv)<.06?(e.fv<0?-.06:.06):e.fv),
   al=(!cp&&e.ap>0?1-.75*Math.min(1,e.ap/.3):1)*(e.cl&&!cp?.7:1);
  if(al<1){g.save();g.globalAlpha=g.globalAlpha*al}
- man({x:X+e.f*ox,y:Y,f:F,s:d.s*(e.sc||1),k:e.k,rb:d.rb,ac:d.ac,mv:cp?0:e.mv,fl:cp?cp.fl:e.fl>0,ang:a,hr,gd,sl,vis:e.vis,st,en:e,fem:d.fem,fk:d.fk,fp:d.fp,fq:d.fq,fb:d.fb,tilt,ms:cp?0:e.ms,wp:e.wp});
+ man({x:X+e.f*ox,y:Y,f:F,s:d.s*(e.sc||1),k:e.k,rb:d.rb,ac:d.ac,mv:cp?0:e.mv,fl:cp?cp.fl:e.fl>0,ang:a,hr,gd,sl,vis:e.vis,st,en:e,nwp:e.nwp,fem:d.fem,fk:d.fk,fp:d.fp,fq:d.fq,fb:d.fb,tilt,ms:cp?0:e.ms,wp:e.wp});
  if(al<1)g.restore()
 }
 function drawCorpses(){
@@ -7465,7 +7465,7 @@ function p2EndScreen(){
  tx(winCnt(),W/2,PY+274,16,'#7a1c14',fa(1.7));
  tx(ENDL(),W/2,PY+298,16,'#3a342a',fa(2.0));
  tx('銀兩 '+coin+'　得分 '+score+'　最高 '+best,W/2,PY+322,14,'#5a5246',fa(2.3));
- if(t>2.4)tx('點擊畫面或按 J 再戰',W/2,PY+PH-18,20,'#7a1c14',.6+.4*Math.sin(T*4));
+ if(t>2.4)tx(window.PHO&&!PHO.seen?'點擊畫面　全員合影':'點擊畫面或按 J 再戰',W/2,PY+PH-18,20,'#7a1c14',.6+.4*Math.sin(T*4));
  g.restore();
 }
 
@@ -7533,7 +7533,7 @@ function p1EndScreen(){
  tx(ENDL(),W/2,PY+280,16,'#3a342a',fa(2.0));
  if(BR.love!==undefined)tx(BR.love===2?'落款處，並排寫著兩個名字：'+(CH?HNAME():'墨影')+'，與青兒。':BR.love===1?'落款處沒有名字，只有一個小小的銅鈴印。':'落款處空著，只有一道被雨水暈開的墨痕。',W/2,PY+304,15,'#5a3a3a',fa(2.3));
  tx('銀兩 '+coin+'　得分 '+score+'　最高 '+best,W/2,PY+326,13,'#5a5246',fa(2.6));
- if(t>2.8)tx('點擊畫面或按 J 再戰',W/2,PY+PH-16,20,'#7a1c14',.6+.4*Math.sin(T*4));
+ if(t>2.8)tx(window.PHO&&!PHO.seen?'點擊畫面　全員合影':'點擊畫面或按 J 再戰',W/2,PY+PH-16,20,'#7a1c14',.6+.4*Math.sin(T*4));
  g.restore();
 }
 
@@ -9267,10 +9267,10 @@ const drawNmGate=()=>{const x0=LEN-290;if(cam+W<x0||cam>x0+290)return;
 /* ---------- 守門千戶造型：披風、門閂、令旗（身後）／鳳翅盔、虯髯、吞肩、護心鏡、銅牌鑰匙（身前） ---------- */
 const wdBack=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05);g.save();
  g.fillStyle=F?'#fff':'#7a1c18';g.strokeStyle=K;g.lineWidth=1.6;g.beginPath();g.moveTo(-8,-58);g.quadraticCurveTo(-24,-40,-30+sw*2,-14);g.lineTo(-22+sw*2,-3);g.lineTo(-14,-9);g.lineTo(-6,-2);g.lineTo(-3,-14);g.closePath();g.fill();g.stroke();
- g.save();g.translate(-22,-26);g.rotate(-1.18);g.fillStyle=F?'#fff':'#2a2d34';g.beginPath();g.rect(-6,-4,80,8);g.fill();g.stroke();
+ if(!o.nwp){g.save();g.translate(-22,-26);g.rotate(-1.18);g.fillStyle=F?'#fff':'#2a2d34';g.beginPath();g.rect(-6,-4,80,8);g.fill();g.stroke();
  if(!F){g.fillStyle='#c08a3c';for(const x of[6,30,54])g.fillRect(x,-4.6,5,9.2);g.fillStyle='#e0c070';for(const x of[18,42,66]){g.beginPath();g.arc(x,0,1.5,0,TAU);g.fill()}}g.restore();
  g.strokeStyle=K;g.lineWidth=2;g.beginPath();g.moveTo(-26,-44);g.lineTo(-30,-104);g.stroke();
- g.fillStyle=F?'#fff':'#b3261e';g.beginPath();g.moveTo(-30,-104);g.quadraticCurveTo(-14,-100+sw*2,-8,-96+sw*3);g.lineTo(-12,-84);g.quadraticCurveTo(-22,-88,-29,-84);g.closePath();g.fill();g.stroke();
+ g.fillStyle=F?'#fff':'#b3261e';g.beginPath();g.moveTo(-30,-104);g.quadraticCurveTo(-14,-100+sw*2,-8,-96+sw*3);g.lineTo(-12,-84);g.quadraticCurveTo(-22,-88,-29,-84);g.closePath();g.fill();g.stroke();}
  g.restore()};
 const _vb3=visBack2;visBack2=function(o){if(o.vis==='warden'){wdBack(o);return}return _vb3.apply(this,arguments)};
 const wdFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05),st=F?'#fff':'#46566a',gd=F?'#fff':'#d4a73a';
@@ -9516,10 +9516,9 @@ const drawNsStall=()=>{const x0=LEN-215;if(cam+W<x0||cam>x0+210)return;
 
 /* ---------- 東廠番子頭造型 ---------- */
 const spBack=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05);if(!o.skSet){o.sk='#f6eede';o.skSet=1}g.save();
- g.save();g.translate(-14,-30);g.rotate(-.95);g.fillStyle=F?'#fff':'#3a2a24';g.strokeStyle=K;g.lineWidth=1.5;g.beginPath();g.rect(-4,-3.4,62,6.8);g.fill();g.stroke();
+ if(!o.nwp){g.save();g.translate(-14,-30);g.rotate(-.95);g.fillStyle=F?'#fff':'#3a2a24';g.strokeStyle=K;g.lineWidth=1.5;g.beginPath();g.rect(-4,-3.4,62,6.8);g.fill();g.stroke();
  if(!F){g.fillStyle='#c9ced4';g.fillRect(-4,-3.4,6,6.8);g.fillRect(40,-3.4,4,6.8);g.fillStyle='#8a1c14';g.fillRect(56,-3.4,5,6.8)}g.restore();
- g.strokeStyle=F?'#fff':'#5a606a';g.lineWidth=2.6;for(let i=0;i<3;i++){const px=-16-i*3+Math.sin(T*3+i)*1.4,py=-28+i*7;g.beginPath();g.ellipse(px,py,5,3.4,.5*i,0,TAU);g.stroke()}
- g.restore()};
+ g.strokeStyle=F?'#fff':'#5a606a';g.lineWidth=2.6;for(let i=0;i<3;i++){const px=-16-i*3+Math.sin(T*3+i)*1.4,py=-28+i*7;g.beginPath();g.ellipse(px,py,5,3.4,.5*i,0,TAU);g.stroke()}} g.restore()};
 const _vb4=visBack2;visBack2=function(o){if(o.vis==='spy'){spBack(o);return}return _vb4.apply(this,arguments)};
 const spFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05);
  const ln=(a,b,c,d,cl,w)=>{g.strokeStyle=cl;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
@@ -9914,9 +9913,8 @@ const sgFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05),dk=F?'#
  /* 胸前長白鬚 */
  if(!F){g.fillStyle='#f4f1ea';g.strokeStyle=K;g.lineWidth=1.1;g.beginPath();g.moveTo(3,-58);g.quadraticCurveTo(10,-52,8+sw,-38);g.quadraticCurveTo(5+sw*1.6,-30,3+sw*2,-27);g.quadraticCurveTo(0+sw,-38,1,-52);g.closePath();g.fill();g.stroke();
   g.strokeStyle='rgba(160,156,148,.7)';g.lineWidth=.7;for(let i=0;i<2;i++){g.beginPath();g.moveTo(4+i*2,-52);g.quadraticCurveTo(5+i*2+sw,-42,4+i*2+sw*1.6,-31);g.stroke()}}
- /* 橫持戒尺與寬袖 */
- g.save();g.translate(12,-37);g.rotate(-.1+sw*.03);g.fillStyle=F?'#fff':'#2a2018';g.strokeStyle=K;g.lineWidth=1.5;g.beginPath();g.rect(-6,-3,60,6);g.fill();g.stroke();
- if(!F){g.fillStyle='#d4a73a';for(const x of[2,24,46])g.fillRect(x,-3,3.6,6)}g.restore();
+ /* 橫持戒尺與寬袖 */ if(!o.nwp){g.save();g.translate(12,-37);g.rotate(-.1+sw*.03);g.fillStyle=F?'#fff':'#2a2018';g.strokeStyle=K;g.lineWidth=1.5;g.beginPath();g.rect(-6,-3,60,6);g.fill();g.stroke();
+ if(!F){g.fillStyle='#d4a73a';for(const x of[2,24,46])g.fillRect(x,-3,3.6,6)}g.restore();}
  pl([[4,-48],[14,-45],[17,-33],[6,-32]],F?'#fff':'#5a6a80',1.4);
  /* 方巾飄帶、白髮、濃白眉 */
  pl([[-11,-69],[-11,-91],[5,-93],[10,-86],[10,-69]],dk,1.7);ln(-11,-70,10,-70,K,4.4);ln(-11,-70,10,-70,F?'#fff':'#6a6a76',2.4);
@@ -10274,13 +10272,11 @@ const jlBack=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05);
  jlPl([[-6,-56],[-30+sw*2,-40],[-35+sw*4,-12],[-26+sw*3,-3],[-8,-28]],F?'#fff':'#8a1c1c',1.5);
  jlPl([[-6,-56],[-18,-44],[-21+sw*2,-20],[-8,-28]],F?'#fff':'#a82424',1);
  /* 背負繡春刀 */
- g.save();g.translate(-8,-42);g.rotate(.9);
+ if(!o.nwp){g.save();g.translate(-8,-42);g.rotate(.9);
  g.fillStyle=F?'#fff':'#16161a';g.strokeStyle=K;g.lineWidth=1.3;g.beginPath();g.rect(-4,-3,38,6);g.fill();g.stroke();
  g.fillStyle=F?'#fff':'#d4a73a';g.fillRect(-2,-3,4,6);g.fillRect(27,-3,6,6);
  g.fillStyle=F?'#fff':'#2a1c18';g.beginPath();g.rect(-19,-2.5,15,5);g.fill();g.stroke();
- g.fillStyle=F?'#fff':'#b3261e';g.fillRect(-16,-2.5,3,5);g.fillRect(-10,-2.5,3,5);
- g.restore()};
-const _vbj=visBack2;visBack2=function(o){if(o.vis==='jailer'){jlBack(o);return}return _vbj.apply(this,arguments)};
+ g.fillStyle=F?'#fff':'#b3261e';g.fillRect(-16,-2.5,3,5);g.fillRect(-10,-2.5,3,5); g.restore()}}; const _vbj=visBack2;visBack2=function(o){if(o.vis==='jailer'){jlBack(o);return}return _vbj.apply(this,arguments)};
 const jlFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05),GD=F?'#fff':'#d4a73a',DK=F?'#fff':'#16161a';
  /* 暗紅飛魚服：金線浪紋、黑立領、鸞帶與「錦」字腰牌 */
  jlPl([[-9,-54],[6,-54],[10,-24],[-12,-24]],F?'#fff':'#5a1f1c',1.6);
@@ -10294,10 +10290,8 @@ const jlFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05),GD=F?'#
  for(let i=0;i<3;i++){const a=-.4+i*.4,ex=Math.sin(a)*12,ey=6+Math.cos(a)*12;jlLn(Math.sin(a)*3,6,ex,ey,GD,1.7);g.fillStyle=GD;g.fillRect(ex-2.2,ey-1,4.4,3);g.fillRect(ex+1.4,ey+1,1.8,2.4)}g.restore();
  /* 臂纏鎖鏈 */
  jlPl([[4,-50],[15,-47],[19,-37],[7,-34]],F?'#fff':'#44201c',1.4);jlLn(15.4,-47,19.4,-37,GD,3);
- g.strokeStyle=F?'#fff':'#9aa0a8';g.lineWidth=1.7;
- for(let t=0;t<=1.01;t+=.1){const u=1-t,px=u*u*19+2*u*t*38+t*t*32+(t>.5?sw*2:0),py=u*u*-37+2*u*t*-34+t*t*(-8+sw*2);g.beginPath();g.ellipse(px,py,2.6,1.8,t*2.6,0,TAU);g.stroke()}
- g.beginPath();g.arc(32,-6+sw*2,4,0,TAU);g.stroke();
- /* 黑巾蒙面、怒眉、烏紗帽 */
+ if(!o.nwp){g.strokeStyle=F?'#fff':'#9aa0a8';g.lineWidth=1.7; for(let t=0;t<=1.01;t+=.1){const u=1-t,px=u*u*19+2*u*t*38+t*t*32+(t>.5?sw*2:0),py=u*u*-37+2*u*t*-34+t*t*(-8+sw*2);g.beginPath();g.ellipse(px,py,2.6,1.8,t*2.6,0,TAU);g.stroke()}
+ g.beginPath();g.arc(32,-6+sw*2,4,0,TAU);g.stroke();} /* 黑巾蒙面、怒眉、烏紗帽 */
  jlPl([[-9,-63],[11,-63],[11,-58],[2,-54],[-8,-57]],DK,1.4);
  jlLn(1.4,-68.4,10.4,-66,K,4.4);jlLn(1.4,-68.4,10.4,-66,F?'#fff':'#a12018',2.4);
  jlPl([[-10,-82],[-30,-84],[-30,-79],[-10,-76]],DK,1.2);
@@ -10527,11 +10521,10 @@ const dcBack=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05);
  /* 黑披肩 */
  dcPl([[-6,-56],[-24+sw*2,-42],[-28+sw*3,-14],[-18+sw*2,-6],[-8,-28]],F?'#fff':'#1e1a1a',1.5);
  /* 背負夾棍與鐵鉤 */
- g.save();g.translate(-12,-44);g.rotate(-.5);g.fillStyle=F?'#fff':'#3a2a20';g.strokeStyle=K;g.lineWidth=1.3;g.beginPath();g.rect(-3,-6,5,40);g.fill();g.stroke();g.beginPath();g.rect(4,-6,5,40);g.fill();g.stroke();
+ if(!o.nwp){g.save();g.translate(-12,-44);g.rotate(-.5);g.fillStyle=F?'#fff':'#3a2a20';g.strokeStyle=K;g.lineWidth=1.3;g.beginPath();g.rect(-3,-6,5,40);g.fill();g.stroke();g.beginPath();g.rect(4,-6,5,40);g.fill();g.stroke();
  g.strokeStyle=F?'#fff':'#9a9088';g.lineWidth=1.4;for(let y=0;y<30;y+=10){g.beginPath();g.moveTo(-3,y);g.lineTo(9,y+3);g.stroke()}g.restore();
  g.save();g.translate(-14,-48);g.rotate(.4);g.strokeStyle=K;g.lineWidth=3.4;g.beginPath();g.moveTo(0,0);g.lineTo(0,30);g.stroke();g.beginPath();g.arc(5,30,5,Math.PI,Math.PI*.2,true);g.stroke();
- g.strokeStyle=F?'#fff':'#b8bec6';g.lineWidth=1.8;g.beginPath();g.moveTo(0,0);g.lineTo(0,30);g.stroke();g.beginPath();g.arc(5,30,5,Math.PI,Math.PI*.2,true);g.stroke();g.restore()};
-const _vbd=visBack2;visBack2=function(o){if(o.vis==='inquis'){dcBack(o);return}return _vbd.apply(this,arguments)};
+ g.strokeStyle=F?'#fff':'#b8bec6';g.lineWidth=1.8;g.beginPath();g.moveTo(0,0);g.lineTo(0,30);g.stroke();g.beginPath();g.arc(5,30,5,Math.PI,Math.PI*.2,true);g.stroke();g.restore()}}; const _vbd=visBack2;visBack2=function(o){if(o.vis==='inquis'){dcBack(o);return}return _vbd.apply(this,arguments)};
 const dcFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05),RD=F?'#fff':'#b3261e',DK=F?'#fff':'#16161a';
  /* 褐衫、紅領、白絲帶 */
  dcPl([[-9,-54],[6,-54],[10,-24],[-12,-24]],F?'#fff':'#2e2622',1.6);
@@ -10543,9 +10536,8 @@ const dcFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3+(o.x||0)*.05),RD=F?'#
  if(!F){g.strokeStyle='#b3261e';g.lineWidth=1.1;for(const[px,py]of[[3,4],[7,8],[4,11]]){g.beginPath();g.arc(px,py,2.2,0,TAU);g.stroke()}}g.restore();
  /* 持朱筆的手臂 */
  dcPl([[4,-50],[15,-47],[19,-38],[7,-35]],F?'#fff':'#3a302a',1.4);dcLn(15.4,-47,19.4,-38,RD,2.6);
- g.save();g.translate(18,-39);g.rotate(1+sw*.04);g.fillStyle=F?'#fff':'#3a2418';g.strokeStyle=K;g.lineWidth=1.3;g.beginPath();g.rect(-2,-24,4,30);g.fill();g.stroke();
- g.fillStyle=RD;g.beginPath();g.moveTo(-3,-24);g.quadraticCurveTo(-5,-34,0,-40);g.quadraticCurveTo(5,-34,3,-24);g.closePath();g.fill();g.stroke();g.restore();
- /* 陰笑：細眉、朱唇 */
+ if(!o.nwp){g.save();g.translate(18,-39);g.rotate(1+sw*.04);g.fillStyle=F?'#fff':'#3a2418';g.strokeStyle=K;g.lineWidth=1.3;g.beginPath();g.rect(-2,-24,4,30);g.fill();g.stroke();
+ g.fillStyle=RD;g.beginPath();g.moveTo(-3,-24);g.quadraticCurveTo(-5,-34,0,-40);g.quadraticCurveTo(5,-34,3,-24);g.closePath();g.fill();g.stroke();g.restore();} /* 陰笑：細眉、朱唇 */
  dcLn(1,-68,10,-67.6,K,2.2);dcLn(2,-65.6,9,-65.4,K,1);
  if(!F){g.strokeStyle='#b3261e';g.lineWidth=1.8;g.beginPath();g.moveTo(3,-59.6);g.quadraticCurveTo(6.4,-57.2,10,-60.6);g.stroke();g.strokeStyle=K;g.lineWidth=.9;g.beginPath();g.moveTo(10,-60.6);g.lineTo(11,-61.8);g.stroke()}
  /* 黑尖番子帽 */
@@ -11079,9 +11071,8 @@ const yhFront=o=>{const F=o.fl,K='#1c1c1c',sw=Math.sin(T*3.2+(o.x||0)*.05),AR=F?
  if(!F){g.strokeStyle='#7a5a1c';g.lineWidth=.9;for(const sx of[-9,9]){g.beginPath();g.moveTo(sx-3,-57);g.lineTo(sx+3,-53);g.moveTo(sx-3,-54);g.lineTo(sx+3,-58);g.stroke()}}
  /* 持厚背大刀的臂 */
  yPl([[5,-52],[16,-48],[20,-38],[8,-35]],AR,1.4);yLn(15,-47,19,-40,F?'#fff':'#c9a24a',2.8);
- yLn(15,-42,32,-84,K,3.6);yLn(15,-42,32,-84,F?'#fff':'#6a4a26',2);
- yPl([[32,-84],[40,-102],[48,-98],[46,-84],[38,-78]],F?'#fff':'#c9ced4',1.5);if(!F){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();g.moveTo(40,-98);g.lineTo(44,-86);g.stroke()}
- /* 獸面鳳翅盔：護頸、盔體、金脊、紅纓 */
+ if(!o.nwp){yLn(15,-42,32,-84,K,3.6);yLn(15,-42,32,-84,F?'#fff':'#6a4a26',2);
+ yPl([[32,-84],[40,-102],[48,-98],[46,-84],[38,-78]],F?'#fff':'#c9ced4',1.5);if(!F){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();g.moveTo(40,-98);g.lineTo(44,-86);g.stroke()}} /* 獸面鳳翅盔：護頸、盔體、金脊、紅纓 */
  yPl([[-9,-70],[-14,-58],[-8,-56],[-6,-64]],AR,1.2);yPl([[9,-70],[14,-58],[8,-56],[6,-64]],AR,1.2);
  g.fillStyle=F?'#fff':'#d8b690';g.beginPath();g.arc(1,-64,6.4,0,TAU);g.fill();g.strokeStyle=K;g.lineWidth=1.2;g.stroke();
  if(!F){qEye();g.strokeStyle='rgba(40,28,20,.9)';g.lineWidth=1.1;g.beginPath();g.moveTo(-3,-60);g.quadraticCurveTo(1,-56,6,-60);g.stroke()}
@@ -11713,7 +11704,7 @@ const jqFront=o=>{const F=o.fl,K='#1c1c1c',BK=F?'#fff':'#1e1e28',GD=F?'#fff':'#c
  if(!F){g.strokeStyle=GD;g.lineWidth=1.1;g.beginPath();g.moveTo(-9,-16);g.quadraticCurveTo(-3,-24,4,-18);g.quadraticCurveTo(8,-14,12,-20);g.stroke();g.beginPath();g.moveTo(-9,-27);g.quadraticCurveTo(-2,-35,5,-29);g.quadraticCurveTo(9,-26,11,-31);g.stroke()}
  jLn(-12,-8,13,-8,GD,2);
  jLn(-11,-33,12,-33,K,5);jLn(-11,-33,12,-33,F?'#fff':(o.en&&o.en.gi!=null?JC[o.en.gi]:'#6a1e28'),3);g.fillStyle=GD;g.fillRect(-2,-36,4,6);
- jLn(-8,-34,-30,-18,K,5);jLn(-8,-34,-30,-18,F?'#fff':'#2a2a34',3);jLn(-22,-27,-19,-25,GD,4);
+ if(!o.nwp){jLn(-8,-34,-30,-18,K,5);jLn(-8,-34,-30,-18,F?'#fff':'#2a2a34',3);jLn(-22,-27,-19,-25,GD,4);}
  jPl([[4,-52],[14,-48],[8,-38],[-2,-38]],BK,1.4);
  jLn(-3,-37,-12,-34,K,4);jLn(-3,-37,-12,-34,GD,1.8);
  if(JQ.cast>0&&!F&&(!JQ.cg||JQ.cg===o.en)){const k=JQ.cast/.7;g.save();g.globalAlpha=.4+.6*k;jLn(8,-44,50,-90,K,4.4);jLn(8,-44,50,-90,'#eef2f6',2.4);g.restore()}
@@ -12211,8 +12202,8 @@ const cgFront=o=>{const F=o.fl,K='#1c1c1c',GD=F?'#fff':'#d4a73a',RB=F?'#fff':'#7
  cgLn(8,-49,hr[0],hr[1],K,5);cgLn(8,-49,hr[0],hr[1],RB,3);
  {const cx=Math.cos(ba),sy=Math.sin(ba),ex=hr[0]+cx*28,ey=hr[1]+sy*28;
   if(lk==='mark'&&cs&&kk>.45&&kk<.85&&!F){g.strokeStyle='rgba(179,38,30,'+(.85*(1-(kk-.45)/.4))+')';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(32,-106);g.quadraticCurveTo(76,-72,ex+cx*12,ey+sy*12);g.stroke()}
-  cgLn(hr[0],hr[1],ex,ey,K,3.4);cgLn(hr[0],hr[1],ex,ey,F?'#fff':'#5a3a22',1.9);
-  cgPl([[ex-sy*2.6,ey+cx*2.6],[ex+cx*12,ey+sy*12],[ex+sy*2.6,ey-cx*2.6]],F?'#fff':'#b3261e',1.1)}
+  if(!o.nwp){cgLn(hr[0],hr[1],ex,ey,K,3.4);cgLn(hr[0],hr[1],ex,ey,F?'#fff':'#5a3a22',1.9);
+  cgPl([[ex-sy*2.6,ey+cx*2.6],[ex+cx*12,ey+sy*12],[ex+sy*2.6,ey-cx*2.6]],F?'#fff':'#b3261e',1.1)}}
  /* 頭：低頭喘息／出招時前傾點頭 */
  {const rot=(wk?.14:0)+(cs&&lk==='mark'?(-.1*wind+.2*stk)*bl:0)+br*.015;g.save();g.translate(1,-62+(wk?2:0));g.rotate(rot);g.translate(-1,62);
  g.fillStyle=F?'#fff':'#e2c8a6';g.beginPath();g.arc(1,-66,5.4,0,TAU);g.fill();g.strokeStyle=K;g.lineWidth=1.2;g.stroke();
@@ -14141,4 +14132,62 @@ const _d=eDraw;eDraw=function(e,cp){const r=_d(e,cp);if(cp||!e||e.dead||!(e.bn||
  g.restore()}}
 </script>
 <!-- v540：修總鏢頭／幽冥判官倒地變兩個；補第二章青兒歸隊；清流／戶部侍郎／廠公／督主心腹及前三關關主對白重寫 -->
+<script>
+/* v542 結尾大合照：全部關主依身高排列，矮的在前、高的在後；通關畫面點一下進入，再點一下回標題 */
+(function(){
+const PHO=window.PHO={on:0,seen:0,t0:0,bad:{}};
+const roster=()=>{const L=[],seen=new Set();
+ for(const n of Object.keys(CHAPTERS).sort()){const c=CHAPTERS[n];if(!c||!c.levels)continue;
+  for(const lv of c.levels){const b=lv&&lv.boss;if(!b||!b.name||!ED[b.k]||seen.has(b.name))continue;seen.add(b.name);L.push({b,h:ED[b.k].s*(b.sc||1)})}}
+ return L};
+const layout=()=>{const L=roster().sort((a,c)=>a.h-c.h),N=L.length,R=N>27?4:N>14?3:2,rows=[];let i=0;
+ for(let r=0;r<R;r++){const n=Math.round((N-i)/(R-r));const row=L.slice(i,i+n).sort((a,c)=>c.h-a.h),o=[];row.forEach((q,j)=>j%2?o.push(q):o.unshift(q));rows.push(o);i+=n}
+ return rows};
+const safe=f=>{const P0=CanvasRenderingContext2D.prototype,sv=P0.save,rs=P0.restore;let d=0,ok=1;
+ g.save=function(){d++;sv.call(this)};g.restore=function(){d--;rs.call(this)};
+ try{f()}catch(_){ok=0}
+ delete g.save;delete g.restore;while(d>0){rs.call(g);d--}return ok};
+const fig=(b,idx,x,y,f,ps,al)=>{if(PHO.bad[b.name])return;
+ const ox=idx*37,e={k:b.k,x:ox,y:0,f,hp:1,mx:1,st:0,tm:0,cd:1,fl:0,sw:-1,mv:0,chg:0,cs:0,ds:0,ph:0,dead:0,wp:0,ms:0,hs:0,ap:0,sn:idx,vis:b.vis,sc:b.sc||1,nwp:1};
+ g.save();g.globalAlpha*=al;g.translate(x-ox*ps,y);g.scale(ps,ps);
+ if(!safe(()=>eDraw(e)))PHO.bad[b.name]=1;
+ g.restore()};
+const heroFig=(x,y,ps,al)=>{if(PHO.bad.__hero)return;
+ g.save();g.globalAlpha*=al;g.translate(x,y);g.scale(ps,ps);
+ const __b0=window.__bare;window.__bare=1;if(!safe(()=>{const p=Object.assign({},P,{x:0,y:0,f:1,vx:0,vy:0,at:0,dash:0,hurt:0,inv:0});hero1(p,0)}))PHO.bad.__hero=1;window.__bare=__b0;
+ g.restore()};
+function photo(){
+ const t=T-PHO.t0,rows=layout(),R=rows.length,dy=R===4?50:R===3?62:76,PS=R===4?.56:R===3?.7:.85,fy=H-54;
+ g.save();g.setTransform(K,0,0,K,0,0);
+ /* 相紙底 */
+ let q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#efe4c8');q.addColorStop(.55,'#d9c8a0');q.addColorStop(1,'#b9a478');g.fillStyle=q;g.fillRect(0,0,W,H);
+ /* 遠山 */
+ g.fillStyle='rgba(60,56,48,.13)';g.beginPath();g.moveTo(0,190);for(let x=0;x<=W;x+=24)g.lineTo(x,150-Math.sin(x*.012+1)*38-Math.sin(x*.035)*12);g.lineTo(W,190);g.fill();
+ g.fillStyle='rgba(60,56,48,.2)';g.beginPath();g.moveTo(0,215);for(let x=0;x<=W;x+=24)g.lineTo(x,185-Math.sin(x*.017+3)*26-Math.sin(x*.05)*8);g.lineTo(W,215);g.fill();
+ /* 地面 */
+ q=g.createLinearGradient(0,200,0,H);q.addColorStop(0,'rgba(90,76,52,.0)');q.addColorStop(1,'rgba(90,76,52,.38)');g.fillStyle=q;g.fillRect(0,200,W,H-200);
+ /* 標題 */
+ tx('全　劇　終',W/2,34,30,'#b3261e');
+ /* 人物：後排先畫 */
+ for(let r=R-1;r>=0;r--){const al=cl((t-.55-(R-1-r)*.4)/.45,0,1);if(al<=0)continue;
+  const row=rows[r],n=row.length,y=fy-r*dy;
+  row.forEach((it,j)=>{const x=44+(W-88)*(j+.5)/n,f=x<W/2-8?1:x>W/2+8?-1:(j%2?1:-1);fig(it.b,r*20+j,x,y,f,PS,al)});
+  if(r===0)heroFig(W/2,y+2,PS,al)}
+ /* 相框 */
+ g.strokeStyle='#2a2420';g.lineWidth=3;g.strokeRect(6,6,W-12,H-12);g.strokeStyle='rgba(179,38,30,.6)';g.lineWidth=1;g.strokeRect(12.5,12.5,W-25,H-25);
+
+ if(t>1.6){const ca=cl((t-1.6)/.6,0,1);tx('遊戲總監／武術指導：Eric Huang',W/2,H-33,14,'#3a342a',ca);tx('劇本／美術／程式動畫／音樂：Sonnect 5.5',W/2,H-16,14,'#3a342a',ca)}
+ if(t>2.6)tx('點擊畫面或按 J 回到標題',W-92,H-22,12,'#7a1c14',(.6+.4*Math.sin(T*4))*cl((t-2.6)/.5,0,1));
+ /* 快門閃光 */
+ if(t<.5){g.fillStyle='rgba(255,255,255,'+(1-t/.5)*.95+')';g.fillRect(0,0,W,H)}
+ g.restore()}
+{const _d=draw;draw=function(){_d();if(S==='win'&&PHO.on)photo()}}
+{const _r=reset;reset=function(){PHO.on=0;PHO.seen=0;return _r.apply(this,arguments)}}
+const gate=e=>{if(S!=='win'||endT<=.6)return;
+ if(!PHO.on&&!PHO.seen){e.stopImmediatePropagation();e.preventDefault();PHO.on=1;PHO.seen=1;PHO.t0=T;return}
+ if(PHO.on){if(T-PHO.t0<1.2){e.stopImmediatePropagation();e.preventDefault();return}PHO.on=0}};
+addEventListener('pointerdown',gate,true);
+addEventListener('keydown',e=>{const a=M[e.code];if(a==='j'||a==='a'||a==='s')gate(e)},true);
+})();
+</script>
 </body></html>
