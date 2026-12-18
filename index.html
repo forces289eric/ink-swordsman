@@ -6825,9 +6825,9 @@ function deedStep(dt){const o=DFT;o.t+=dt;
   g.save();if(dy>.5){g.beginPath();g.rect(s.x-300,s.y-500,600,501);g.clip()}g.translate(0,dy+Math.sin(T*2)*.6*e1);eDraw(fk);g.restore();
   /* 跪姿：小腿折在身後貼地 */
   if(e1>0){g.save();g.globalAlpha=g.globalAlpha*Math.min(1,e1*1.4);g.translate(s.x,s.y);g.scale(-s.f*sc,sc);g.lineCap='round';g.lineJoin='round';
-   /* v532 跪姿：大腿從袍擺垂直落到膝蓋、膝蓋貼地，小腿向身後橫放，腳尖微翹；先畫後腿再畫前腿 */
+   /* v532 跪姿：大腿從袍擺垂直落到膝蓋、膝蓋貼地，小腿向身後橫放，腳背貼地、腳掌朝上（不翹腳尖）；先畫後腿再畫前腿 */
    for(const q of[1,0]){const kx=q?5:-5,y1=q?-4.6:-2.8,x1=kx+12.5;
-    g.strokeStyle='#1c1c1c';g.lineWidth=5;g.beginPath();g.moveTo(kx,-6.5);g.lineTo(kx,y1);g.lineTo(x1,y1);g.lineTo(x1+2.6,y1-3.4);g.stroke();
+    g.strokeStyle='#1c1c1c';g.lineWidth=5;g.beginPath();g.moveTo(kx,-6.5);g.lineTo(kx,y1);g.lineTo(x1,y1);g.lineTo(x1+5,y1+.5);g.stroke();
     g.strokeStyle='#5a4632';g.lineWidth=2.8;g.beginPath();g.moveTo(kx,-6.5);g.lineTo(kx,y1);g.lineTo(x1,y1);g.stroke()}
    g.restore()}
   g.restore()}
@@ -11813,7 +11813,7 @@ const jUp=dt=>{
  /* 每次完整招式後：氣息未定（歸一斬後更久、更痛） */
  const bz=jBusy();if(JQ.wb&&!bz&&!JQ.ch.length){JQ.weak=Math.max(JQ.weak,JQ.cw?2.5:1.6);JQ.wm=JQ.cw?1.3:1.25;JQ.cw=0;txt(JQ.cur<3?['……','哼！','可惡！'][JQ.cur]:'氣息未定……',(jAl(JQ.cur)?JQ.g[JQ.cur]:boss).x,boss.y-150,22,'#5a6a7a')}JQ.wb=bz||JQ.ch.length>0};
 {const _u=upd;upd=function(dt){_u(dt);if(S!=='play'||!P||!isJL())return;if(boss&&boss.dead){JQ.dt+=dt;return}if(!isJB())return;
- if(!JQ.g&&boss.x<=cam+W-70){JQ.g=[null,null,null];jSpawn(0);txt('四大高手　輪番接戰',P.x,P.y-130,20,'#c9a24a');JQ.sol=[];for(const dx of[-150,150,-220,220,-90,90]){const q=spawn('n',cl(P.x+dx,cam+50,cam+W-50));q.cd=99;q.ap=.3;q.f=P.x>q.x?1:-1;q.hp=q.mx=30;JQ.sol.push(q);ink(q.x,q.y-40,10,'#1c1c24')}try{AAR.length=0}catch(_){}dlgStart('g0')}
+ if(!JQ.g&&boss.x<=cam+W-70){JQ.g=[null,null,null];jSpawn(0);txt('四大高手　輪番接戰',P.x,P.y-130,20,'#c9a24a');JQ.sol=[];for(const dx of[-150,150,-220,220,-90,90]){const q=spawn('n',cl(P.x+dx,cam+50,cam+W-50));q.cd=99;q.ap=0;/* v543 禁軍現身完整（不留 ap 半透明，對白期間畫面凍結，否則整段喊話都是淡淡的虛影），護衛長才喝退 */q.f=P.x>q.x?1:-1;q.hp=q.mx=30;JQ.sol.push(q);ink(q.x,q.y-40,10,'#1c1c24')}try{AAR.length=0}catch(_){}dlgStart('g0')}
  if(JQ.g&&JQ.sol)for(const e of E)if(!e.dead&&!e.cl&&e!==boss&&e.gi==null&&JQ.sol.indexOf(e)<0){JQ.sol.push(e);e.cd=99;e.st=0;e.chg=0}
  if(jShield()&&boss.hp<boss.mx)boss.hp=boss.mx;
  if(DLG||CHO||stop>0)return;jUp(dt)}}
