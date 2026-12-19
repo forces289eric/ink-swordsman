@@ -1489,7 +1489,7 @@ function upd(dt){const p=P;if(CH===12&&!p.mv&&p.at<=0&&p.dash<=0&&p.y>=GY-1&&Mat
  DT=DT.filter(d=>d.x>cam-50&&d.x<cam+W+50);
  for(const k of PK){k.vy+=900*dt;k.x+=k.vx*dt;k.y+=k.vy*dt;if(k.y>GY-12){k.y=GY-12;k.vy=0;k.vx*=.8}const dx=P.x-k.x;if(boss&&boss.dead&&winT<1.2){const q=Math.min(1,dt*6);k.x+=dx*q;k.y+=(P.y-34-k.y)*q;k.vy=0;k.vx=0}else if(Math.abs(dx)<70&&Math.abs(P.y-34-k.y)<80)k.x+=Math.sign(dx)*220*dt;if(Math.abs(dx)<22&&Math.abs(P.y-34-k.y)<60){k.got=1;if(k.k==='c'){coin+=3;score+=10;txt('+10',k.x,k.y-20,14,'#c99a2e')}else if(k.k==='e')getGear(k.it,k.x,k.y);else{P.hp=Math.min(P.mh,P.hp+25);txt('療傷 +25',k.x,k.y-24,16,'#3f8f6b')}}}
  PK=PK.filter(k=>!k.got);
- if(boss&&boss.dead){winT-=dt;if(winT<=0&&(!PK.length||winT<-4)&&LV<LEVELS.length-1){LV++;P.hp=Math.min(P.mh,P.hp+35);P.mp=MPX(P);S='shop';SHs=0;SHm={s:'',t:0};endT=0;for(const k in hold)hold[k]=0}else if(winT<=0&&(!PK.length||winT<-4)){if(PART===2&&LV===11&&BR.end==='D1'&&(()=>{try{return(JSON.parse(localStorage.getItem('inkP1')||'null')||{}).end!=='A'}catch(e){return true}})()&&window.__q3&&window.__q3BR!==BR){if(!window.__q3run)window.__q3();return}if(PART===1&&BR.end&&BR.end!=='A'&&window.toPart2){if(!window.__p2go){window.__p2go=1;setTimeout(window.toPart2,0)}return}S='win';endT=0;score+=Math.round(P.hp)*5;try{if(score>best){best=score;localStorage.setItem('inkbest',best)}}catch(_){}}}
+ if(boss&&boss.dead){winT-=dt;if(winT<=0&&(!PK.length||winT<-4)&&LV<LEVELS.length-1){LV+=(STL&&PART===2&&LV===1)?10:1;/* v543 結局B：城牆關後走屋頂直達廠公關 */P.hp=Math.min(P.mh,P.hp+35);P.mp=MPX(P);S='shop';SHs=0;SHm={s:'',t:0};endT=0;for(const k in hold)hold[k]=0}else if(winT<=0&&(!PK.length||winT<-4)){if(PART===2&&LV===11&&BR.end==='D1'&&(()=>{try{return(JSON.parse(localStorage.getItem('inkP1')||'null')||{}).end!=='A'}catch(e){return true}})()&&window.__q3&&window.__q3BR!==BR){if(!window.__q3run)window.__q3();return}if(PART===1&&BR.end&&BR.end!=='A'&&window.toPart2){if(!window.__p2go){window.__p2go=1;setTimeout(window.toPart2,0)}return}S='win';endT=0;score+=Math.round(P.hp)*5;try{if(score>best){best=score;localStorage.setItem('inkbest',best)}}catch(_){}}}
  for(const k in jp)jp[k]=0}
 function upFx(dt){for(const a of PA){a.vy+=(a.g||600)*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.l-=dt}PA=PA.filter(a=>a.l>0);for(const f of FX)f.t+=dt;for(const t of ST)t.t+=dt;ST=ST.filter(t=>t.t<8);FX=FX.filter(f=>f.t<f.d);for(const t of TX){t.t+=dt;t.y-=22*dt}TX=TX.filter(t=>t.t<1.1)}
 /* ---------- 機關師：機關人 ---------- */
@@ -7061,6 +7061,12 @@ const KN3_VIS={mirage:{c:'#3a8f9a',w:5},frost:{c:'#e3ecf2',w:5},thunder:{c:'#3a2
 function endFig(x,y,k,c){const sw=Math.sin(T*2.5+x*.07)*1.5;g.strokeStyle=c||'#1c1c1c';g.fillStyle=c||'#1c1c1c';g.lineWidth=2.2*k;g.lineCap='round';g.beginPath();g.arc(x,y-30*k,4.5*k,0,TAU);g.fill();g.beginPath();g.moveTo(x,y-25*k);g.lineTo(x,y-10*k);g.moveTo(x,y-22*k);g.lineTo(x-6*k,y-14*k+sw);g.moveTo(x,y-22*k);g.lineTo(x+6*k,y-14*k-sw);g.moveTo(x,y-10*k);g.lineTo(x-4*k,y);g.moveTo(x,y-10*k);g.lineTo(x+4*k,y);g.stroke()}
 function endMist(y,al){const q=g.createLinearGradient(0,y-26,0,y+22);q.addColorStop(0,'rgba(255,250,235,0)');q.addColorStop(.5,'rgba(255,250,235,'+al+')');q.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=q;g.fillRect(0,y-26,W,48)}
 function evPal(i,id){const m=(id===12||id===15)?(id===12?'214,140,50':'120,128,140'):JPAL[(i*3+(typeof LV=='number'?LV:0))%8];return{b:'rgba('+m+',.96)',s:'rgba('+JPAL[(i*3+4)%8]+',.95)',k:'rgba(234,200,164,.98)',h:'rgba(34,26,24,.98)',l:'rgba(74,58,48,.95)'}}
+var endAn=null;
+/* v543 路見不平的受難路人：放大 1.5 倍並加動畫——受脅時顫抖、搖晃、雙手上下求饒；救下後起身蹦跳、鞠躬、揮手道謝 */
+function evVic(x,y,k,id,pal,vi,rescued,t3,kn){const tt=T+vi*1.7;let tx=0,ty=0,tilt=0,sy=1,m='beg';
+ if(!rescued){if(kn)sy=.8+Math.sin(tt*3.2)*.015;tx=Math.sin(tt*22)*.9;tilt=Math.sin(tt*2.1)*.05;ty=Math.sin(tt*3.2)*.8}
+ else{m='joy';const u=Math.max(0,T-(t3||T)),e=Math.min(1,u/.45);if(kn)sy=.8+.2*(e*e*(3-2*e));ty=-Math.abs(Math.sin(u*5.5+vi))*6*e;tilt=.14*Math.max(0,Math.sin(u*2.4+vi*.8))*e}
+ g.save();g.translate(x+tx,y+ty);g.rotate(tilt);g.scale(1,sy);endAn={m,t:tt};endChar(0,0,k*1.5,id,pal);endAn=null;g.restore()}
 function endChar(x,y,k,id,pal){
  const sway=Math.sin(T*1.6+id)*1.2,c=pal?pal.b:'#1c1c1c';g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,1,10,3,0,0,TAU);g.fill();
  g.strokeStyle=c;g.fillStyle=c;g.lineWidth=2.4;g.lineCap='round';g.lineJoin='round';
@@ -7095,7 +7101,10 @@ function endChar(x,y,k,id,pal){
   case 18:arm(11,-22);g.strokeStyle='#4a9a4a';g.lineWidth=2;g.beginPath();g.moveTo(11,-8);for(let i=0;i<=6;i++)g.lineTo(11+Math.sin(i+T*2)*3,-8-i*8);g.stroke();break;
   case 19:arm(11,-20);g.strokeStyle='#5a4630';g.lineWidth=2.4;g.beginPath();g.moveTo(11,-20);g.lineTo(18,-44);g.stroke();g.fillStyle='#d4a82a';g.fillRect(11,-54,14,10);break;
   case 20:g.fillStyle=c;g.fillRect(-7,-46,14,9);g.fillRect(-14,-44,8,3);g.fillRect(6,-44,8,3);arm(10,-20);g.strokeStyle='#efe7d2';g.beginPath();g.moveTo(10,-20);g.lineTo(18,-30);g.stroke();break;
-  default:arm(10,-16)}
+  default:if(!endAn)arm(10,-16)}
+  if(endAn){const a=endAn,beg=a.m==='beg',sn=Math.sin(a.t*(beg?7:9)),ay=beg?-32+sn*5:-42+sn*7,ax=beg?7+Math.sin(a.t*7+1)*2:12+sn*2;g.strokeStyle=c;g.lineWidth=2;
+   if(id===99){g.beginPath();g.moveTo(5,-25);g.lineTo(ax,ay);g.stroke()}
+   g.beginPath();g.moveTo(-5,-25);g.lineTo(-ax,ay);g.stroke()}
  g.restore()}
 function endScene(){
  let st='out';for(let i=0;i<=DLG.i;i++){const t=(DLG.l[i]&&DLG.l[i][1])||'';if(t.indexOf('事了之後')===0)st='road';else if(t.indexOf('山中劍廬')===0)st='hut';if(t.indexOf('把燈點上')>=0)st='lamp'}
@@ -8538,14 +8547,14 @@ for(let j=0;j<7;j++){const lf=(T*.8+j*.14+ph)%1,sx=z.x+Math.sin(j*2.3+ph)*r*.8+M
  {const _u=upd;upd=function(dt){_u(dt);if(S!=='play'||PART!==1||LV!==TL||!P||boss)return;
   if(XT.ph===undefined){if(P.x>LEN*.34&&!DLG&&!CHO&&stop<=0){XT.ph=1;XT.fx=P.x+240;say(PRE)}return}
   if(XT.ph===1&&!DLG){XT.ph=2;for(let i=0;i<3;i++){const e=spawn('n',XT.fx+i*46);e.off=1;e.f=-1;e.vis='official';if(i===0){e.lead=1;e.hp=Math.round(e.hp*1.6);e.mx=e.hp}}txt('稅吏與官差！',XT.fx+40,GY-130,22,'#7a2020')}
-  else if(XT.ph===2){if(!E.some(e=>e.off&&!e.dead&&e.hp>0)&&!DLG){XT.ph=3;P.hp=Math.min(P.mh,P.hp+Math.round(P.mh*.3));coin+=40;txt('+銀40',P.x,P.y-110,20,'#c99a2e');BR.tax=1;say(POST)}}
-  else if(XT.ph===3&&!DLG)XT.ph=4}}
+  else if(XT.ph===2){if(!E.some(e=>e.off&&!e.dead&&e.hp>0)&&!DLG){XT.ph=3;XT.t3=T;P.hp=Math.min(P.mh,P.hp+Math.round(P.mh*.3));coin+=40;txt('+銀40',P.x,P.y-110,20,'#c99a2e');BR.tax=1;say(POST)}}
+  else if(XT.ph===3&&!DLG){if(!XT.t4)XT.t4=T;if(T-XT.t4>3.5)XT.ph=4}}}
  (window.EVB||(window.EVB=[])).push(function(){if(S!=='play'||PART!==1||LV!==TL||XT.ph===undefined||XT.ph>=4)return;
   g.save();
   const mk=o=>Object.assign({k:'rgba(234,200,164,.98)',h:'rgba(34,26,24,.98)',l:'rgba(74,58,48,.95)'},o),PLF=[mk({b:'rgba(160,126,76,.96)',s:'rgba(100,140,90,.95)'}),mk({b:'rgba(212,128,150,.96)',s:'rgba(236,226,204,.95)'}),mk({b:'rgba(232,190,80,.96)',s:'rgba(196,72,58,.95)'})];
-   const fam=(x,k,y,knee,i)=>{g.save();g.translate(x,y);if(knee)g.scale(1,.8);endChar(0,0,k,99,PLF[i]);g.restore()};
-  const knee=XT.ph<3,fx=XT.fx-120;
-  fam(fx,.95,GY,knee,0);fam(fx+26,.9,GY,knee,1);fam(fx+44,.55,GY,false,2);
+   const fam=(x,k,y,knee,i)=>evVic(x,y,k,99,PLF[i],i,XT.ph>=3,XT.t3,i<2);
+  const knee=XT.ph<3,fx=XT.fx-120;if(XT.t4)g.globalAlpha=Math.max(0,Math.min(1,(3.5-(T-XT.t4))/.8));
+  fam(fx,.95,GY,knee,0);fam(fx+39,.9,GY,knee,1);fam(fx+66,.55,GY,false,2);
   if(XT.ph===1){for(let i=0;i<3;i++){man({x:XT.fx+i*46,y:GY,f:-1,s:1,k:'n',vis:'official',en:i===0?{lead:1}:null,mv:0,fl:false,ang:.15,hr:0,gd:0,sl:1,st:0,tilt:0,wp:0})}}
   g.restore()});
  window.MECH4={st:()=>XT};
@@ -8578,11 +8587,11 @@ for(let j=0;j<7;j++){const lf=(T*.8+j*.14+ph)%1,sx=z.x+Math.sin(j*2.3+ph)*r*.8+M
  {const _u=upd;upd=function(dt){_u(dt);if(S!=='play'||!P||boss)return;const ev=PART===1?EV.find(e=>e.lv===LV):null;if(!ev)return;
   if(XE.ph===undefined){if(P.x>LEN*ev.at&&!DLG&&!CHO&&stop<=0){XE.ph=1;XE.fx=P.x+240;say5(ev.pre)}return}
   if(XE.ph===1&&!DLG){XE.ph=2;for(let i=0;i<ev.n;i++){const e=spawn('n',XE.fx+i*46);e.off=1;e.f=-1;e.vis=ev.vis;if(i===0){e.lead=1;e.hp=Math.round(e.hp*1.6);e.mx=e.hp}}txt(ev.tag,XE.fx+40,GY-130,22,'#7a2020')}
-  else if(XE.ph===2){if(!E.some(e=>e.off&&!e.dead&&e.hp>0)&&!DLG){XE.ph=3;P.hp=Math.min(P.mh,P.hp+Math.round(P.mh*.3));coin+=ev.coin;txt('+銀'+ev.coin,P.x,P.y-110,20,'#c99a2e');BR.help=(BR.help||0)+1;say5(ev.post)}}
-  else if(XE.ph===3&&!DLG)XE.ph=4}}
+  else if(XE.ph===2){if(!E.some(e=>e.off&&!e.dead&&e.hp>0)&&!DLG){XE.ph=3;XE.t3=T;P.hp=Math.min(P.mh,P.hp+Math.round(P.mh*.3));coin+=ev.coin;txt('+銀'+ev.coin,P.x,P.y-110,20,'#c99a2e');BR.help=(BR.help||0)+1;say5(ev.post)}}
+  else if(XE.ph===3&&!DLG){if(!XE.t4)XE.t4=T;if(T-XE.t4>3.5)XE.ph=4}}}
  (window.EVB||(window.EVB=[])).push(function(){if(S!=='play'||XE.ph===undefined||XE.ph>=4)return;const ev=PART===1?EV.find(e=>e.lv===LV):null;if(!ev)return;
-  g.save();const knee=XE.ph<3,fx=XE.fx-120;
-  ev.vic.forEach((v,vi)=>{g.save();g.translate(fx+v[0],GY);if(knee)g.scale(1,.8);endChar(0,0,v[1],v[2],evPal(vi,v[2]));g.restore()});
+  g.save();const fx=XE.fx-120;if(XE.t4)g.globalAlpha=Math.max(0,Math.min(1,(3.5-(T-XE.t4))/.8));
+  ev.vic.forEach((v,vi)=>evVic(fx+v[0]*1.5,GY,v[1],v[2],evPal(vi,v[2]),vi,XE.ph>=3,XE.t3,true));
   if(XE.ph===1){for(let i=0;i<ev.n;i++){man({x:XE.fx+i*46,y:GY,f:-1,s:1,k:'n',vis:ev.vis,en:i===0?{lead:1}:null,mv:0,fl:false,ang:.15,hr:0,gd:0,sl:1,st:0,tilt:0,wp:0})}}
   g.restore()});
  {const _dcv=drawCorpses;drawCorpses=function(){_dcv.apply(this,arguments);for(const f of EVB)f()}}
@@ -8636,7 +8645,10 @@ registerPart(2,{name:'入朝篇',levels:[{name:'京郊驛道',tag:'驛',yd:1,len
  {t:'把罪證交給朝廷，依法審判',f:()=>{let p1=null;try{p1=JSON.parse(localStorage.getItem('inkP1')||'null')}catch(e){}const sp1=(p1&&p1.sp)||[],N1=sp1.filter(v=>v===1||v===3).length,fn=[];for(let i=0;i<22&&fn.length<4;i++)if((sp1[i]===1||sp1[i]===3)&&i!==17&&CHAPTERS[1].ally[i])fn.push(CHAPTERS[1].ally[i].n);const ok=N1+SPN()>=14&&!(p1&&p1.end==='B');BR.spOK=N1+SPN()>=14;BR.end=ok?'D2':'D1';const A=[['旁白','少年把帳本與名單'+(SPARED[9]===1?'、大內總管獻上的宮中名冊':'')+'呈上，青兒親手翻開父親那一頁。清流領袖以三十年清名擔保，三司會審，一個不漏。'],[NM8(),'帳本事關重大，今夜由末將率禁軍看守，送刑部封存。'],['旁白','少年握著帳本，想起那一瞬毫無驚訝的目光，遲遲沒有鬆手。'],['清流領袖','你若連朝廷法度都不信，這案子，就只剩刀能審了。老夫以三十年清名擔保。'],['旁白','少年終於鬆手。他解下劍，交到'+NM8()+'手中：「廠公是我殺的，這罪我認。帳，請諸位審。」'],['旁白','當夜，禁軍看守封存的刑部走了水。帳本、名單、口供，燒得只剩一地灰。'],['旁白','罪名早已擬好，只等廠公一死。天亮時，一道懿旨自慈寧宮傳出：墨影劍客勾結魔宮餘孽，弒殺朝廷重臣，謀逆作亂；青衣女子為其同黨；清流領袖結黨包庇，一併收押。'],['青衣女子','真的那本……被人燒了。他們早就等在這裡。'],['清流領袖','老夫查了三十年的案，到頭來，審的是自己。'],['旁白','三日後，午門。監斬的是當朝國舅，太后的親兄。帳冊上被朱筆塗去的那半枚印，正是他府上的。外戚諸府的老爺們，在棚下看熱鬧。']];const B=ok?[['旁白','鼓聲未落，人群裡忽然揚起一面白旗。被放過的人，一個接一個從人群裡走了出來：'+(fn.length?fn.join('、')+'……':'酒仙、老匠……')+'。'],['旁白','刑場大亂。刀落下前一瞬，少年、青兒、清流領袖，被人從斷頭台上拖了下來。'],['清流領袖','老夫斷了三十年的案，今日才知道，天下還有人，肯為「公道」二字拔刀。'],['青衣女子','走！人還在，帳，就還有人記得！'],['旁白','一行人在被放過的人護送下，連夜出了京。懸賞告示貼滿了城門，可京城裡，國舅的臉色，一夜比一夜難看。'],['墨影劍客','廠公只是條狗。牽繩的人，總有一天要露面。']]:[['墨影劍客','廠公說得對……他只是條狗。'],['旁白','鼓聲三響，劊子手高舉鬼頭刀。台下沒有白旗，沒有一個人出聲。'],['旁白','刀懸在半空。監斬台上，國舅緩緩抬起了手。']];return{tx:ok?'劫法場':'午門問斬',l:A.concat(B)}}},
  {t:'帶青兒連夜出京，隱姓埋名',f:()=>{BR.end='D4';return{tx:'隱姓埋名',l:[['旁白','百官散去後，少年在殿中站了很久。廠公臨終那句「活不過今夜」，一直在耳邊轉。'],['旁白','少年想起'+NM8()+'那一瞬毫無驚訝的目光：狗死了，牽繩的人，卻一點也不意外。'],['旁白','少年先去找清流領袖，勸他帶著帳本，連夜一同出京。'],['清流領袖','老夫查了三十年，三十年清名，不信這朝廷敢動。帳本是證物，離了朝堂，就成了贓物，只能留在老夫手裡。'],['墨影劍客','廠公說，活不過今夜。那不是氣話。'],['清流領袖','老夫若走，這案子就沒人審了。你帶青兒走，不必管老夫。'],['旁白','少年勸不動，只得把帳本留下。他回頭對青兒說：「人，跟我走，今夜就走。」'],['青衣女子','可是清流大人他們……'],['墨影劍客','他不肯走，我們不能陪他賭。我信不過這座宮。'],['旁白','二人換上粗布衣裳，混在出城的流民裡，連夜出了京。'],['旁白','三日後，身後傳來消息：刑部失火，帳本無存。又過數日，城門貼出告示，清流領袖及其同黨，問斬午門；墨影劍客與青衣女子，畫影圖形，通緝天下。'],['青衣女子','要是我們留下……'],['墨影劍客','留下，這張告示上，就是三個人的名字，而且，都在刑場上。'],['旁白','南方一座小鎮，多了一對教書與打鐵的外鄉人。沒有人知道，那位沉默的鐵匠，曾是名動江湖的墨影劍客。'],['旁白','兵器埋在後院的桂花樹下。有人問起來歷，只說是路過的逃難人。江湖再無那個名字，可京城裡，有人夜夜睡不安穩。']]}}},
  {t:'交出證據，轉身離去',f:()=>{BR.end='D3';return{tx:'亡命天涯',l:[['旁白','少年把帳本交給青兒與清流領袖。他想起'+NM8()+'那一瞬毫無驚訝的目光，始終放不下心。'],['墨影劍客','這座宮不對勁。帳本別留在宮裡，跟我走。'],['清流領袖','老夫一走，這案子就成了畏罪潛逃。查了三十年，老夫要親眼看它過堂。'],['青衣女子','我爹的帳，我得看它審完。你先走，我隨後就到。'],['旁白','少年勸了兩次，兩人都不肯動。他終究沒有硬拉她，一個人走出了宮門。'],['旁白','少年連夜出了京。三日後，身後傳來消息：刑部失火，帳本無存。'],['旁白','又過數日，城門貼出告示：墨影劍客勾結魔宮餘孽，弒殺重臣，謀逆作亂；青衣女子、清流領袖同黨，已定斬刑，擇日問斬。'],['墨影劍客','……我該把她扛在肩上帶走的。'],['旁白','少年活了下來，背上多了一道通緝，與兩條無法歸還的人命。城外的大道上，風很冷。']]}}}
-]})}
+].filter(x=>!(STL&&x.t==='把罪證交給朝廷，依法審判')).map(x=>{if(!STL)return x;const f0=x.f;
+ if(x.t==='帶青兒連夜出京，隱姓埋名')return{t:x.t,f:()=>{const r=f0();r.l=[['旁白','廠公倒下後，少年在殿中站了很久。廠公臨終那句「活不過今夜」，一直在耳邊轉。'],['旁白','少年想起'+NM8()+'那一瞬毫無驚訝的目光：狗死了，牽繩的人，卻一點也不意外。'],['墨影劍客','廠公說，活不過今夜。那不是氣話。這座宮，留不得。'],['青衣女子','可是帳本……我爹那一頁……'],['墨影劍客','帳本帶在身上，人還在，帳就還在。走，今夜就走。'],['旁白','二人換上粗布衣裳，混在出城的流民裡，連夜出了京。'],['旁白','廠公的屍骨未寒，慈寧宮已下了懿旨：司禮監換了新的掌印，又是一個宦官。稅，照收；名冊上的名字，照圈。'],['旁白','三日後，城門貼出告示：墨影劍客弒殺朝廷重臣，與青衣女子一併，通緝天下。'],['青衣女子','要是我們留下……'],['墨影劍客','留下，這張告示上，就是兩個人的名字，而且，都在刑場上。'],['旁白','南方一座小鎮，多了一對教書與打鐵的外鄉人。沒有人知道，那位沉默的鐵匠，曾是名動江湖的墨影劍客。'],['旁白','兵器埋在後院的桂花樹下。有人問起來歷，只說是路過的逃難人。江湖再無那個名字。京城裡換了一個宦官，什麼也沒有變。']];return r}};
+ if(x.t==='交出證據，轉身離去')return{t:x.t,f:()=>{const r=f0();r.l=[['旁白','少年把帳本交給青兒。他想起'+NM8()+'那一瞬毫無驚訝的目光，始終放不下心。'],['墨影劍客','這座宮不對勁。帳本別留在宮裡，跟我走。'],['青衣女子','我爹的帳，我得看它審完。你先走，我隨後就到。'],['旁白','少年勸了兩次，她都不肯動。他終究沒有硬拉她，一個人走出了宮門。'],['旁白','少年連夜出了京。三日後，身後傳來消息：刑部失火，帳本無存。'],['旁白','廠公的屍骨未寒，慈寧宮已下了懿旨：司禮監換了新的掌印，又是一個宦官。稅，照收；名冊上的名字，照圈。'],['旁白','又過數日，城門貼出告示：墨影劍客弒殺重臣，謀逆作亂；青衣女子同黨，已定斬刑，擇日問斬。'],['墨影劍客','……我該把她扛在肩上帶走的。'],['旁白','少年活了下來，背上多了一道通緝，與一條無法歸還的人命。城外的大道上，風很冷。']];return r}};
+ return x})/* v543 結局B走屋頂暗殺：沒有蒐證、沒有證人，不能選「舉發」 */})}
 
 window.toPart2=function(){try{localStorage.setItem('inkP1',JSON.stringify({sp:SPARED.slice(),end:BR.end}))}catch(e){}
  if(!setPart(2)){window.__p2go=0;return}window.__carry={UP:UP,EQ:EQ,SW:SW,c:coin};reset();window.__p2go=0;txt('第二章　入朝篇',W/2,150,48,'#b3261e')};
@@ -8687,13 +8699,20 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
 
 /* ===== v416 獨自進京（結局B）的潛行路線：第二章全程潛行：每一關的小兵都先巡邏，未發現你時背後一擊暗殺；被發現就回到原本的硬打；關主戰（鎖定戰場後）照常；不再有被放過者支援 ===== */
 {
- var STL=0,STK=0;
+ var STL=0,STK=0,STA=0;
  const _c2=window.carry2;
  window.carry2=function(c){_c2(c);let p1=null;try{p1=JSON.parse(localStorage.getItem('inkP1')||'null')}catch(e){}
-  STL=!!(p1&&p1.end==='B');STK=0;
+  STL=!!(p1&&p1.end==='B');STK=0;STA=0;
   /* v417 第二章關主強化：血量 x1.4、傷害 x1.25（調整這兩個數字即可） */
   const BHP=1.4,BDM=1.25;if(c.levels)for(const lv of c.levels)if(lv&&lv.boss){if(lv.boss.hp)lv.boss.hp=Math.round(lv.boss.hp*BHP);lv.boss.dmx=Math.round((lv.boss.dmx||1)*BDM*100)/100}
-  if(STL){P2HELP=0;P2IDS=[];if(c.dlg&&c.dlg[0]&&c.dlg[0].intro)c.dlg[0].intro.splice(2,0,['青衣女子','這次你沒帶人。一路上別硬闖，躲開巡邏，從背後下手；真被發現了，再拔劍。'])}};
+  if(STL){P2HELP=0;P2IDS=[];if(c.dlg&&c.dlg[0]&&c.dlg[0].intro)c.dlg[0].intro.splice(2,0,['青衣女子','這次你沒帶人。一路上別硬闖，躲開巡邏，從背後下手；真被發現了，再拔劍。'])
+   /* v543 結局B 專屬：第一關改為「翻牆潛入」，最終關改為「刺殺廠公」（開戰先吃一記背刺） */
+   const w=c.levels&&c.levels.find(l=>l&&l.name==='京城南門');if(w){w.name='京城城牆';w.tag='牆';if(w.boss)w.boss.sh='翻牆的賊！今夜誰也別想活著進城！'}
+   if(c.dlg&&c.dlg[1]){c.dlg[1].intro=[['旁白','京城南門前，城門緊閉，守軍逐一盤查，每個人身上都要搜出銀子才肯放行。'],['青衣女子','正門走不了。名冊上記著每一個進出的人，守門千戶就在城頭巡夜。'],['墨影劍客','那就不走正門。'],['旁白','少年解下腰間索鉤，擲上三丈城牆，抓緊繩索翻身而上，伏在垛口的陰影裡。'],['守門千戶','什麼人？！']];
+    c.dlg[1].boss=[['守門千戶','翻牆的賊！來人，放箭！']];
+    c.dlg[1].end=[['旁白','守門千戶倒在垛口邊，城頭的火把在風中搖晃。'],['守門千戶','……別、別殺我，我只是個收錢的。上頭每月要三成，我不收，自己先掉腦袋。'],['青衣女子','名冊上少了一個千戶，廠公今晚就會知道有人進城了。'],['墨影劍客','讓他知道。我要的，只是他一個人。'],['旁白','少年翻上屋脊，沿著瓦背一路北行：夜市、衙門、牢獄、宮牆，腳下全是巡夜人看不到的天。'],['旁白','屋頂的盡頭，是司禮監的飛簷。']]}
+   if(c.dlg&&c.dlg[11]&&c.dlg[11].end){c.dlg[11].end=JSON.parse(JSON.stringify(c.dlg[11].end).split('清流領袖與禁軍趕到').join('禁軍趕到'));c.dlg[11].end.push(['旁白','廠公的屍身尚溫，慈寧宮已傳出口諭：司禮監掌印，另有人選。'])}
+   if(c.dlg&&c.dlg[11])c.dlg[11].intro=[['旁白','司禮監深處，燈火通明。廠公背對殿門，端坐簾後，把玩著一枚玉扳指。'],['旁白','少年沿著屋脊一路潛行，繞過了所有關卡，此刻伏在樑上，屏住呼吸。只剩最後一個。'],['旁白','他自樑上無聲落下，劍鋒直取後心——'],['廠公','……來了。咱家等你很久了。（側身一偏，劍鋒只劃破了衣袍）'],['青衣女子','我父親的名字，在你的朱筆下。'],['廠公','哦？帳房的女兒。圈他名字那天，筆在紙上懸了半炷香。可惜，也還是圈了。'],['墨影劍客','你的帳，今日清算。'],['廠公','憑你？咱家替這座朝廷擦了三十年的血，豈會敗給一個江湖人？']]}};
  const stOn=e=>STL&&PART===2&&S==='play'&&!lock&&e!==boss&&!e.dead&&e.k!=='m'&&!e.al;
  const _uE=upE;
  upE=function(e,dt){
@@ -8718,7 +8737,8 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
    e.al=1;txt('有人！',e.x,e.y-130,22,'#b3261e');for(const o of E)if(o!==e&&!o.dead&&o!==boss&&!o.al&&Math.abs(o.x-e.x)<380)o.al=1}
   return _hE.call(this,e,dm,kb,big)};
  {const _dt=drawTrail;drawTrail=function(){_dt.apply(this,arguments);
-  if(!STL||PART!==2||S!=='play'||lock)return;
+  if(STL&&PART===2&&LV===11&&S==='play'&&lock&&DLGSEEN[LV+'boss']&&!DLG&&!CHO&&boss&&!boss.dead&&!STA){STA=1;boss.hp=Math.max(1,boss.hp-Math.round(boss.mx*.4));txt('刺殺！',boss.x,boss.y-150,30,'#b3261e')}
+   if(!STL||PART!==2||S!=='play'||lock)return;
   g.save();for(const e of E){if(e.dead||e===boss||e.al||!(e.aw>.02))continue;
    const x=e.x-14,y=e.y-ED[e.k].s*100-18;g.fillStyle='rgba(28,28,28,.35)';g.fillRect(x,y,28,4);g.fillStyle='#b3261e';g.fillRect(x,y,28*Math.min(1,e.aw),4)}
   g.font='bold 18px serif';g.textAlign='center';g.fillStyle='#1c1c1c';g.fillText('潛行　背後暗殺 '+STK,cam+W/2,34);g.restore()}}
