@@ -205,10 +205,193 @@ function iwash(c,pts,a,col){col=col||'28,25,23';const ys=pts.map(p=>p[1]),g=c.cr
 function ibody(c,x,w,top,bot,a){iwash(c,[[x-w/2,top],[x+w/2,top],[x+w/2,bot],[x-w/2,bot]],a);iwash(c,[[x+w*.12,top],[x+w/2,top],[x+w/2,bot],[x+w*.12,bot]],a*.45,'8,6,6');iscratch(c,x-w/2+6,x+w/2-6,top+6,bot-4,5)}
 function ipillar(c,x,top,bot,w,a){iwash(c,[[x-w/2,top],[x+w/2,top],[x+w/2,bot],[x-w/2,bot]],a,'30,26,24');c.strokeStyle=IKP(.18);c.lineWidth=1;c.beginPath();c.moveTo(x-w*.22,top+3);c.lineTo(x-w*.22,bot-2);c.stroke()}
 function iroof(c,x,y,w,h,a){const L=x-w/2-16,Rt=x+w/2+16;iwash(c,[[L,y-6],[x-w/2+8,y+2],[x-w/4,y-h*.5],[x,y-h],[x+w/4,y-h*.5],[x+w/2-8,y+2],[Rt,y-6],[x+w/2-4,y+6],[x,y+6],[x-w/2+4,y+6]],a,'22,20,18');c.strokeStyle=IKP(.22);c.lineWidth=1.2;c.lineCap='round';c.beginPath();for(let k=1;k<=3;k++){const t=k/4,yy=y-h+h*t,hw=(w/2+10)*t;c.moveTo(x-hw*R(.75,.95),yy);c.lineTo(x+hw*R(.75,.95),yy+R(-.6,.6))}c.stroke();c.strokeStyle=IKW(.6);c.lineWidth=2;c.beginPath();c.moveTo(L,y-6);c.quadraticCurveTo(x,y+6,Rt,y-6);c.stroke();blot(c,L,y-6,3,.4,0);blot(c,Rt,y-6,3,.4,0)}
+/* v546 明制歇山頂：舉折平緩的凹曲屋面、長正脊、兩端鴟吻、筒瓦壟、戧脊、綠琉璃剪邊、檐角微翹（用於城樓、敵樓） */
+function mroofP(x,y,w,h){const rw=w*.28,L=x-w/2-14,Rt=x+w/2+14,P=[],n=6;
+ for(let i=0;i<=n;i++){const t=i/n;P.push([L+(x-rw-L)*t,y-5-(h-5)*Math.pow(t,1.5)])}
+ for(let i=n;i>=0;i--){const t=i/n;P.push([Rt+(x+rw-Rt)*t,y-5-(h-5)*Math.pow(t,1.5)])}
+ P.push([x+w/2-4,y+6],[x,y+7],[x-w/2+4,y+6]);return P}
+function mroof(c,x,y,w,h,a){const rw=w*.28,L=x-w/2-14,Rt=x+w/2+14;
+ iwash(c,mroofP(x,y,w,h),a,'22,20,18');
+ c.strokeStyle=IKP(.2);c.lineWidth=1;c.beginPath();for(let i=-6;i<=6;i++){c.moveTo(x+i*rw/6,y-h+2);c.lineTo(x+i*(w/2+4)/6,y+3)}c.stroke();
+ c.strokeStyle=IKP(.34);c.lineWidth=1.4;c.beginPath();for(const s of[-1,1]){c.moveTo(x+s*rw,y-h+1);c.quadraticCurveTo(x+s*(w/2-4),y-h*.28,x+s*(w/2+12),y-6)}c.stroke();
+ c.strokeStyle='rgba(72,128,118,.6)';c.lineWidth=2.6;c.beginPath();c.moveTo(L+4,y-8);c.quadraticCurveTo(x,y+3,Rt-4,y-8);c.stroke();
+ c.fillStyle=IKW(.82);c.fillRect(x-rw,y-h-3,rw*2,4);
+ for(const s of[-1,1]){const bx=x+s*rw;c.fillStyle=IKW(.86);c.beginPath();c.moveTo(bx-s*3,y-h);c.lineTo(bx+s*1,y-h-12);c.lineTo(bx+s*5,y-h-11);c.lineTo(bx+s*7,y-h-5);c.lineTo(bx+s*4,y-h-3);c.lineTo(bx+s*4,y-h+3);c.closePath();c.fill()}
+ c.strokeStyle=IKW(.6);c.lineWidth=2;c.beginPath();c.moveTo(L,y-5);c.quadraticCurveTo(x,y+7,Rt,y-5);c.stroke();blot(c,L,y-5,3,.4,0);blot(c,Rt,y-5,3,.4,0)}
 function iplaque(c,x,y,w,h,txt,fs){c.fillStyle=IKP(.8);c.fillRect(x-w/2,y,w,h);c.strokeStyle=IKW(.7);c.lineWidth=1.3;c.strokeRect(x-w/2,y,w,h);c.fillStyle=IKW(.92);c.font=`bold ${fs}px KaiTi,STKaiti,'Noto Serif TC',serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y+h/2+1)}
 function iseal(c,x,y,s){c.fillStyle=IKR(.72);c.fillRect(x,y,s,s);c.strokeStyle='rgba(238,220,190,.5)';c.lineWidth=.8;c.strokeRect(x+1.5,y+1.5,s-3,s-3)}
 function ilit(c,x,y,w,h){c.fillStyle='rgba(236,186,112,.3)';c.fillRect(x,y,w,h);c.strokeStyle=IKW(.6);c.lineWidth=1.2;c.strokeRect(x,y,w,h);c.beginPath();c.moveTo(x+w/2,y);c.lineTo(x+w/2,y+h);c.moveTo(x,y+h/2);c.lineTo(x+w,y+h/2);c.stroke()}
 function ilantern(c,x,y){glow(c,x,y,28,'255,150,90',.16);stroke(c,x,y-14,x,y-8,1.2,IKW(.6));c.fillStyle=IKR(.5);c.beginPath();c.ellipse(x,y,6,8,0,0,TAU);c.fill();c.strokeStyle=IKW(.65);c.lineWidth=1.1;c.stroke();c.fillStyle=IKW(.6);c.fillRect(x-3,y-9,6,2);c.fillRect(x-3,y+7,6,2)}
+/* ---------- 界畫建築（v544 第一關）：界尺引線、鐵線描、瓦壟、斗拱、欄杆，赭石／朱砂／石青淡設色；全用直線，不做抖動 ---------- */
+const jcK=a=>`rgba(32,26,22,${a})`,jcZ='172,62,46',jcQ='82,128,132',jcO='196,150,96',jcW='230,220,192',jcT='104,114,108',jcS='156,146,128',jcD='58,56,54';
+function jln(c,x0,y0,x1,y1,w,a){c.strokeStyle=jcK(a);c.lineWidth=w;c.lineCap='butt';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}
+function jpoly(c,P,col,fa,la,lw){c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(col){c.fillStyle=`rgba(${col},${fa})`;c.fill()}if(la){c.strokeStyle=jcK(la);c.lineWidth=lw||1;c.lineJoin='miter';c.stroke()}}
+function jrect(c,x,y,w,h,col,fa,la,lw){jpoly(c,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],col,fa,la,lw)}
+/* 朱漆柱 */
+function jpil(c,x,top,bot,w){jrect(c,x-w/2,top,w,bot-top,jcZ,.82,.85,1);c.strokeStyle=IKP(.32);c.lineWidth=.9;c.beginPath();c.moveTo(x-w*.18,top+2);c.lineTo(x-w*.18,bot-2);c.stroke()}
+/* 斗拱：坐斗、華拱、三小斗、橫拱（底在 y，向上高 s） */
+function jdg(c,x,y,s){const f=(px,py,pw,ph)=>jrect(c,px,py,pw,ph,jcO,.92,.8,.9);jpoly(c,[[x-s*.46,y],[x+s*.46,y],[x+s*.36,y-s*.34],[x-s*.36,y-s*.34]],jcO,.92,.8,.9);f(x-s,y-s*.54,s*2,s*.2);f(x-s,y-s*.8,s*.46,s*.26);f(x-s*.23,y-s*.8,s*.46,s*.26);f(x+s*.54,y-s*.8,s*.46,s*.26);f(x-s*1.2,y-s,s*2.4,s*.2)}
+/* 額枋：石青底、旋子彩畫菱紋、箍頭 */
+function jbeam(c,x0,x1,y,h){jrect(c,x0,y,x1-x0,h,jcQ,.72,.85,1);const m=y+h/2,r=h*.32;for(let xx=x0+h*1.4;xx<=x1-h*1.4;xx+=h*2.2)jpoly(c,[[xx,m-r],[xx+r,m],[xx,m+r],[xx-r,m]],jcW,.7,.6,.7);jln(c,x0+h*.7,y,x0+h*.7,y+h,.8,.7);jln(c,x1-h*.7,y,x1-h*.7,y+h,.8,.7)}
+/* 格扇窗（透暖光）與板門（門釘） */
+function jwin(c,x,y,w,h){jrect(c,x,y,w,h,'238,200,130',.3,.85,1.1);c.strokeStyle=jcK(.7);c.lineWidth=.8;c.beginPath();const nx=Math.max(2,Math.round(w/6)),ny=Math.max(2,Math.round(h/6));for(let i=1;i<nx;i++){c.moveTo(x+w*i/nx,y);c.lineTo(x+w*i/nx,y+h)}for(let j=1;j<ny;j++){c.moveTo(x,y+h*j/ny);c.lineTo(x+w,y+h*j/ny)}c.stroke();jrect(c,x-1.5,y-1.5,w+3,h+3,null,0,.8,1.3)}
+function jdoor(c,x,y,w,h){for(const d of[0,1]){const lx=x-w/2+d*w/2;jrect(c,lx,y,w/2,h,jcZ,.7,.85,1.1);c.fillStyle=IKP(.5);for(let a=0;a<3;a++)for(let b=0;b<3;b++){c.beginPath();c.arc(lx+w/2*(.25+.25*b),y+h*(.22+.2*a),.9,0,TAU);c.fill()}}jrect(c,x-w/2-1.5,y-1.5,w+3,h+1.5,null,0,.85,1.3)}
+/* 台基與踏跺 */
+function jbase(c,x,w,h,sw){jrect(c,x-w/2,GY-h,w,h,jcS,.6,.85,1);jln(c,x-w/2,GY-h*.5,x+w/2,GY-h*.5,.7,.5);sw=sw||16;jpoly(c,[[x-sw,GY-h],[x+sw,GY-h],[x+sw+4,GY],[x-sw-4,GY]],jcS,.5,.85,1);for(let k=1;k<3;k++){const yy=GY-h+h*k/3,dx=sw+4*k/3;jln(c,x-dx,yy,x+dx,yy,.8,.6)}}
+/* 廡殿式屋頂（正立面）：灰瓦瓦壟、垂脊、正脊鴟吻、簷口瓦當與飛椽；y 為簷口線，簷下另有 5px 椽子帶 */
+/* 磚牆：横縫＋錯縫豎縫 */
+function jbrick(c,x0,y0,x1,y1,rh,bw,a){c.save();c.beginPath();c.rect(x0,y0,x1-x0,y1-y0);c.clip();c.strokeStyle=jcK(a);c.lineWidth=.7;c.beginPath();let r=0;for(let y=y0;y<=y1;y+=rh,r++){c.moveTo(x0,y);c.lineTo(x1,y);for(let x=x0+(r%2?bw/2:0);x<x1;x+=bw){c.moveTo(x,y);c.lineTo(x,y+rh)}}c.stroke();c.restore()}
+function jroofP(x,y,w,h){const tw=w*.27,t=y-h,L=x-w/2,Rr=x+w/2;return[[L-12,y-10],[(L-12+x-tw)/2+3,(y-10+t)/2+2],[x-tw,t],[x+tw,t],[(Rr+12+x+tw)/2-3,(y-10+t)/2+2],[Rr+12,y-10],[Rr,y],[L,y]]}
+function jroof(c,x,y,w,h){const tw=w*.27,t=y-h,L=x-w/2,Rr=x+w/2;
+ const P=jroofP(x,y,w,h);
+ c.save();jpoly(c,P,jcT,.62,0);c.clip();const n=Math.max(4,Math.round(w/8));c.strokeStyle=jcK(.5);c.lineWidth=.8;c.beginPath();for(let k=0;k<=n;k++){const u=k/n;c.moveTo(x-tw+2*tw*u,t+3);c.lineTo(L-8+(w+16)*u,y-1)}c.stroke();c.restore();
+ jpoly(c,P,null,0,.9,1.2);jln(c,L-12,y-10,x-tw,t,2.2,.85);jln(c,Rr+12,y-10,x+tw,t,2.2,.85);
+ jrect(c,x-tw-4,t-5,tw*2+8,6,jcD,.95,.9,1);
+ for(const d of[-1,1]){const ex=x+d*(tw+4);jpoly(c,[[ex,t-5],[ex+d*3,t-13],[ex+d*7,t-9],[ex+d*5,t-4],[ex+d,t+1]],jcD,.95,.9,.9)}
+ jrect(c,L,y,w,5,jcO,.78,.85,1);c.strokeStyle=jcK(.55);c.lineWidth=.8;c.beginPath();for(let xx=L+3;xx<Rr;xx+=4){c.moveTo(xx,y+1);c.lineTo(xx,y+5)}c.stroke();
+ c.fillStyle=jcK(.8);for(let xx=L+3;xx<Rr;xx+=6){c.beginPath();c.arc(xx,y-1.2,1.3,0,TAU);c.fill()}}
+/* v546 明制歇山頂（界畫版）：平緩凹曲屋面、長正脊、鴟吻、筒瓦壟、戧脊、綠琉璃剪邊 */
+function jmroof(c,x,y,w,h){const rw=w*.28,t=y-h,L=x-w/2,Rr=x+w/2,P=mroofP(x,y,w,h);
+ c.save();jpoly(c,P,jcT,.62,0);c.clip();const n=Math.max(6,Math.round(w/7));c.strokeStyle=jcK(.5);c.lineWidth=.8;c.beginPath();for(let k=0;k<=n;k++){const u=k/n;c.moveTo(x-rw+2*rw*u,t+3);c.lineTo(L-8+(w+16)*u,y-1)}c.stroke();c.restore();
+ jpoly(c,P,null,0,.9,1.2);
+ c.strokeStyle=jcK(.7);c.lineWidth=1.6;c.beginPath();for(const d of[-1,1]){c.moveTo(x+d*rw,t+1);c.quadraticCurveTo(x+d*(w/2-4),y-h*.28,x+d*(w/2+12),y-6)}c.stroke();
+ c.strokeStyle='rgba('+jcQ+',.8)';c.lineWidth=2.6;c.beginPath();c.moveTo(L-10,y-8);c.quadraticCurveTo(x,y+2,Rr+10,y-8);c.stroke();
+ jrect(c,x-rw,t-4,rw*2,5,jcD,.95,.9,1);
+ for(const d of[-1,1]){const bx=x+d*rw;jpoly(c,[[bx-d*3,t],[bx+d,t-13],[bx+d*5,t-12],[bx+d*7,t-6],[bx+d*4,t-3],[bx+d*4,t+3]],jcD,.95,.9,.9)}
+ jrect(c,L,y,w,4,jcD,.8,.85,1);c.fillStyle=jcK(.8);for(let xx=L+3;xx<Rr;xx+=6){c.beginPath();c.arc(xx,y-1.2,1.3,0,TAU);c.fill()}}
+/* 村口牌坊：三間四柱三樓，夾杆石、大小額枋、花板匾額、斗拱 */
+function jpaifang(c,x){c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,114,5,0,0,TAU);c.fill();
+ for(const q of[-78,78])jpil(c,x+q,GY-76,GY-12,7);for(const q of[-26,26])jpil(c,x+q,GY-114,GY-12,7);
+ for(const q of[-78,-26,26,78])jrect(c,x+q-8,GY-14,16,14,jcS,.72,.85,1);
+ jbeam(c,x-88,x+88,GY-76,12);
+ for(const d of[-1,1]){for(const k of[-18,0,18])jdg(c,x+d*52+k,GY-76,6.5);jroof(c,x+d*52,GY-88,66,14);ilantern(c,x+d*52,GY-48)}
+ jrect(c,x-22.5,GY-106,45,30,jcW,.55,.85,1);jbeam(c,x-30,x+30,GY-114,8);iplaque(c,x,GY-102,38,22,'村口',16);
+ for(const k of[-24,-8,8,24])jdg(c,x+k,GY-114,8);jroof(c,x,GY-127,118,26)}
+/* 屋舍：三開間硬木構架、格扇窗、板門、灰瓦屋頂、煙囪；右側帶一間後進廂房（平行斜透視的層次） */
+function jhouse(c,x){c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x+22,GY-2,112,4,0,0,TAU);c.fill();
+ {const wx=x+90;jbase(c,wx,60,8);jrect(c,wx-22,GY-44,44,36,jcW,.55,.85,1);jwin(c,wx-12,GY-36,24,18);jpil(c,wx-22,GY-44,GY-8,4);jpil(c,wx+22,GY-44,GY-8,4);jbeam(c,wx-26,wx+26,GY-47,6);for(const q of[-22,0,22])jdg(c,wx+q,GY-47,5);jroof(c,wx,GY-57,66,18)}
+ jbase(c,x,116,8);jrect(c,x-50,GY-62,100,54,jcW,.55,.85,1);jwin(c,x-44,GY-52,22,28);jwin(c,x+22,GY-52,22,28);jdoor(c,x,GY-54,28,46);
+ for(const q of[-50,-17,17,50])jpil(c,x+q,GY-62,GY-8,5);
+ jbeam(c,x-56,x+56,GY-64,8);for(const q of[-50,-34,-17,0,17,34,50])jdg(c,x+q,GY-64,5.5);
+ glow(c,x,GY-36,60,'255,170,90',.1);
+ jroof(c,x,GY-75,124,26);jrect(c,x+22,GY-113,12,18,'96,90,86',.95,.85,1);jrect(c,x+20,GY-115,16,3,jcD,.95,.85,1)}
+/* v546 告示榜（庶民樣式）：兩根原木柱埋土、腳堆碎石，粗木板釘紙告示，麻繩綁角，小茅草帽簷；無朱漆、無斗拱、無瓦 */
+function jboard(c,x){c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-1,38,3,0,0,TAU);c.fill();
+ for(const q of[-27,27]){jvPost(c,x+q,GY-94,GY,6);c.fillStyle=jcK(.38);for(const[dx,dy,r]of[[-6,-2,4],[4,-1,3.4],[0,-5,3]]){c.beginPath();c.ellipse(x+q+dx,GY+dy,r,r*.7,0,0,TAU);c.fill()}}
+ jrect(c,x-24,GY-82,48,54,'166,130,84',.96,.85,1.1);c.strokeStyle=jcK(.3);c.lineWidth=.8;c.beginPath();for(let q=1;q<4;q++){c.moveTo(x-24+q*12,GY-82);c.lineTo(x-24+q*12,GY-28)}c.stroke();
+ jrect(c,x-18,GY-76,36,43,'238,228,200',.97,.6,.8);
+ c.fillStyle=IKW(.88);c.font="bold 13px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';[...'比武告示'].forEach((ch,i)=>c.fillText(ch,x+(i<2?7:-7),GY-65+(i%2)*15));
+ iseal(c,x-4,GY-42,8);
+ for(const[cx2,cy2]of[[-18,-76],[18,-76],[-18,-33],[18,-33]]){jln(c,x+cx2,GY+cy2,x+cx2+(cx2<0?-5:5),GY+cy2+(cy2<-50?-4:4),1.3,.7)}
+ jln(c,x-27,GY-62,x+27,GY-60,1.4,.6);
+ jvThatch(c,x,GY-90,70,12)}
+/* 界碑 */
+function jstele(c,x){c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-1,20,3,0,0,TAU);c.fill();
+ jrect(c,x-13,GY-9,26,9,jcS,.7,.85,1);jrect(c,x-9,GY-50,18,41,jcS,.55,.85,1.1);jpoly(c,[[x-9,GY-50],[x-6,GY-56],[x+6,GY-56],[x+9,GY-50]],jcS,.65,.85,1);jrect(c,x-12,GY-61,24,5,jcD,.85,.85,1);
+ for(const q of[-3,3])jln(c,x+q,GY-47,x+q,GY-40+(q>0?0:6),1,.5);iseal(c,x-4,GY-34,8)}
+/* 擂台角柱（v545 素面；v546 麻繩圍欄、粗布）：夾杆石、原木柱，無斗拱、無屋頂 */
+function jpost(c,px,ph){jrect(c,px-9,GY-12,18,14,jcS,.72,.85,1);jvPost(c,px,GY-ph-22,GY+2,8);jln(c,px-2.2,GY-ph-18,px-2.2,GY-14,.5,.3)}
+/* 遠塔：樓閣式磚塔，逐層收分（v546 灰磚壁柱、素暗門、直線小青瓦檐；遠景只留輪廓與瓦壟） */
+function jpagoda(c,x,w,n){let y=GY;jrect(c,x-w*.62,y-8,w*1.24,8,jcS,.6,.85,1);y-=8;
+ for(let i=0;i<n;i++){const ww=w*(1-i*.12),bw=ww*.6,bh=i?17:21;jrect(c,x-bw/2,y-bh,bw,bh,jcW,.5,.85,1);jrect(c,x-bw/2-1.5,y-bh,3,bh,jcS,.7,.85,1);jrect(c,x+bw/2-1.5,y-bh,3,bh,jcS,.7,.85,1);
+  if(i)jwin(c,x-bw*.18,y-bh+3,bw*.36,bh-7);else jrect(c,x-bw*.2,y-bh+3,bw*.4,bh-3,'52,44,38',.7,.85,1);jvTile(c,x,y-bh,ww,10);y=y-bh-8}
+ jln(c,x,y-2,x,y-20,1.4,.85);for(let k=0;k<3;k++){const hw=3.4-k*.9;jrect(c,x-hw,y-5-k*4,hw*2,2.6,jcD,.9,.8,.7)}c.fillStyle=jcK(.85);c.beginPath();c.arc(x,y-22,2,0,TAU);c.fill()}
+/* 中景遠村小屋 */
+function jhut(c,x,y){c.save();c.globalAlpha=.7;jrect(c,x-5,y-6,10,6,jcW,.55,.9,.7);jln(c,x,y-6,x,y,.6,.8);jpoly(c,[[x-10,y-7.5],[x-4,y-12.5],[x+4,y-12.5],[x+10,y-7.5],[x+8,y-6],[x-8,y-6]],jcT,.8,.85,.7);for(const q of[-2.5,0,2.5])jln(c,x+q*.7,y-12,x+q*1.6,y-6.5,.5,.6);c.restore()}
+
+/* ---------- v544 第二關（長街鏢局）界畫建築 ---------- */
+/* 城樓（遠景）：磚砌城台、垛口、拱門，上設木構望樓與廡殿頂、旗桿 */
+function jtower(c,x){const cx=x+16;jrect(c,cx-36,GY-132,72,132,jcS,.62,.85,1.4);for(let yy=GY-120;yy<GY;yy+=12)jln(c,cx-36,yy,cx+36,yy,.8,.4);
+ jrect(c,cx-12,GY-38,24,38,'40,32,28',.7,.85,1.2);for(let xx=cx-36;xx<cx+36;xx+=12)jrect(c,xx+1,GY-142,7,10,jcS,.62,.85,1);for(const yy of[GY-108,GY-80])for(const xx of[-24,-8,8,24])jrect(c,cx+xx-3,yy,6,10,jcD,.85,.7,.8);
+ jrect(c,cx-28,GY-182,56,40,jcW,.55,.85,1);jwin(c,cx-10,GY-174,20,22);jpil(c,cx-28,GY-182,GY-142,5);jpil(c,cx+28,GY-182,GY-142,5);
+ jrect(c,cx-34,GY-188,68,6,jcD,.9,.85,1);jmroof(c,cx,GY-188,96,24);jln(c,cx,GY-216,cx,GY-268,2,.8)}
+/* 中景民房（v546 硬山小青瓦頂）：小而淡的瓦頂屋舍 */
+function jmidh(c,x,w,y0,rh){c.save();c.globalAlpha=.5;jrect(c,x-w*.375,y0,w*.75,GY-y0,jcW,.5,.8,.8);jln(c,x-w*.375,y0,x-w*.375,GY,1.6,.7);jln(c,x+w*.375,y0,x+w*.375,GY,1.6,.7);jrect(c,x-w*.12,y0+(GY-y0)*.4,w*.24,(GY-y0)*.6,'132,96,62',.55,.8,.8);jvTile(c,x,y0,w,rh);c.restore()}
+/* v546 鏢局大廳（庶民商號樣式）：硬山小青瓦頂、土牆露明素木柱、木格窗、粗板門、匾額、拴馬樁；無朱漆、無斗拱、無彩畫 */
+function jhall(c,x){c.fillStyle=IKW(.16);c.beginPath();c.ellipse(x,GY-2,122,5,0,0,TAU);c.fill();
+ jrect(c,x-108,GY-8,216,8,'150,142,126',.8,.85,1);jvWall(c,x-92,GY-76,184,68);
+ jvWin(c,x-80,GY-56,28,24);jvWin(c,x+52,GY-56,28,24);glow(c,x,GY-26,70,'255,170,90',.16);jvDoor(c,x,GY-50,56,42);
+ for(const q of[-92,-46,46,92])jvPost(c,x+q,GY-78,GY-8,6);iplaque(c,x,GY-74,64,22,'鏢局',17);
+ jrect(c,x-98,GY-82,196,6,jvW,.95,.85,1);
+ flag(c,x-84,GY-98,.6,IKW(.45));flag(c,x+84,GY-98,.6,IKR(.45));
+ ilantern(c,x-104,GY-68);ilantern(c,x+104,GY-68);
+ for(const q of[-122,122]){jvPost(c,x+q,GY-30,GY,4);jln(c,x+q-6,GY-26,x+q+6,GY-26,1.2,.7)}
+ jvTile(c,x,GY-82,216,26)}
+/* v546 明制城門樓：青磚收分城台、條石基座、垛口帶射孔、券洞透暖光、重檐歇山城樓（平座、紅柱、格扇、鴟吻、琉璃剪邊）；無斗拱、無旋子彩畫 */
+function jgate(c,x){c.fillStyle=IKW(.14);c.beginPath();c.ellipse(x,GY-2,128,5,0,0,TAU);c.fill();glow(c,x,GY-60,100,'255,190,110',.2);
+ jpoly(c,[[x-112,GY-96],[x+112,GY-96],[x+118,GY],[x-118,GY]],jcS,.66,.85,1.3);
+ c.strokeStyle=jcK(.3);c.lineWidth=.7;for(let r=0;r<11;r++){const yy=GY-88+r*8;c.beginPath();c.moveTo(x-116,yy);c.lineTo(x+116,yy);for(let xx=x-116+(r%2)*10;xx<x+116;xx+=20){c.moveTo(xx,yy);c.lineTo(xx,yy+8)}c.stroke()}
+ jrect(c,x-118,GY-10,236,10,jcD,.5,.85,1);
+ const ar=()=>{c.beginPath();c.moveTo(x-40,GY);c.lineTo(x-40,GY-46);c.arc(x,GY-46,40,Math.PI,0);c.lineTo(x+40,GY);c.closePath()};
+ c.save();ar();c.fillStyle='rgba(236,186,112,.5)';c.fill();c.restore();c.strokeStyle=jcK(.75);c.lineWidth=2.4;ar();c.stroke();c.strokeStyle='rgba(168,158,140,.7)';c.lineWidth=5;c.beginPath();c.arc(x,GY-46,43,Math.PI,0);c.stroke();
+ for(let a=Math.PI;a<TAU;a+=Math.PI/9){jln(c,x+Math.cos(a)*40,GY-46+Math.sin(a)*40,x+Math.cos(a)*46,GY-46+Math.sin(a)*46,.8,.6)}
+ for(let xx=x-110;xx<x+112;xx+=14){jrect(c,xx,GY-105,8,9,jcS,.66,.85,1);jrect(c,xx+3,GY-102,2,4,jcD,.85,.5,.5)}
+ jrect(c,x-84,GY-132,168,36,jcW,.55,.85,1);for(const q of[-84,-42,0,42,84])jpil(c,x+q,GY-132,GY-96,5);for(const q of[-63,-21,21,63])jwin(c,x+q-9,GY-124,18,20);
+ jrect(c,x-92,GY-138,184,5,jcD,.85,.85,1);c.strokeStyle=jcK(.6);c.lineWidth=.8;c.beginPath();for(let xx=x-90;xx<x+92;xx+=7){c.moveTo(xx,GY-138);c.lineTo(xx,GY-133)}c.stroke();
+ jmroof(c,x,GY-138,214,22);
+ jrect(c,x-56,GY-182,112,24,jcW,.55,.85,1);for(const q of[-56,0,56])jpil(c,x+q,GY-182,GY-158,5);for(const q of[-28,28])jwin(c,x+q-10,GY-177,20,15);
+ jmroof(c,x,GY-182,156,24);
+ ilantern(c,x-104,GY-70);ilantern(c,x+104,GY-70)}
+/* 街邊布棚：木柱、直線條布棚與垂簷、木櫃貨筐 */
+function jstall(c,x,col,steam){c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-1,50,4,0,0,TAU);c.fill();
+ jrect(c,x-38,GY-64,4,64,'120,84,50',.85,.85,1);jrect(c,x+34,GY-64,4,64,'120,84,50',.85,.85,1);
+ jpoly(c,[[x-48,GY-64],[x+48,GY-64],[x+40,GY-50],[x-40,GY-50]],col,.78,.85,1.1);
+ c.strokeStyle=IKP(.6);c.lineWidth=2;c.beginPath();for(let k=-3;k<=3;k++){c.moveTo(x+k*13,GY-63);c.lineTo(x+k*11,GY-51)}c.stroke();
+ c.fillStyle=jcK(.55);c.beginPath();for(let k=-4;k<=4;k++){c.moveTo(x+k*10-5,GY-50);c.lineTo(x+k*10+5,GY-50);c.lineTo(x+k*10,GY-44)}c.fill();jln(c,x-50,GY-64,x+50,GY-64,2,.85);
+ jrect(c,x-32,GY-22,64,22,'110,80,52',.8,.85,1);jrect(c,x-35,GY-24,70,3,jcD,.85,.85,1);for(const q of[-24,0,24])jrect(c,x+q-8,GY-17,16,12,null,0,.5,.8);
+ for(let k=0;k<3;k++){const bx=x-18+k*18;jpoly(c,[[bx-7,GY-35],[bx+7,GY-35],[bx+5,GY-24],[bx-5,GY-24]],jcO,.85,.85,.9);jln(c,bx-6,GY-30,bx+6,GY-30,.6,.6)}
+ if(steam)for(let k=0;k<3;k++){let px=x-18+k*18,py=GY-36;for(let j=0;j<3;j++){const nx=px+R(-3,3),ny=py-R(8,12);stroke(c,px,py,nx,ny,2.4-j*.5,IKW(.14-j*.03));px=nx;py=ny}}}
+
+/* ---------- v544 第三關（醉月客棧）界畫建築 ---------- */
+/* v546 二層客棧（庶民樣式）：素木柱、土牆、木格窗、上層木欄杆，腰檐與頂皆為硬山小青瓦；布簾門、左豎招牌「客棧」、右酒旗；無朱漆、無斗拱、無彩畫、無重簷 */
+function jinn(c,x){const FT="bold 18px KaiTi,STKaiti,'Noto Serif TC',serif";
+ c.fillStyle=IKW(.16);c.beginPath();c.ellipse(x,GY-2,124,6,0,0,TAU);c.fill();
+ jrect(c,x-108,GY-8,216,8,'150,142,126',.8,.85,1);
+ jvWall(c,x-84,GY-152,168,74);for(const q of[-54,0,54]){jvWin(c,x+q-14,GY-142,28,24);glow(c,x+q,GY-130,34,'255,170,90',.14)}
+ for(const q of[-84,-24,24,84])jvPost(c,x+q,GY-154,GY-78,5);
+ jrect(c,x-84,GY-112,168,3,jvW,.9,.85,.9);jrect(c,x-84,GY-102,168,2.5,jvW,.9,.85,.9);for(let k=-80;k<=80;k+=8)jln(c,x+k,GY-109,x+k,GY-102,1.1,.7);
+ jrect(c,x-90,GY-158,180,6,jvW,.95,.85,1);jvTile(c,x,GY-158,226,26);
+ jvWall(c,x-96,GY-70,192,62);jvWin(c,x-88,GY-52,32,26);jvWin(c,x+56,GY-52,32,26);
+ jrect(c,x-44,GY-54,88,46,'236,186,112',.32,.85,1.1);glow(c,x,GY-28,96,'255,160,80',.2);
+ for(const q of[-40,-14,14,40])jln(c,x+q,GY-48,x+q,GY-26,2,.55);
+ jrect(c,x-46,GY-60,92,12,jcD,.78,0);c.fillStyle=jcK(.78);for(let k=0;k<8;k++){c.beginPath();c.moveTo(x-44+k*11,GY-48);c.lineTo(x-33+k*11,GY-48);c.lineTo(x-38.5+k*11,GY-40);c.closePath();c.fill()}
+ for(const q of[-96,-48,48,96])jvPost(c,x+q,GY-72,GY-8,6);
+ jrect(c,x-108,GY-76,216,5,jvW,.95,.85,1);jvTile(c,x,GY-76,224,14);
+ ilantern(c,x-106,GY-48);ilantern(c,x+106,GY-48);
+ const px=x-114;jrect(c,px-1.5,GY-156,3,90,'120,84,50',.85,.8,.9);jrect(c,px-13,GY-146,26,64,'240,232,212',.92,.85,1.3);
+ c.fillStyle=IKW(.92);c.font=FT;c.textAlign='center';c.textBaseline='middle';c.fillText('客',px,GY-125);c.fillText('棧',px,GY-101);iseal(c,px-4.5,GY-142,9);
+ const qx=x+114;jrect(c,qx-1.5,GY-158,3,92,'120,84,50',.85,.8,.9);jln(c,qx,GY-156,qx+32,GY-156,2,.7);
+ jpoly(c,[[qx+4,GY-154],[qx+30,GY-154],[qx+26,GY-134],[qx+30,GY-114],[qx+4,GY-114]],'240,232,212',.92,.85,1.2);
+ c.fillStyle=IKR(.9);c.font="bold 24px KaiTi,STKaiti,'Noto Serif TC',serif";c.fillText('酒',qx+17,GY-134);
+ blot(c,x-112,GY-2,5,.3,2);blot(c,x+114,GY-3,4,.3,1)}
+
+/* ---------- v544 第五關（戲樓夜幕）界畫建築 ---------- */
+/* v546 戲台（庶民戲班樣式）：素石腳木台基與踏跺、屏風、出將入相門、抱柱對聯（木牌墨字）、素木柱梁、雙層硬山小青瓦頂、匾額；保留戲台的朱漆門與宮燈，無斗拱、無彩畫、無須彌座 */
+function jstage(c,x,s,nm,L,S){c.save();c.translate(x,GY);c.scale(s,s);c.translate(-x,-GY);
+ c.fillStyle=IKW(.16);c.beginPath();c.ellipse(x,GY-2,142,6,0,0,TAU);c.fill();
+ jrect(c,x-128,GY-30,256,30,jcS,.62,.85,1.2);jrect(c,x-124,GY-32,248,4,jvW,.9,.85,.9);
+ c.strokeStyle=jcK(.3);c.lineWidth=.9;c.beginPath();for(let k=-120;k<=120;k+=20){c.moveTo(x+k,GY-27);c.lineTo(x+k,GY-2)}c.stroke();jln(c,x-128,GY-15,x+128,GY-15,.8,.4);
+ jpoly(c,[[x-20,GY-30],[x+20,GY-30],[x+26,GY],[x-26,GY]],jcS,.55,.85,1);for(let k=1;k<3;k++){const yy=GY-30+10*k,dx=20+2*k;jln(c,x-dx,yy,x+dx,yy,.8,.6)}
+ const q=c.createLinearGradient(0,GY-120,0,GY-32);q.addColorStop(0,'rgba(255,200,116,.55)');q.addColorStop(1,'rgba(240,138,68,.46)');c.fillStyle=q;c.fillRect(x-104,GY-120,208,88);glow(c,x,GY-70,130,'255,170,80',.3);
+ jrect(c,x-54,GY-108,108,66,'240,232,212',.5,.85,1.2);jrect(c,x-50,GY-104,100,58,null,0,.4,.8);
+ blot(c,x-10,GY-62,16,.32,0);stroke(c,x-52,GY-58,x-20,GY-80,3,IKW(.3));stroke(c,x+10,GY-70,x+50,GY-60,3,IKW(.28));c.fillStyle=XR(.55);c.beginPath();c.arc(x+26,GY-90,9,0,TAU);c.fill();
+ for(const d of[-1,1]){const dx=x+d*78;jrect(c,dx-14,GY-102,28,60,'180,40,30',.82,.85,1.2);c.strokeStyle=XG(.7);c.lineWidth=1.3;c.strokeRect(dx-11,GY-99,22,54);jrect(c,dx-17,GY-106,34,4,jcD,.85,.85,1);c.fillStyle=XG(.95);c.font=XF;c.textAlign='center';c.textBaseline='middle';const t=d<0?'出將':'入相';c.fillText(t[0],dx,GY-80);c.fillText(t[1],dx,GY-64)}
+ jrect(c,x-106,GY-120,212,8,jvW,.92,.85,1);
+ jrect(c,x-106,GY-36,212,5,jcD,.6,0);
+ for(const d of[-1,1]){jvPost(c,x+d*112,GY-128,GY-30,10);jrect(c,x+d*112-8,GY-38,16,8,jcS,.72,.85,1);jvPost(c,x+d*99,GY-122,GY-34,5);jrect(c,x+d*126-7,GY-116,14,58,'196,172,128',.95,.85,1);c.fillStyle=IKW(.9);c.font=XF;c.textAlign='center';c.textBaseline='middle';[...(d<0?'人生如戲':'戲如人生')].forEach((ch,i)=>c.fillText(ch,x+d*126,GY-108+i*13.5))}
+ jrect(c,x-126,GY-140,252,7,jvW,.95,.85,1);
+ jrect(c,x-75,GY-198,150,50,jcW,.55,.85,1);iplaque(c,x,GY-196,80,24,nm,17);iseal(c,x+48,GY-192,9);jvPost(c,x-75,GY-198,GY-150,4);jvPost(c,x+75,GY-198,GY-150,4);
+ jrect(c,x-82,GY-210,164,6,jvW,.95,.85,1);jvTile(c,x,GY-210,206,26);
+ c.fillStyle=jcK(.85);c.beginPath();c.ellipse(x,GY-240,3,6,0,0,TAU);c.fill();
+ jvTile(c,x,GY-143,268,22);
+ glow(c,x,GY-70,150,'255,150,70',.14);
+ for(const d of[-1,1]){xlan(c,x+d*150,GY-120,9);xlan(c,x+d*70,GY-96,6)}
+ c.restore();const fx=p=>x+(p-x)*s,fy=p=>GY+(p-GY)*s;
+ for(const d of[-1,1]){L.push([xm(fx(x+d*150)),fy(GY-120),30*s,d]);L.push([xm(fx(x+d*70)),fy(GY-96),20*s,d+2])}
+ S.push([xm(x),fy(GY-36),s])}
+/* 中景夜市民房：暗色瓦屋（窗燈與暖光仍由原程式畫上） */
+function jnight(c,x,w,h,by,rh){c.save();c.globalAlpha=.6;jrect(c,x-w/2,by-h,w,h,'70,48,52',.6,.8,.8);jvTile(c,x,by-h,w+14,rh);c.restore()}
+
 function ihall(c,x){c.fillStyle=IKW(.16);c.beginPath();c.ellipse(x,GY-2,108,5,0,0,TAU);c.fill();ibody(c,x,192,GY-86,GY,.5);ipillar(c,x-92,GY-84,GY,8,.82);ipillar(c,x+92,GY-84,GY,8,.82);iroof(c,x,GY-82,214,36,.62);glow(c,x,GY-26,70,'255,170,90',.16);c.fillStyle='rgba(236,186,112,.28)';c.fillRect(x-30,GY-40,60,40);c.strokeStyle=IKW(.6);c.lineWidth=1.3;c.strokeRect(x-30,GY-40,60,40);c.beginPath();c.moveTo(x,GY-40);c.lineTo(x,GY);c.stroke();iplaque(c,x,GY-70,64,24,'鏢局',18);iseal(c,x+36,GY-72,8);flag(c,x-84,GY-86,.6,IKW(.45));flag(c,x+84,GY-86,.6,IKR(.45));blot(c,x-104,GY-3,5,.3,2);blot(c,x+106,GY-2,4,.3,1)}
 function igate(c,x){c.fillStyle=IKW(.14);c.beginPath();c.ellipse(x,GY-2,124,5,0,0,TAU);c.fill();glow(c,x,GY-98,90,'255,190,110',.2);c.fillStyle='rgba(236,186,112,.18)';c.fillRect(x-70,GY-106,140,106);ipillar(c,x-91,GY-120,GY,11,.85);ipillar(c,x+91,GY-120,GY,11,.85);iwash(c,[[x-112,GY-126],[x+112,GY-126],[x+112,GY-116],[x-112,GY-116]],.7,'24,22,20');iroof(c,x,GY-124,250,34,.62);ilantern(c,x-104,GY-80);ilantern(c,x+104,GY-80);blot(c,x-120,GY-2,4,.3,1);blot(c,x+122,GY-3,4,.3,1)}
 function iinn(c,x){const FT="bold 18px KaiTi,STKaiti,'Noto Serif TC',serif";c.fillStyle=IKW(.16);c.beginPath();c.ellipse(x,GY-2,124,6,0,0,TAU);c.fill();ibody(c,x,168,GY-132,GY-68,.46);for(const q of[-48,0,48])ilit(c,x+q-13,GY-122,26,26);c.strokeStyle=IKW(.6);c.lineWidth=2.2;c.beginPath();c.moveTo(x-96,GY-68);c.lineTo(x+96,GY-68);c.moveTo(x-94,GY-90);c.lineTo(x+94,GY-90);c.stroke();c.lineWidth=1.4;c.beginPath();for(let k=-5;k<=5;k++){c.moveTo(x+k*18,GY-90);c.lineTo(x+k*18,GY-68)}c.stroke();iroof(c,x,GY-128,236,38,.66);ibody(c,x,188,GY-63,GY,.58);c.fillStyle='rgba(236,186,112,.3)';c.fillRect(x-44,GY-54,88,54);glow(c,x,GY-28,96,'255,160,80',.2);c.strokeStyle=IKW(.55);c.lineWidth=2.4;for(const q of[-40,-14,14,40]){c.beginPath();c.moveTo(x+q,GY-58);c.quadraticCurveTo(x+q+3,GY-40,x+q-1,GY-30);c.stroke()}c.fillStyle=IKW(.78);c.fillRect(x-46,GY-60,92,12);for(let k=0;k<8;k++){c.beginPath();c.moveTo(x-44+k*11,GY-48);c.lineTo(x-33+k*11,GY-48);c.lineTo(x-38.5+k*11,GY-40);c.closePath();c.fill()}c.fillStyle=IKP(.35);c.fillRect(x-44,GY-49,88,1.4);for(const q of[-96,-48,48,96])ipillar(c,x+q,GY-63,GY,6,.85);for(const q of[-60,60])ilantern(c,x+q,GY-44);const px=x-114;stroke(c,px,GY-66,px,GY-152,3,IKW(.65),px,GY-110);c.fillStyle=IKP(.85);c.fillRect(px-13,GY-146,26,64);c.strokeStyle=IKW(.7);c.lineWidth=1.4;c.strokeRect(px-13,GY-146,26,64);c.fillStyle=IKW(.92);c.font=FT;c.textAlign='center';c.textBaseline='middle';c.fillText('客',px,GY-125);c.fillText('棧',px,GY-101);iseal(c,px-4.5,GY-142,9);const qx=x+114;stroke(c,qx,GY-66,qx,GY-158,3,IKW(.65),qx,GY-110);stroke(c,qx,GY-156,qx+32,GY-156,2,IKW(.65),qx+16,GY-156);c.fillStyle=IKP(.85);c.beginPath();c.moveTo(qx+4,GY-154);c.lineTo(qx+30,GY-154);c.lineTo(qx+26,GY-134);c.lineTo(qx+30,GY-114);c.lineTo(qx+4,GY-114);c.closePath();c.fill();c.strokeStyle=IKW(.6);c.lineWidth=1.2;c.stroke();c.fillStyle=IKR(.9);c.font="bold 24px KaiTi,STKaiti,'Noto Serif TC',serif";c.fillText('酒',qx+17,GY-134);blot(c,x-112,GY-2,5,.3,2);blot(c,x+114,GY-3,4,.3,1)}
@@ -273,10 +456,10 @@ g.restore()}
 
 /* ---------- 第二關優化：城牆遠塔、屋脊炊煙、鏢旗飄動、燈串、拴馬、茶桌、鏢車、貨箱、行人、鋪石大街 ---------- */
 function jFar(c){c.fillStyle=IKW(.13);c.fillRect(0,GY-46,TW,46);for(let x=0;x<TW;x+=18)c.fillRect(x,GY-54,11,9);
- for(const x of[220,980]){c.save();c.translate(x,GY);c.scale(.5,.5);c.translate(-x,-GY);window.__nf=1;tower(c,x,.5);window.__nf=0;c.restore();{const fx=x+8,fy=GY-108;c.fillStyle='rgba(179,38,30,.5)';c.beginPath();c.moveTo(fx,fy-25);c.quadraticCurveTo(fx+8,fy-22,fx+15,fy-26);c.lineTo(fx+14,fy-15);c.quadraticCurveTo(fx+7,fy-18,fx,fy-14);c.fill()}}
+ for(const x of[220,980]){c.save();c.translate(x,GY);c.scale(.5,.5);c.translate(-x,-GY);c.globalAlpha=.6;jtower(c,x);c.restore();{const fx=x+8,fy=GY-108;c.fillStyle='rgba(179,38,30,.5)';c.beginPath();c.moveTo(fx,fy-25);c.quadraticCurveTo(fx+8,fy-22,fx+15,fy-26);c.lineTo(fx+14,fy-15);c.quadraticCurveTo(fx+7,fy-18,fx,fy-14);c.fill()}}
  mist(c,GY-34,70,.5);c.strokeStyle=ik(.5);c.lineWidth=1.4;c.lineCap='round';
  for(const[fx,fy]of[[430,70],[1130,92]])regFlock(c,fx,fy,5,.5);}
-function jMid(c){let x=30,i=0;while(x<TW-30){const w=R(52,84),y0=GY-R(34,56);ibody(c,x,w*.75,y0,GY,.2);iroof(c,x,y0+2,w,R(16,24),.28);
+function jMid(c){let x=30,i=0;while(x<TW-30){const w=R(52,84),y0=GY-R(34,56);jmidh(c,x,w,y0,R(16,24));
  if(i++%3==1){let px=x+10,py=y0-20;for(let k=0;k<4;k++){const qx=px+R(-3,7),qy=py-R(8,12);stroke(c,px,py,qx,qy,2.6-k*.5,IKW(.12-k*.02));px=qx;py=qy}}x+=w+R(10,40)}
  mist(c,GY-20,60,.4)}
 const JPAL=['196,72,58','70,118,164','214,164,62','96,144,92','150,98,164','212,128,150','72,152,150','188,110,60'];
@@ -316,7 +499,7 @@ function jGround(){const gl=gnd({k:'stone',c2:'58,44,36'}),c=gl.getContext('2d')
  c.strokeStyle='rgba(30,22,16,.22)';c.lineWidth=2;for(const y of[GY+58,GY+64]){c.beginPath();for(let x=0;x<=720;x+=20){const yy=y+Math.sin(x/720*TAU*2)*1.2;x?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke()}
  return gl}
 /* ---------- 第三關優化：遠村燈火、松影、酒旗飄動、燈串、杏花、酒桶、醉客、潑酒木板地 ---------- */
-function zqFar(c){let x=40;while(x<TW){const w=R(50,80),y0=GY-R(38,60);ibody(c,x,w*.75,y0,GY,.2);iroof(c,x,y0+2,w,R(16,22),.28);
+function zqFar(c){let x=40;while(x<TW){const w=R(50,80),y0=GY-R(38,60);jmidh(c,x,w,y0,R(16,22));
  if(Math.random()<.75){c.fillStyle='rgba(255,196,110,.65)';c.fillRect(x-4,y0+10,8,11);glow(c,x,y0+15,w*.6,'255,170,90',.14)}x+=w+R(24,70)}
  mist(c,GY-30,70,.5);c.strokeStyle=ik(.45);c.lineWidth=1.4;c.lineCap='round';
  for(const[fx,fy]of[[560,66],[1200,88]])regFlock(c,fx,fy,5,.5);}
@@ -548,7 +731,7 @@ const SCB=[
  c:L4(c=>{rdg(c,sm(320,26,2,3,8),290,.5,'130,92,50');oasis(c,1000);ruin(c,300);ruin(c,1330);rib(c,640);for(let i=0;i<5;i++)dead(c,R(0,TW),R(250,300),4,.4);mist(c,GY-24,60,.4)}),
  d:L4(c=>{for(let i=0;i<4;i++)dead(c,R(0,TW),R(260,330),7,.6);for(let i=0;i<7;i++)blot(c,R(0,TW),GY-4,R(14,28),.45,0);shard(c,180,1);shard(c,540,.8);shard(c,900,1.1);shard(c,1240,.9);rib(c,820);mist(c,GY-20,50,.35)}),
  gl:gnd({c:'150,120,76',c2:'180,150,98'}),sun:{x:540,y:100,r:56,c:'255,190,90',a:.38},sky:['rgba(255,200,110,.14)','rgba(0,0,0,0)'],leaf:0}},
-/*14 醉月客棧*/()=>({a:L4(c=>{rdg(c,sm(250,60,2,2,5),180,.24);glow(c,620,100,150,'255,235,180',.26);zqFar(c)}),b:L4(c=>{rdg(c,sp(300,50,3,3,6),240,.4);zqMid(c)}),c:L4(c=>{for(const x0 of[340,1030])wr(x0,x=>iinn(c,x));
+/*14 醉月客棧*/()=>({a:L4(c=>{rdg(c,sm(250,60,2,2,5),180,.24);glow(c,620,100,150,'255,235,180',.26);zqFar(c)}),b:L4(c=>{rdg(c,sp(300,50,3,3,6),240,.4);zqMid(c)}),c:L4(c=>{for(const x0 of[340,1030])wr(x0,x=>jinn(c,x));
  /* 拴馬樁與橫木 */
  for(const x0 of[640,1290])wr(x0,x=>{for(const q of[-34,34])stroke(c,x+q,GY,x+q,GY-34,4,IKW(.6));stroke(c,x-40,GY-26,x+40,GY-26,3.4,IKW(.6));stroke(c,x-40,GY-14,x+40,GY-14,2.4,IKW(.45));blot(c,x+54,GY-3,4,.3,1)});
  /* 酒罈堆 */
@@ -579,29 +762,21 @@ const SCB=[
   reeds(c,16,50,100,.5);mist(c,GY-26,60,.35)}),
  gl:(()=>{const G=gnd({k:'water',c2:'44,52,54'}),c=G.getContext('2d');for(let i=0;i<52;i++){c.strokeStyle=`rgba(255,${R(190,215)|0},${R(120,150)|0},${R(.16,.38)})`;c.lineWidth=R(1,2.2);const x=R(0,690),y=R(GY+8,H-6);c.beginPath();c.moveTo(x,y);c.lineTo(x+R(10,46),y+R(-1,1));c.stroke()}for(let i=0;i<16;i++){c.strokeStyle='rgba(30,40,44,.2)';c.lineWidth=1;c.beginPath();c.ellipse(R(20,700),R(GY+12,H-10),R(14,30),R(2,4),0,0,TAU);c.stroke()}return G})(),
  sun:{x:560,y:104,r:46,c:'226,128,72',a:.42},sky:['rgba(240,150,100,0)','rgba(240,150,100,.2)'],leaf:0}},
-/*16 戲樓夜幕*/()=>{const Lc=[],Ld=[],S=[];const sc={a:L4(c=>{rdg(c,sp(250,70,1,2,5),180,.26,'60,34,40');pagoda(c,820,70,5,.2);for(let i=0;i<34;i++)glow(c,R(0,TW),R(236,296),9,'255,170,90',.45)}),
+/*16 戲樓夜幕*/()=>{const Lc=[],Ld=[],S=[];const sc={a:L4(c=>{rdg(c,sp(250,70,1,2,5),180,.26,'60,34,40');c.save();c.globalAlpha=.4;jpagoda(c,820,70,5);c.restore();for(let i=0;i<34;i++)glow(c,R(0,TW),R(236,296),9,'255,170,90',.45)}),
 b:L4(c=>{rdg(c,sp(300,55,3,3,6),240,.42,'50,28,34');const xs=[70,200,340,480,630,780,920,1070,1220,1360],bs=xs.map(x=>[x,R(64,100),R(46,84),GY-R(4,16),R(18,26)]);
-for(const[x0,w,h,by,rh]of bs)wr(x0,x=>{iwash(c,[[x-w/2,by-h],[x+w/2,by-h],[x+w/2,by],[x-w/2,by]],.36,'46,30,34');iroof(c,x,by-h+2,w+14,rh,.44);for(const q of[-.25,.25]){c.fillStyle='rgba(255,196,110,.7)';c.fillRect(x+q*w-4,by-h*.55,8,11)}glow(c,x,by-h*.45,w*.7,'255,160,80',.16)});
+for(const[x0,w,h,by,rh]of bs)wr(x0,x=>{jnight(c,x,w,h,by,rh);for(const q of[-.25,.25]){c.fillStyle='rgba(255,196,110,.7)';c.fillRect(x+q*w-4,by-h*.55,8,11)}glow(c,x,by-h*.45,w*.7,'255,160,80',.16)});
 for(let i=0;i<xs.length;i++){const a=xs[i],b=i<xs.length-1?xs[i+1]:xs[0]+TW,y=GY-58;for(const o of[0,-TW]){const A=a+o,B=b+o;c.strokeStyle=IKW(.3);c.lineWidth=1;c.beginPath();c.moveTo(A,y);c.quadraticCurveTo((A+B)/2,y+30,B,y);c.stroke();for(let k=1;k<5;k++){const t=k/5,u=1-t,lx=u*u*A+2*u*t*(A+B)/2+t*t*B,ly=u*u*y+2*u*t*(y+30)+t*t*y;c.fillStyle=XR(.65);c.beginPath();c.ellipse(lx,ly+5,3,4,0,0,TAU);c.fill()}}}
 mist(c,GY-30,60,.45)}),
-c:L4(c=>{for(const[x0,s,nm]of[[420,1,'梨園'],[1100,.9,'戲樓']])wr(x0,x=>xlStage(c,x,s,nm,Lc,S));[[650,0],[890,1],[1370,2],[180,3],[1250,4]].forEach(([x0,v])=>wr(x0,x=>xtab(c,x,v)));for(const x0 of[770,60])wr(x0,x=>xban(c,x));[330,372,470,512,590,610,960,1000,1050,1150,1190,1260,1320,230,110].forEach((x0,i)=>lw(c,x0,(cc,xx)=>xwatch(cc,xx,i+1),i%4==0?'w':'b',R(14,34)));mist(c,GY-20,50,.3)}),
+c:L4(c=>{for(const[x0,s,nm]of[[420,1,'梨園'],[1100,.9,'戲樓']])wr(x0,x=>jstage(c,x,s,nm,Lc,S));[[650,0],[890,1],[1370,2],[180,3],[1250,4]].forEach(([x0,v])=>wr(x0,x=>xtab(c,x,v)));for(const x0 of[770,60])wr(x0,x=>xban(c,x));[330,372,470,512,590,610,960,1000,1050,1150,1190,1260,1320,230,110].forEach((x0,i)=>lw(c,x0,(cc,xx)=>xwatch(cc,xx,i+1),i%4==0?'w':'b',R(14,34)));mist(c,GY-20,50,.3)}),
 d:L4(c=>{for(const x0 of[100,520,940,1300])wr(x0,x=>{stroke(c,x,GY,x,GY-140,3.4,IKW(.7));stroke(c,x-2,GY-134,x+34,GY-134,2.6,IKW(.7),x+16,GY-139);stroke(c,x,GY-100,x-26,GY-100,2,IKW(.6));xlan(c,x+28,GY-112,10);xlan(c,x-24,GY-82,7);Ld.push([xm(x+28),GY-112,34,x*.01],[xm(x-24),GY-82,24,x*.02])});
 const px=[100,520,940,1300,1540];for(let i=0;i<4;i++)for(const o of[0,-TW]){const A=px[i]+34+o,B=px[i+1]-2+o,y=GY-134;c.strokeStyle=IKW(.35);c.lineWidth=1.2;c.beginPath();c.moveTo(A,y);c.quadraticCurveTo((A+B)/2,y+46,B,y);c.stroke();for(let k=1;k<7;k++){const t=k/7,u=1-t,lx=u*u*A+2*u*t*(A+B)/2+t*t*B,ly=u*u*y+2*u*t*(y+46)+t*t*y;c.fillStyle=XR(.8);c.beginPath();c.ellipse(lx,ly+7,4,5.5,0,0,TAU);c.fill();glow(c,lx,ly+7,13,'255,150,80',.28)}}
 wr(300,x=>xdrum(c,x));wr(730,x=>xrack(c,x));mist(c,GY-20,40,.25)}),
 gl:(()=>{const G=gnd({k:'stone',c2:'62,36,30',nt:1}),c=G.getContext('2d');c.strokeStyle=IKP(.14);c.lineWidth=1;for(const[y,o]of[[GY+12,0],[GY+36,40],[GY+60,0]]){c.beginPath();for(let x=o;x<720;x+=80){c.moveTo(x,y);c.lineTo(x,y+22)}c.stroke()}for(let i=0;i<34;i++){c.save();c.translate(R(4,716),R(GY+6,H-6));c.rotate(R(0,TAU));c.fillStyle=Math.random()<.7?XR(.6):XG(.6);c.fillRect(-3,-1.5,6,3);c.restore()}return G})(),
 sky:['rgba(58,34,54,.3)','rgba(240,150,100,.1)'],sun:{x:620,y:84,r:28,c:'255,226,170',a:.5},leaf:0,ng:1};
 sc.xl={cL:xu(Lc),dL:xu(Ld),S:xu(S)};return sc},
-/*17 長街鏢局*/()=>({a:L4(c=>{rdg(c,sm(250,55,2,2,5),180,.22);glow(c,610,110,170,'255,205,150',.34);jFar(c)}),b:L4(c=>{rdg(c,sp(300,45,3,3,6),240,.38);pagoda(c,880,70,4,.24);jMid(c)}),c:L4(c=>{for(const x0 of[330,1090])wr(x0,x=>ihall(c,x));wr(720,x=>igate(c,x));
+/*17 長街鏢局*/()=>({a:L4(c=>{rdg(c,sm(250,55,2,2,5),180,.22);glow(c,610,110,170,'255,205,150',.34);jFar(c)}),b:L4(c=>{rdg(c,sp(300,45,3,3,6),240,.38);c.save();c.globalAlpha=.45;jpagoda(c,880,70,4);c.restore();jMid(c)}),c:L4(c=>{for(const x0 of[330,1090])wr(x0,x=>jhall(c,x));wr(720,x=>jgate(c,x));
  /* 沿街攤棚：紅白布棚、木櫃、貨筐；其中兩攤冒蒸氣 */
- const stall=(x,col,steam)=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-1,50,4,0,0,TAU);c.fill();
-  ipillar(c,x-36,GY-64,GY,4,.8);ipillar(c,x+36,GY-64,GY,4,.8);
-  iwash(c,[[x-48,GY-64],[x+48,GY-64],[x+40,GY-50],[x-40,GY-50]],.7,col);
-  c.strokeStyle=IKP(.55);c.lineWidth=2;c.beginPath();for(let k=-3;k<=3;k++){c.moveTo(x+k*13,GY-63);c.lineTo(x+k*11,GY-51)}c.stroke();
-  c.fillStyle=IKW(.45);c.beginPath();for(let k=-4;k<=4;k++){c.moveTo(x+k*10-5,GY-50);c.lineTo(x+k*10+5,GY-50);c.lineTo(x+k*10,GY-44)}c.fill();
-  iwash(c,[[x-32,GY-20],[x+32,GY-20],[x+32,GY],[x-32,GY]],.62,'40,30,24');
-  c.fillStyle=IKP(.3);c.fillRect(x-32,GY-21,64,2);
-  for(let k=0;k<3;k++)blot(c,x-18+k*18,GY-26,6,.5,0);
-  if(steam)for(let k=0;k<3;k++){let px=x-18+k*18,py=GY-34;for(let j=0;j<3;j++){const nx=px+R(-3,3),ny=py-R(8,12);stroke(c,px,py,nx,ny,2.4-j*.5,IKW(.14-j*.03));px=nx;py=ny}}};
+ const stall=(x,col,steam)=>jstall(c,x,col,steam);
  wr(560,x=>stall(x,'164,46,36',1));wr(935,x=>stall(x,'60,70,84',0));wr(1405,x=>stall(x,'164,46,36',1));
  /* 屋簷下的幌子 */
  for(const x0 of[470,1200])wr(x0,x=>{stroke(c,x,GY,x,GY-100,2.4,IKW(.55));c.fillStyle=IKP(.9);c.fillRect(x+2,GY-98,15,40);c.strokeStyle=IKW(.6);c.lineWidth=1.2;c.strokeRect(x+2,GY-98,15,40);c.fillStyle=IKR(.85);c.font="bold 17px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';c.fillText(x0===470?'當':'茶',x+9.5,GY-78)});jExtra(c)}),d:L4(c=>{for(const x0 of[150,600,950,1300]){wr(x0,x=>{stroke(c,x,GY,x,GY-124,3,ik(.62));stroke(c,x,GY-120,x+22,GY-120,2.2,ik(.6));for(let k=0;k<2;k++){const y=GY-104+k*30;c.fillStyle=IKR(.5);c.beginPath();c.ellipse(x+22,y,9,11,0,0,TAU);c.fill();c.strokeStyle=ik(.7);c.lineWidth=1.2;c.stroke();c.fillStyle=IKW(.55);c.fillRect(x+17,y-12,10,2.4);c.fillRect(x+17,y+10,10,2.4);glow(c,x+22,y,26,'255,150,90',.16)}})}for(const x0 of[260,820,1200]){wr(x0,x=>{c.fillStyle=ik(.62,'44,40,36');c.fillRect(x-22,GY-16,44,16);c.fillRect(x-12,GY-34,5,19);c.fillRect(x-6,GY-34,5,19);c.fillRect(x+2,GY-34,5,19);c.fillRect(x+8,GY-34,5,19);c.beginPath();c.ellipse(x,GY-40,15,12,0,0,TAU);c.fill();c.beginPath();c.arc(x+2,GY-58,12,0,TAU);c.fill();for(let i=0;i<7;i++){const a=Math.PI*(.9+i*.2);c.beginPath();c.arc(x+2+Math.cos(a)*13,GY-58+Math.sin(a)*13,4.2,0,TAU);c.fill()}c.fillStyle='rgba(239,231,210,.55)';c.beginPath();c.arc(x+6,GY-60,2,0,TAU);c.fill();c.fillRect(x+8,GY-54,6,2)})}for(const x0 of[470,1180]){wr(x0,x=>{c.fillStyle='rgba(170,36,28,.82)';c.beginPath();c.ellipse(x,GY-20,24,20,0,0,TAU);c.fill();c.strokeStyle=ik(.7);c.lineWidth=1.6;c.stroke();c.strokeStyle='rgba(224,180,74,.85)';c.lineWidth=2;c.beginPath();c.ellipse(x,GY-20,19,15,0,0,TAU);c.stroke();c.fillStyle='rgba(224,180,74,.85)';for(let k=0;k<8;k++){const a=k/8*TAU;c.beginPath();c.arc(x+Math.cos(a)*22,GY-20+Math.sin(a)*18,1.5,0,TAU);c.fill()}})}jFront(c);mist(c,GY-20,50,.3)}),gl:jGround(),sky:['#f3d8ae','#f8ecd3'],sun:{x:610,y:100,r:42,c:'255,176,100',a:.4},leaf:0})];
@@ -668,13 +843,13 @@ for(let n=0;n<26;n++){const x=R(0,TW);for(let q=0;q<5;q++)stroke(c,x+q*2.5,GY+3,
 
 /* ---------- 第一關優化：雙層遠山＋遠塔歸鳥、村落炊煙、燈串彩旗、桃花、告示榜、鋪石路面、人群變化、擂台旗燈飄動 ---------- */
 function ringFar(){return mkLayer(TW,H,c=>{mount(c,215,64,.26,1,2,5);mount(c,248,38,.32,3,3,6);
- for(const x of[300,1010]){c.save();c.translate(x,GY);c.scale(.5,.5);c.translate(-x,-GY);pagoda(c,x,40,5,.5);c.restore()}
+ for(const x of[300,1010]){c.save();c.translate(x,GY);c.scale(.5,.5);c.translate(-x,-GY);c.globalAlpha=.6;jpagoda(c,x,56,5);c.restore()}
  mist(c,GY-40,90,.55);for(let i=0;i<7;i++)blot(c,R(100,TW-100),R(40,160),R(40,80),.035,0);
  c.strokeStyle=ik(.5);c.lineWidth=1.4;c.lineCap='round';
  for(const[fx,fy]of[[220,84],[790,64],[1180,96]])regFlock(c,fx,fy,5,.5);})}
 function ringMid(){return mkLayer(TW,H,c=>{mount(c,290,55,.5,2.1,3,7);let nx=20;
  for(let x=20;x<TW-20;x+=6){if(x<nx)continue;const y=wavy(x,290,55,2.1,3,7);nx=x+R(36,80);if(y<150)continue;
-  if(Math.random()<.22){c.save();c.translate(x,y);c.scale(1.5,1.5);hut(c,0,2,.5);c.restore();let px=x+4,py=y-18;for(let k=0;k<4;k++){const qx=px+R(-3,6),qy=py-R(8,12);stroke(c,px,py,qx,qy,2.4-k*.4,IKW(.13-k*.025));px=qx;py=qy}}
+  if(Math.random()<.22){c.save();c.translate(x,y);c.scale(1.5,1.5);jhut(c,0,2);c.restore();let px=x+4,py=y-18;for(let k=0;k<4;k++){const qx=px+R(-3,6),qy=py-R(8,12);stroke(c,px,py,qx,qy,2.4-k*.4,IKW(.13-k*.025));px=qx;py=qy}}
   else tiny(c,x,y+3,Math.random()<.7?'pine':'bam',.5)}})}
 function ribbon(c,x0,y0,x1,y1,n,sag){const cx=(x0+x1)/2,cy=(y0+y1)/2+sag*2;c.strokeStyle=IKW(.55);c.lineWidth=1.3;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(cx,cy,x1,y1);c.stroke();
  for(let k=1;k<n;k++){const t=k/n,u=1-t,x=u*u*x0+2*u*t*cx+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y1;
@@ -686,11 +861,8 @@ function blossom(c,x,h){wr(x,x=>{const tk=IKW(.62),bx=x,by=GY-h*.55;stroke(c,x,G
 function grove(c,x,h){wr(x,x=>{for(let i=0;i<6;i++){const xx=x+i*9+R(-2,2),hh=h*R(.75,1.1),tx=xx+R(-6,6);stroke(c,xx,GY,tx,GY-hh,2.6,IKW(.5),xx+R(-3,3),GY-hh*.5);
   for(let k=1;k<4;k++){const yy=GY-hh*k/4;stroke(c,xx-3,yy,xx+3,yy,1.2,IKP(.4))}
   for(let k=0;k<3;k++)stroke(c,tx,GY-hh+k*8,tx+(k%2?1:-1)*R(14,28),GY-hh+k*8+R(6,14),1.5,ik(.5,'30,60,36'))}})}
-function rboard(c,x){wr(x,x=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-1,34,3,0,0,TAU);c.fill();ipillar(c,x-26,GY-92,GY,5,.75);ipillar(c,x+26,GY-92,GY,5,.75);iroof(c,x,GY-90,70,10,.6);
- c.fillStyle=IKP(.88);c.fillRect(x-24,GY-82,48,56);c.strokeStyle=IKW(.7);c.lineWidth=1.3;c.strokeRect(x-24,GY-82,48,56);
- c.fillStyle=IKR(.9);c.font="bold 13px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';[...'比武告示'].forEach((ch,i)=>c.fillText(ch,x-9,GY-74+i*13));
- for(let k=0;k<3;k++)stroke(c,x+9+k*5,GY-76,x+9+k*5+R(-1,1),GY-76+R(30,44),1.2,IKW(.55));iseal(c,x+6,GY-38,9)})}
-function ringExtra(c){blossom(c,190,150);blossom(c,1410,130);grove(c,40,110);grove(c,1100,90);rboard(c,640);
+function rboard(c,x){wr(x,x=>jboard(c,x))}
+function ringExtra(c){blossom(c,190,150);blossom(c,1410,130);grove(c,40,110);grove(c,1100,90);rboard(c,610);
  ribbon(c,758,GY-64,972,GY-64,9,22);ribbon(c,1052,GY-62,1232,GY-62,7,18);ribbon(c,410,GY-122,470,GY-124,4,8)}
 function ringGround(){const gl=gnd({k:'stone',c:'24,20,16',c2:'74,58,40'}),c=gl.getContext('2d');
  [[GY+8,20],[GY+30,17],[GY+49,13]].forEach(([y0,hh],ri)=>{const n=[9,11,14][ri],sw=720/n;for(let j=0;j<n;j++){const x0=j*sw+(ri%2?sw/2:0),fl=`rgba(${R(110,140)|0},${R(88,112)|0},${R(60,84)|0},${R(.1,.22)})`;
@@ -698,26 +870,49 @@ function ringGround(){const gl=gnd({k:'stone',c:'24,20,16',c2:'74,58,40'}),c=gl.
  for(let i=0;i<22;i++){c.fillStyle='rgba(92,120,70,.16)';c.beginPath();c.ellipse(R(8,712),GY+R(5,58),R(6,16),R(1.5,3),0,0,TAU);c.fill()}
  for(let i=0;i<18;i++){c.fillStyle='rgba(214,120,134,.55)';c.beginPath();c.ellipse(R(5,715),GY+R(6,58),R(1.6,2.6),1,R(0,3),0,TAU);c.fill()}
  return gl}
+/* ---------- v545 村口民居（庶民宅院）：土坯／夯土牆、露明木柱、小木格窗、素板門；茅草頂（k=0）或灰小青瓦硬山頂（k=1）。無斗拱、無彩畫、不上朱漆 ---------- */
+const jvC='186,160,118',jvW='122,86,54';
+function jvWall(c,x,y,w,h){jrect(c,x,y,w,h,jvC,.92,.85,1);c.strokeStyle=jcK(.2);c.lineWidth=.8;c.beginPath();for(let yy=y+8;yy<y+h;yy+=8){c.moveTo(x,yy);c.lineTo(x+w,yy)}c.stroke();c.fillStyle=jcK(.1);for(let i=0;i<5;i++)c.fillRect(x+6+i*(w/5),y+h*.55+(i%2)*6,w/9,5)}
+function jvPost(c,x,t,b,w){jrect(c,x-w/2,t,w,b-t,jvW,.92,.8,.9)}
+function jvWin(c,x,y,w,h){jrect(c,x,y,w,h,'236,204,136',.3,.85,1.1);c.strokeStyle=jcK(.7);c.lineWidth=.9;c.beginPath();c.moveTo(x+w/2,y);c.lineTo(x+w/2,y+h);c.moveTo(x,y+h/2);c.lineTo(x+w,y+h/2);c.stroke();jrect(c,x-2,y-2,w+4,h+4,null,0,.85,1.5)}
+function jvDoor(c,x,y,w,h){jrect(c,x-w/2,y,w,h,'132,96,62',.92,.85,1.1);c.strokeStyle=jcK(.55);c.lineWidth=.8;c.beginPath();for(let q=1;q<5;q++){c.moveTo(x-w/2+w*q/5,y);c.lineTo(x-w/2+w*q/5,y+h)}c.moveTo(x,y);c.lineTo(x,y+h);c.stroke();jrect(c,x-w/2-2,y-3,w+4,3,jvW,.95,.85,1);c.fillStyle=jcK(.7);for(const d of[-3,3]){c.beginPath();c.arc(x+d,y+h*.5,1.2,0,TAU);c.fill()}}
+function jvThatch(c,x,y,w,h){const t=y-h,L=x-w/2,Rr=x+w/2,tw=w*.4,P=[[L-10,y+4],[L-3,(y+t)/2+3],[x-tw,t+2],[x+tw,t+2],[Rr+3,(y+t)/2+3],[Rr+10,y+4]];
+ for(let q=Rr+5;q>=L-10;q-=5)P.push([q,y+4+((q/5|0)%2?2.2:.4)]);
+ c.save();jpoly(c,P,'180,152,94',.96,0);c.clip();c.strokeStyle=jcK(.38);c.lineWidth=.9;c.beginPath();const n=Math.round(w/3);for(let i=0;i<=n;i++){const u=i/n;c.moveTo(x-tw+2*tw*u,t+3);c.lineTo(L-8+(w+16)*u,y+5)}c.stroke();
+ c.strokeStyle=jcK(.3);c.lineWidth=1.3;for(const f of[.38,.68]){c.beginPath();c.moveTo(L-10,t+(y-t)*f);c.lineTo(Rr+10,t+(y-t)*f);c.stroke()}c.restore();
+ jpoly(c,P,null,0,.88,1.2);jrect(c,x-tw-3,t-4,tw*2+6,6,'150,122,72',.97,.85,1);c.strokeStyle=jcK(.55);c.lineWidth=.8;c.beginPath();for(let q=x-tw;q<x+tw;q+=6){c.moveTo(q,t-4);c.lineTo(q+3,t+2)}c.stroke();
+ for(const d of[-1,1]){const ex=x+d*(tw+3);jln(c,ex,t-3,ex+d*5,t-12,1.4,.8);jln(c,ex+d*5,t-3,ex,t-12,1.4,.8)}}
+function jvTile(c,x,y,w,h){const t=y-h,L=x-w/2,Rr=x+w/2,P=[[L-8,y],[L-2,t+3],[x-w*.42,t],[x+w*.42,t],[Rr+2,t+3],[Rr+8,y]];
+ c.save();jpoly(c,P,'88,94,94',.82,0);c.clip();c.strokeStyle=jcK(.5);c.lineWidth=.8;c.beginPath();for(let q=L-6;q<Rr+8;q+=4){c.moveTo(q,t+2);c.lineTo(q,y)}c.stroke();c.restore();
+ jpoly(c,P,null,0,.9,1.2);jrect(c,x-w*.42-2,t-4,w*.84+4,5,jcD,.95,.9,1);jrect(c,L-8,y,w+16,4,'150,142,126',.8,.85,1);
+ c.fillStyle=jcK(.7);for(let q=L-6;q<Rr+8;q+=4){c.beginPath();c.arc(q,y-1,1.1,0,TAU);c.fill()}}
+function jvhouse(c,x,k){const roof=k?jvTile:jvThatch;c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x+22,GY-2,112,4,0,0,TAU);c.fill();
+ {const wx=x+90;jrect(c,wx-26,GY-8,52,8,'150,142,126',.8,.85,1);jvWall(c,wx-22,GY-40,44,32);jvWin(c,wx-9,GY-32,18,14);jvPost(c,wx-22,GY-42,GY-8,4);jvPost(c,wx+22,GY-42,GY-8,4);roof(c,wx,GY-40,60,k?14:16)}
+ jrect(c,x-56,GY-8,112,8,'150,142,126',.8,.85,1);jvWall(c,x-50,GY-60,100,52);jvWin(c,x-42,GY-46,18,16);jvWin(c,x+24,GY-46,18,16);jvDoor(c,x,GY-52,24,44);
+ for(const q of[-50,-17,17,50])jvPost(c,x+q,GY-62,GY-8,5);jrect(c,x-54,GY-64,108,5,jvW,.95,.85,1);glow(c,x,GY-36,60,'255,170,90',.1);
+ roof(c,x,GY-62,122,k?24:30);jrect(c,x+23,GY-114,10,26,'150,126,92',.96,.85,1);jrect(c,x+21,GY-116,14,3,jvW,.95,.85,1)}
+/* v545 村口素面木牌坊：原木柱梁、無斗拱、無彩畫，素木匾額，三段小青瓦頂 */
+function jpaifangS(c,x){c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,114,5,0,0,TAU);c.fill();
+ for(const q of[-78,-26,26,78])jrect(c,x+q-8,GY-14,16,14,jcS,.72,.85,1);
+ for(const q of[-78,78])jvPost(c,x+q,GY-76,GY-12,7);for(const q of[-26,26])jvPost(c,x+q,GY-114,GY-12,7);
+ jrect(c,x-88,GY-76,176,8,jvW,.95,.85,1);jrect(c,x-80,GY-46,160,4,jvW,.9,.8,.9);
+ for(const d of[-1,1]){jvTile(c,x+d*52,GY-78,66,12);ilantern(c,x+d*52,GY-48)}
+ jrect(c,x-22.5,GY-106,45,30,'196,172,128',.96,.85,1);c.fillStyle=jcK(.9);c.font="bold 16px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';c.fillText('村口',x,GY-91);
+ jrect(c,x-30,GY-114,60,6,jvW,.95,.85,1);jvTile(c,x,GY-114,118,18)}
 /* ---------- 村口擂台（第一關）：水墨牌坊、茅屋、圍觀人群、關底擂台 ---------- */
 function ringScene(){
 const FT="bold 22px KaiTi,STKaiti,'Noto Serif TC',serif";
 return{a:ringFar(),b:ringMid(),
 c:L4(c=>{
  mist(c,GY-20,60,.35);/* 霧放在最底，才不會把樹幹、屋身蓋成半截 */
- /* 村口牌坊 */
- wr(330,x=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,110,5,0,0,TAU);c.fill();
-  ipillar(c,x-78,GY-128,GY,10,.82);ipillar(c,x+78,GY-128,GY,10,.82);
-  iwash(c,[[x-100,GY-134],[x+100,GY-134],[x+100,GY-124],[x-100,GY-124]],.55,'24,22,20');
-  iwash(c,[[x-84,GY-104],[x+84,GY-104],[x+84,GY-98],[x-84,GY-98]],.4,'24,22,20');
-  iroof(c,x,GY-132,216,30,.55);iplaque(c,x,GY-124,56,22,'村口',16);iseal(c,x+36,GY-122,8);
-  ilantern(c,x-70,GY-84);ilantern(c,x+70,GY-84)});
- /* 茅屋 */
- for(const x0 of[720,1010,1270])wr(x0,x=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,70,4,0,0,TAU);c.fill();
-  ibody(c,x,90,GY-52,GY,.4);ilit(c,x-14,GY-38,28,26);iroof(c,x,GY-50,116,26,.5);blot(c,x+54,GY-3,4,.3,1)});
+ /* 村口牌坊（界畫） */
+ wr(330,x=>jpaifangS(c,x));
+ /* 屋舍（界畫） */
+ for(const[x0,k]of[[720,0],[1010,1],[1270,0]])wr(x0,x=>jvhouse(c,x,k));
  for(const x of[110,560,1150])willow(c,x,R(140,180),6,.4,.7);
  for(const x of[470,900])sflag(c,x,130,.45,IKR(.45));
  /* 炊煙：三戶茅屋的煙囪，淡墨一縷往上飄散 */
- for(const x0 of[720,1010,1270])wr(x0+26,x=>{let px=x,py=GY-72;for(let k=0;k<5;k++){const nx=px+R(-4,10),ny=py-R(13,19);stroke(c,px,py,nx,ny,3.4-k*.5,IKW(.13-k*.02),px+R(-8,8),(py+ny)/2);px=nx;py=ny}});
+ for(const x0 of[720,1010,1270])wr(x0+28,x=>{let px=x,py=GY-118;for(let k=0;k<5;k++){const nx=px+R(-4,10),ny=py-R(13,19);stroke(c,px,py,nx,ny,3.4-k*.5,IKW(.13-k*.02),px+R(-8,8),(py+ny)/2);px=nx;py=ny}});
  /* 竹籬笆 */
  for(const x0 of[860,1140,420])wr(x0,x=>{for(let j=0;j<9;j++){const xx=x+j*9;stroke(c,xx,GY,xx+R(-1,1),GY-R(26,34),2.2,IKW(.42),xx,GY-16)}stroke(c,x-2,GY-10,x+74,GY-12,1.6,IKW(.4));stroke(c,x-2,GY-23,x+74,GY-24,1.6,IKW(.4))});
  /* 酒旗 */
@@ -725,7 +920,7 @@ c:L4(c=>{
  /* 水缸、柴垛、界碑 */
  wr(790,x=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-1,16,3,0,0,TAU);c.fill();iwash(c,[[x-12,GY-26],[x+12,GY-26],[x+15,GY-12],[x+10,GY],[x-10,GY],[x-15,GY-12]],.5);c.strokeStyle=IKP(.3);c.lineWidth=1;c.beginPath();c.ellipse(x,GY-26,12,3,0,0,TAU);c.stroke()});
  wr(1360,x=>{for(let r=0;r<3;r++)for(let k=0;k<4-r;k++){c.fillStyle=IKW(.5);c.beginPath();c.arc(x+k*9+r*4.5,GY-5-r*8,4.2,0,TAU);c.fill();c.strokeStyle=IKP(.35);c.lineWidth=.8;c.beginPath();c.arc(x+k*9+r*4.5,GY-5-r*8,2,0,TAU);c.stroke()}});
- wr(260,x=>{ibody(c,x,22,GY-56,GY,.45);iroof(c,x,GY-54,30,8,.45);iseal(c,x-4,GY-36,8)});
+ wr(486,x=>jstele(c,x));
  ringExtra(c);
 }),
 d:L4(c=>{
@@ -763,20 +958,20 @@ function drawRing(){if(!LEVELS[LV].rg)return;const ox=LEN-W-60,w=W+120;if(cam+W<
   c.lineCap='round';for(let L=0;L<3;L++){c.strokeStyle=IKW(.5-L*.14);c.lineWidth=7-L*2.4;c.beginPath();c.ellipse(cx,GY+32,222-L*3,24-L,0,.35,TAU-.2+L*.05);c.stroke()}
   blot(c,cx+210,GY+36,5,.5,0);iseal(c,cx-8,GY+24,16);
   /* 四角擂柱、紅黑繩、紅綢 */
-  for(const[px,ph]of[[X0,126],[X1,126]]){ipillar(c,px,GY-ph,GY+2,10,.62);iroof(c,px,GY-ph+2,34,12,.6);ilantern(c,px+(px<cx?16:-16),GY-ph+30)}
-  for(let k=0;k<3;k++){const y=GY-100+k*28;c.strokeStyle=k==1?IKR(.7):IKW(.6);c.lineWidth=2.2;c.beginPath();c.moveTo(X0,y);c.quadraticCurveTo(cx,y+9,X1,y);c.stroke()}
-  for(const px of[X0,X1]){c.fillStyle=IKR(.65);c.beginPath();c.moveTo(px,GY-76);c.quadraticCurveTo(px+(px<cx?16:-16),GY-60,px+(px<cx?8:-8),GY-34);c.lineTo(px+(px<cx?-2:2),GY-60);c.fill()}
+  for(const[px,ph]of[[X0,126],[X1,126]]){jpost(c,px,ph);ilantern(c,px+(px<cx?16:-16),GY-ph+30)}
+  for(let k=0;k<3;k++){const y=GY-100+k*28;c.strokeStyle=k==1?'rgba(168,132,84,.9)':'rgba(138,104,64,.85)';c.lineWidth=2.8;c.beginPath();c.moveTo(X0,y);c.quadraticCurveTo(cx,y+9,X1,y);c.stroke()}
+  for(const px of[X0,X1]){c.fillStyle='rgba(184,96,72,.5)';c.beginPath();c.moveTo(px,GY-76);c.quadraticCurveTo(px+(px<cx?16:-16),GY-60,px+(px<cx?8:-8),GY-34);c.lineTo(px+(px<cx?-2:2),GY-60);c.fill()}
   /* 中央掛幡：擂 */
   stroke(c,cx-40,GY-126,cx+40,GY-126,3,IKW(.7),cx,GY-122);
-  c.fillStyle=IKP(.86);c.fillRect(cx-30,GY-124,60,104);c.strokeStyle=IKW(.7);c.lineWidth=1.4;c.strokeRect(cx-30,GY-124,60,104);
-  c.strokeStyle=IKR(.5);c.lineWidth=2;c.strokeRect(cx-26,GY-120,52,96);
-  c.fillStyle=IKR(.9);c.font="bold 58px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';c.fillText('擂',cx,GY-84);
+  c.fillStyle='rgba(222,206,168,.92)';c.fillRect(cx-30,GY-124,60,104);c.strokeStyle=IKW(.6);c.lineWidth=1.2;c.strokeRect(cx-30,GY-124,60,104);
+  c.strokeStyle=IKW(.3);c.lineWidth=1;c.setLineDash([4,3]);c.strokeRect(cx-26,GY-120,52,96);c.setLineDash([]);
+  c.fillStyle=IKW(.9);c.font="bold 58px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';c.fillText('擂',cx,GY-84);
   c.fillStyle=IKW(.85);c.font="bold 16px KaiTi,STKaiti,'Noto Serif TC',serif";c.fillText('比武',cx,GY-40);iseal(c,cx+14,GY-32,9)}
  g.drawImage(RGC,ox,0)}
 /* 第一關擂台：旗幡飄動、燈籠火光閃爍 */
 {const _dr=drawRing;drawRing=function(){_dr();if(!LEVELS[LV].rg)return;const ox=LEN-W-60,w=W+120;if(cam+W<ox||cam>ox+w)return;
- for(const px of[ox+70,ox+w-70]){const sd=px<ox+w/2?1:-1,ty=GY-128,ph=px*.37;g.strokeStyle=IKW(.65);g.lineWidth=1.6;g.beginPath();g.moveTo(px,ty);g.lineTo(px,ty-34);g.stroke();
-  const wv=k=>Math.sin(T*5+k*.9+ph)*k*.7+k*.6;g.fillStyle=IKR(.8);g.beginPath();g.moveTo(px,ty-34);for(let k=1;k<=6;k++)g.lineTo(px+sd*k*5,ty-34+wv(k));for(let k=6;k>=0;k--)g.lineTo(px+sd*k*5,ty-21+wv(k));g.closePath();g.fill();
+ for(const px of[ox+70,ox+w-70]){const sd=px<ox+w/2?1:-1,ty=GY-148,ph=px*.37;g.strokeStyle=IKW(.65);g.lineWidth=1.6;g.beginPath();g.moveTo(px,ty);g.lineTo(px,ty-34);g.stroke();
+  const wv=k=>Math.sin(T*5+k*.9+ph)*k*.7+k*.6;g.fillStyle='rgba(176,84,62,.78)';g.beginPath();g.moveTo(px,ty-34);for(let k=1;k<=6;k++)g.lineTo(px+sd*k*5,ty-34+wv(k));for(let k=6;k>=0;k--)g.lineTo(px+sd*k*5,ty-21+wv(k));g.closePath();g.fill();
   const fl=.55+.25*Math.sin(T*7+ph)+.1*Math.sin(T*13+ph*2),lx=px+sd*16,ly=GY-96,q=g.createRadialGradient(lx,ly,0,lx,ly,34);q.addColorStop(0,`rgba(255,170,90,${fl*.35})`);q.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=q;g.fillRect(lx-34,ly-34,68,68)}}}
 /* v459 擂台觀眾：台後兩排村民，隨節奏歡呼揮臂、舉拳、舉小紅旗，髮髻、斗笠、頭巾各異 */
 {const _dr=drawRing;drawRing=function(){_dr();if(!LEVELS[LV].rg)return;const ox=LEN-W-60,w=W+120;if(cam+W<ox||cam>ox+w)return;
@@ -1497,7 +1692,7 @@ function gearP(r,N){g.beginPath();for(let i=0;i<N;i++){const a=i/N*TAU,h=TAU/N*.
 function shootGear(p){const c=p.combo,f=p.f,mk=(vy,dm,o)=>PJ.push(Object.assign({n:6,x:p.x+f*34,y:p.y-38,f,l:.9,sp:640,vy,dm,h:new Set()},o||{}));
  if(c===1)mk(0,11);else if(c===2){mk(-34,10);mk(34,10)}else mk(0,20,{pi:1,r:26,big:1,sp:520,l:1.1})}
 function summon(p){const f=p.f,u={x:cl(p.x+f*46,cam+14,lock?cam+W-14:LEN-14),y:GY,f,hp:46,mx:46,t:14,mt:14,st:0,tm:0,cd:.2,vx:0,fl:0,mv:0,ph:R(0,6),born:.5,dead:0};
- PU.push(u);while(PU.filter(q=>!q.dead).length>3)puEnd(PU.find(q=>!q.dead),0);
+ PU.push(u);while(PU.filter(q=>!q.dead&&q.k2!=='m').length>3)puEnd(PU.find(q=>!q.dead&&q.k2!=='m'),0);
  FX.push({k:'ci',x:u.x,y:GY+2,r:48,t:0,d:.8});dust(u.x,GY,10);ink(u.x,GY-20,10);
  for(let i=0;i<8;i++)PA.push({x:u.x+R(-14,14),y:GY-4,vx:R(-90,90),vy:R(-260,-120),l:R(.4,.8),m:.8,g:700,r:R(2,3.6),c:i%2?'#9a6a38':'#c99a2e'});
  bloom([{x:u.x,y:GY-24,r:40},{x:u.x,y:GY-44,r:28,dl:.05}],.7,'20,20,20',.3);txt('機關人！',u.x,GY-112,22,'#8a4416')}
@@ -2880,7 +3075,7 @@ function draw(){g.setTransform(K,0,0,K,0,0);if(BR.drunk>=LV&&S==='play'){g.trans
  for(let x=-(cam%720);x<W;x+=720)g.drawImage(SC.gl,x,0);g.translate(-cam,0);drawRing();drawStains();drawMist();
  for(const k of PK){const b=Math.sin(T*6+k.x)*2;if(k.k==='e'){pkGearD(k);continue}if(k.k==='c'){g.fillStyle='#c99a2e';g.strokeStyle='#1c1c1c';g.lineWidth=1.5;g.beginPath();g.arc(k.x,k.y+b,7,0,TAU);g.fill();g.stroke();g.fillStyle='#efe7d2';g.fillRect(k.x-2,k.y+b-2,4,4)}else{g.fillStyle='#b3261e';g.strokeStyle='#1c1c1c';g.lineWidth=1.5;g.beginPath();g.arc(k.x,k.y+b,7,0,TAU);g.fill();g.stroke();g.fillStyle='#efe7d2';g.fillRect(k.x-1.5,k.y+b-4,3,8);g.fillRect(k.x-4,k.y+b-1.5,8,3)}}
  drawCorpses();for(const e of E){const d=ED[e.k];if(e===boss&&!e.dead)bossFeetGlow(e,d.s*(e.sc||1));eDraw(e);if(e===boss&&e.hk)drawHK(e);if(e===boss&&e.gb)drawGB(e);if(e===boss&&e.rp)drawRP(e);if(e===boss&&e.fg)drawFG(e);if(e===boss&&e.vis==='drunk')drawDR(e);if(e===boss&&e.vis==='angler')drawAN(e);if(e===boss)drawBU(e);if(e!==boss&&e.hp<e.mx)bar(e.x-16,e.y-d.s*(e.sc||1)*92,32,4,e.hp/e.mx,'#b3261e');if(e.st===1)tx('!',e.x,e.y-d.s*(e.sc||1)*96-(e.k==='B'?10:0),22,'#b3261e')}
- for(const b of BB)b.cn?cnD(b):bombD(b.x,b.y,b.big?1.5:1.1,b.rot||0,b.fu);for(const v of VL)vialD(v.x,v.y,v.big?1.4:1,v.rot);for(const u of PU)if(!u.dead){puD(u);if(u.born<=0){bar(u.x-14,u.y-98-(u.k2==='t'?44:u.k2==='p'?22:0),28,3,u.hp/u.mx,'#b3261e');bar(u.x-14,u.y-90-(u.k2==='t'?44:u.k2==='p'?22:0),28,3,u.t/u.mt,'#c99a2e')}}if(P.inv<=0||Math.floor(T*14)%2)hero(P);drawTrail();
+ for(const b of BB)b.cn?cnD(b):bombD(b.x,b.y,b.big?1.5:1.1,b.rot||0,b.fu);for(const v of VL)vialD(v.x,v.y,v.big?1.4:1,v.rot);for(const u of PU)if(!u.dead){puD(u);if(u.born<=0){bar(u.x-14,u.y-98-(u.k2==='t'?44:u.k2==='p'?22:0),28,3,u.hp/u.mx,'#b3261e');u.k2!=='m'&&bar(u.x-14,u.y-90-(u.k2==='t'?44:u.k2==='p'?22:0),28,3,u.t/u.mt,'#c99a2e')}}if(P.inv<=0||Math.floor(T*14)%2)hero(P);drawTrail();
  for(const d of DT){g.save();g.translate(d.x,d.y);if(d.flat){
 if(!d.t){/* 地面衝擊波：墨色月牙刃＋拖尾＋墨滴，邊緣色依關主而異；判定不變 */
 const bn=LEVELS[LV]&&LEVELS[LV].boss?LEVELS[LV].boss.name:'',tc=bn==='鑄劍老匠'?'255,130,40':bn==='幽冥判官'||bn==='魔宮至尊'?'150,70,210':bn==='雷霆戰神'?'90,130,235':bn==='萬毒尊者'?'80,170,60':bn==='羅漢金身'||bn==='鐵佛尊者'?'220,170,50':'179,38,30',fl=.85+.15*Math.sin(T*24+d.x*.05);
@@ -2909,7 +3104,7 @@ g.scale(Math.sign(d.vx),1);g.fillStyle='rgba(28,28,28,.85)';g.beginPath();g.move
  if(S!=='menu'){tx('命',22,20,16,'#1c1c1c');bar(38,12,160,14,P.hp/P.mh,'#b3261e');tx('氣',22,42,16,'#1c1c1c');bar(38,35,160,8,P.mp/MPX(P),P.mp>=30?'#2f5f94':'#7a8fa8');drawEq();tx('銀 '+coin+'　分 '+score,W-110,20,16,'#1c1c1c');
   g.fillStyle='rgba(20,20,20,.5)';g.fillRect(W/2-100,H-16,200,3);g.fillStyle='#b3261e';g.beginPath();g.arc(W/2-100+200*cl(P.x/LEN,0,1),H-14.5,5,0,TAU);g.fill();tx(LEVELS[LV].tag,W/2+108,H-14,13,'#7a1c14');
   if(lvT>0&&S==='play'){const a=cl(lvT,0,1);tx('第'+CN[LV]+'關',W/2,100,44,'#b3261e',a);tx(LEVELS[LV].name,W/2,146,24,'#1c1c1c',a)}
-  if(boss&&!boss.dead){tx(LEVELS[LV].boss.name,W/2,26,18,'#7a1c14');bar(W/2-130,40,260,10,boss.hp/boss.mx,'#b3261e')}}
+  if(boss&&!boss.dead&&!boss.hide){tx(LEVELS[LV].boss.name,W/2,26,18,'#7a1c14');bar(W/2-130,40,260,10,boss.hp/boss.mx,'#b3261e')}}
  if(S!=='play'){g.fillStyle='rgba(239,231,210,.72)';g.fillRect(0,0,W,H);
   if(S==='shop')drawShop();else if(S==='menu'){tx('墨影劍客',W/2,130,72,'#1c1c1c');tx(window.__gksel?'隱藏關 ‧ 劍廬谷底　回山救師':window.__p3sel?'尋龍篇 ‧ 推理解謎':PART===1?'江湖行 ‧ 一人一劍殺出重圍':'入朝篇 ‧ 帳本見光',W/2,196,22,'#7a1c14');tx('點擊畫面或按 J 開始',W/2,260,24,'#1c1c1c',.6+.4*Math.sin(T*4));tx('最高分 '+best,W/2,310,16,'#1c1c1c');if(CHAPTERS[2]){tx(window.__gksel?'隱藏關　點此切換':'第'+(window.__p3sel?'三':PART===1?'一':'二')+'部　點此切換',W-86,296,14,'#7a1c14')}['墨影劍客','素弦','丹青','鐵山','機關師','火藥師','幽簫','藥師','長槍筆客','鞭客','雷法道人','紙傘女俠','硯墨書生','蓑笠釣叟','墨獸使','飛羽射手','鑄劍師','棋聖','書聖','傀儡師','鼓手','撐篙船夫','紙鳶師','舞龍師','喚魂師','鐵炮手','太極宗師','影刺客','盲劍客','易容千面','水袖舞姬','刀客','御劍仙','雙錘力士'].forEach((n,i)=>tx(CH===i?'◆'+n:n,W/24+(i%12)*(W/12),326+Math.floor(i/12)*16,14,['#b3261e','#2f7f6e','#34465c','#5b636b','#7a4fa0','#d4572a','#5a6a9a','#3f8f4a','#c0392b','#a8325e','#3d5fa8','#4a6a7a','#3d3d46','#3f7a78','#b8793a','#6b7f3a','#c2441e','#3a3a4a','#3b4a7a','#9a2f3a','#c99a2e','#2f6f8a','#c8553d','#d4352a','#3f9a78','#b5651d','#4a6a7a','#7a1c2a','#6a4a8a','#7a3a5a','#d6456b','#8a2a1e','#2a9bb0','#b8862b'][i],CH===i?1:.4));tx('←→ 或點名字選角　'+['近身三連斬 ‧ 劍氣 ‧ 閃避','撥弦遠攻 ‧ 絕招〈一曲肝腸斷〉原地坐下撫琴・全場連環音波 ‧ 滑翔','揮毫畫鳥竹山 ‧ 書「斬」字訣','烈焰重刀 ‧ 震地 ‧ 鐵肩衝撞 ‧ 皮厚','機關弩連射 ‧ 召喚機關人 ‧ 限時自爆','火藥炸彈 ‧ 連環爆 ‧ 閃避留地雷','簫聲穿透 ‧ 鎮魂曲震退眾敵 ‧ 身影飄忽','拋藥瓶化毒霧 ‧ 回春霧療傷 ‧ 被動緩慢回血','長槍巨筆突刺穿透 ‧ 旋風長槍筆陣震退四方 ‧ 攻擊距離長','長鞭貫穿一排 ‧ 鞭梢爆擊(鞭尖傷害×1.5) ‧ 第二鞭迴旋連身後也抽到 ‧ 第三鞭拉近並定身敵人 ‧ 纏鞭拽回並擊暈範圍內所有敵人','引雷符落雷範圍轟擊(先現預警圈) ‧ 天雷陣連環劈落四方','紙傘旋斬 ‧ 墨蝶雨 ‧ 傘面擋下暗器 ‧ 閃避化墨點','巨硯重擊 ‧ 末擊震地放墨浪 ‧ 潑墨噴墨浪 ‧ 靜立研墨回氣 ‧ 閃避穿身','竿抽三連 ‧ 第三式甩鉤拉近定身 ‧ 寒江獨釣冰封墨魚 ‧ 靜立回氣 ‧ 蓑衣減傷','墨狐墨雀雙寵自動撲咬 ‧ 輕擊並號令寵物出擊 ‧ 墨潤靈寵為寵物補血復甦 ‧ 墨雀自動追敵','連珠箭三式 ‧ 按住攻擊蓄力穿雲箭貫穿一排 ‧ 箭雨覆蓋前方 ‧ 空中蓄力緩降','重錘三連 ‧ 火星四濺 ‧ 神兵熔鑄震出烈焰衝擊波(裝備越多越痛) ‧ 皮粗肉厚','黑白落子遠攻 ‧ 棋子落地成陣 ‧ 連線圍殺全場(越多子越痛)','飛頁竹簡遠攻 ‧ 命中集字(每關換一句詩) ‧ 展卷重擊 ‧ 揮毫放出集字追殺(集滿五字詩成加倍)','牽絲連擊拉近敵人 ‧ 第三式絲網全場 ‧ 木偶登台助戰 ‧ 引爆傀儡連環爆','鼓點合拍加傷疊氣(正中鼓點「完美」×1.8並多疊一層) ‧ 氣滿6層後不合拍也能放震波 ‧ 第三式震地鼓 ‧ 合拍施放萬鼓齊鳴(傷害×1.3、保留大部分氣)','長篙點掃 ‧ 撐篙躍落水波 ‧ 揮篙撥回飛刀 ‧ 渡江破浪 ‧ 水關殘血落水即斃 ‧ 穩舟減傷','紙鳶斜掠 ‧ 第二式拉回敵人 ‧ 第三式迴旋鳶舞 ‧ 風起萬鳶俯衝落地 ‧ 空中按住跳躍乘風滑翔 ‧ 紙鳶擋暗器','龍首前撲 ‧ 第二式龍尾橫掃前後 ‧ 第三式盤龍繞身震暈 ‧ 金龍狂舞貫穿全場 ‧ 龍身護體擋暗器','魂火連射 ‧ 第三式召骷髏兵(最多四名) ‧ 喚出亡靈巨像並使全軍狂化 ‧ 亡靈消散時爆發','火炮轟擊(範圍爆炸) ‧ 第三發重炮 ‧ 萬炮齊發天降炮彈 ‧ 後座力強行動較慢','太極掌三式 ‧ 受傷自動反震四周敵人並回血 ‧ 第三式推掌回血 ‧ 太極護體(吸收所有傷害・加倍反震)','匕首快斬(背後加傷) ‧ 第三式影襲瞬移敵背 ‧ 閃避留殘影(到期自爆) ‧ 影分身自動追擊敵人(最多兩個，到期自爆) ‧ 速度快血量薄','聽風辨位(連身後的敵人也斬到) ‧ 壓低身子拔刀向前居合 ‧ 第三式拔刀橫斬 ‧ 靜立集氣後下一擊化作一字斬(橫掃整個畫面) ‧ 天地無聲全場三連閃斬 ‧ 血量薄','短刃三連 ‧ 擊倒敵人收集面具(最多三張) ‧ 易容化身最近擊倒的敵人：借用其特性、易容期間敵人不會主動攻擊你，但你一出手，周圍的敵人全都會還擊 ‧ 沒有面具時放煙幕脫身 ‧ 血量薄','水袖長鞭遠攻 ‧ 第二式回掃連身後也捲到 ‧ 第三式捲袖拉近並定身 ‧ 霓裳羽衣旋舞無敵・全場綾羅連擊 ‧ 身輕如燕 ‧ 血量薄','單刀重劈 ‧ 命中疊「刀意」(最多五層)，刀意盈滿時第三式化作斷嶽重斬 ‧ 氣技一刀斬關突進斬前方全部敵人(刀意越多越痛) ‧ 血厚但略慢','背後五劍成陣 ‧ 飛劍自動追敵・穿透折返 ‧ 三劍齊發 ‧ 萬劍歸宗天降劍陣 ‧ 空中按住跳躍踏劍滑翔 ‧ 血量薄','雙持金瓜錘輪砸 ‧ 第三式雙錘齊砸震暈 ‧ 天崩地裂 ‧ 出招霸體 ‧ 血厚但慢'][CH],W/2,394,13,'#1c1c1c',.7);if(CH&&HPN[CH])tx('〈'+['墨影劍客','素弦','丹青','鐵山','機關師','火藥師','幽簫','藥師','長槍筆客','鞭客','雷法道人','紙傘女俠','硯墨書生','蓑笠釣叟','墨獸使','飛羽射手','鑄劍師','棋聖','書聖','傀儡師','鼓手','撐篙船夫','紙鳶師','舞龍師','喚魂師','鐵炮手','太極宗師','影刺客','盲劍客','易容千面','水袖舞姬','刀客','御劍仙','雙錘力士'][CH]+'〉 '+HPN[CH],W/2,374,16,'#7a1c14')}
   else if(S==='win'&&PART===2){p2EndScreen()}
@@ -6107,7 +6302,7 @@ var DLGDATA={
    ['旁白','木匣被碰落在地，裂開一道縫。裡面不是金銀，而是一塊刻著魔宮印記的黑玉令牌。'],
    ['墨影劍客','……這個印記，和師父失蹤那夜留下的令牌，一模一樣。'],
    ['總鏢頭','這是魔宮派給殺手的令牌，持令的人，奉命去取一條人命。我走了三十年鏢，從沒開過一個匣子。'],['墨影劍客','你早就知道不對。'],['總鏢頭','知道。可我破了規矩，孫家這面旗就成了笑話。'],['總鏢頭','護了三十年，我護的是一面旗。今天才想起，旗底下該護的是人。'],['總鏢頭','他們只交代一件事：匣子要我親手送到，不能經第二個人的手。'],
-   ['墨影劍客','那一夜遺落在劍廬的，也是這樣的令牌……難道師父也是魔宮的人？'],['總鏢頭','……我不知道。這塊令牌，我貼身走了一路，沒讓第二個人碰過。可今天，我想破一次規矩。'],['旁白','總鏢頭撐著鏢車，單膝跪穩，雙手捧著黑玉令牌，遞向少年。'],['總鏢頭','你拿去。比我，更該弄明白它的來路。'],
+   ['墨影劍客','那一夜遺落在劍廬的，也是這樣的令牌……難道師父也是魔宮的人？'],['總鏢頭','……我不知道。這塊令牌，我貼身走了一路，沒讓第二個人碰過。可今天，我想破一次規矩。'],['旁白','總鏢頭撐著鏢車，單膝跪穩，雙手捧著黑玉令牌，遞向少年。'],['總鏢頭','你拿去。你比我更該弄明白它的來路。'],
    ['墨影劍客','那就一起查清它。'],
    ['旁白','少年收起令牌，轉身走向燈火昏黃的醉月客棧。']
   ]
@@ -6162,7 +6357,7 @@ var DLGDATA={
    ['鐵鉤漁霸','別拿那副可憐相看我。沒人逼我，我就是愛看人交錢時那張臉。'],
    ['鐵鉤漁霸','魔宮要一條走不通的江，我要銀子。各取所需，哪裡不好？'],
    ['墨影劍客','……你連一句辯解都沒有。'],
-   ['鐵鉤漁霸','殺了我，過兩個月，這江上還會有下一個我。官府在江上設的卡，收得比我還狠，我不過是跟著撿。拿去，這是魔宮商船的航線。'],
+   ['鐵鉤漁霸','殺了我，過兩個月，這江上還會有下一個我。官府在江上設的卡，收得比我還狠，我不過是撿他們剩下的。拿去，這是魔宮商船的航線。'],
    ['旁白','他把船契扔在少年腳邊，像扔一件早就不要的東西。少年展開一看，每一處停靠，都標著同一個記號，一路通往北方的山嶺。'],
    ['墨影劍客','……原來所有的路，都通往同一個地方。'],
    ['旁白','少年收起船契，轉身走向燈火通明的戲樓。']]
@@ -6182,7 +6377,7 @@ var DLGDATA={
   boss:[
    ['變臉戲霸','紅臉殺，白臉守，一張臉，一個招！'],
    ['墨影劍客','那我不看臉，只聽鑼。'],
-   ['變臉戲霸','別看我的臉，看我的鑼。'],
+   ['變臉戲霸','別看我的臉，聽我的鑼。'],
    ['旁白','戲霸每隔一陣子換臉，鑼聲一響就換。紅臉兇猛、出手更快，但也更容易被打；白臉防禦厚實，被打時還會反擊。看準換臉的時機！']
   ],
   end:[
@@ -6191,7 +6386,7 @@ var DLGDATA={
    ['變臉戲霸','魔宮說，演得好，就放他。我演了三百多場，每一場都演到他們滿意。'],
    ['墨影劍客','那些被點名的人，後來呢？'],
    ['變臉戲霸','名字從名冊上消失，人就真的不在了。我每演一場，都是一條命。'],
-   ['墨影劍客','方才開場那一拍，鑼聲少了一下。那一拍，是寫給誰看的？'],
+   ['墨影劍客','方才開場那一拍，鑼聲少了一下。那一拍，是敲給誰聽的？'],
    ['變臉戲霸','……你聽出來了？'],['變臉戲霸','少一拍，是今晚被點名的人，還活著。孫三那個鏢師，此刻就藏在後台的戲箱裡。台上演的，是他的結局，不是他的人。'],
    ['變臉戲霸','魔宮只聽鑼聲，不看人。我把逃生的暗號藏在每晚的鑼點裡。後台那扇窗，這一年送出了十二個孩子，翻牆下山去報官。'],
    ['變臉戲霸','只有我兒子，他太小，我一直不敢讓他試。'],
@@ -6202,7 +6397,7 @@ var DLGDATA={
    ['旁白','窗外屋脊上，不知何時立著一道青影，銅鈴在夜風裡輕輕一響。'],
 ['青衣女子','你救的不是戲班，是名冊上的一個字。'],
 ['墨影劍客','那一頁，是你留給我看的？'],
-['青衣女子','我記過的人，從不回頭看。那一夜你拔劍的樣子，我卻一直記不完。'],
+['青衣女子','我記過的人，從不回頭看。那一夜你拔劍的樣子，我卻怎麼也忘不掉。'],
 ['旁白','她說完便轉身，一縷青紗被風吹落在瓦上，無聲無息。'],
 ['旁白','少年望向山裡的荒廟，那裡還亮著一盞殘燈。']
   ]
@@ -6242,7 +6437,7 @@ var DLGDATA={
   ],
   end:[
    ['旁白','傘客收起紅傘，撩開青紗面簾，是一位年輕女子，眼中滿是疲憊。'],
-   ['楓林傘客','面紗不是遮臉，是不想記住你們的臉。可九張臉，我一張也忘不了。'],
+   ['楓林傘客','戴面紗不是為了遮臉，是不想記住你們的臉。可九張臉，我一張也忘不了。'],
    ['楓林傘客','我替魔宮殺人，殺滿十人，就能換回我妹妹的命。她小時候愛撿楓葉夾在書裡，說這樣冬天也有秋天。'],
    ['楓林傘客','你若殺了我，就沒有人去接她回家了。'],
    ['旁白','少年沉默片刻，彎腰拾起一片落地的楓葉，放進她攤開的傘面，在那九片之後。'],
@@ -6258,7 +6453,7 @@ var DLGDATA={
    ['鑄劍老匠','百煉成鋼，先試你的骨頭！'],
    ['墨影劍客','老人家，你打的劍是給誰的？'],
    ['鑄劍老匠','給一個想斬盡天下劍的人。我不打，他就把我關到死，連爐火都不許我熄。'],
-   ['鑄劍老匠','山莊裡堆著的鐵，多得打不完。那不是打劍的量，倒像是要裝備一支軍隊。'],
+   ['鑄劍老匠','山莊裡堆著的鐵，多得打不完。那不是打一把劍的量，倒像是要裝備一支軍隊。'],
    ['鑄劍老匠','官府早先也來催過兩回，要山莊交軍械。如今魔宮的人，比官差還急。'],
    ['鑄劍老匠','可我打了半年，每一次，都斷在最後一錘。你說，是我老了，還是劍不肯成？']
   ],
@@ -6289,7 +6484,7 @@ var DLGDATA={
   ],
   boss:[
    ['刀疤頭目','兄弟們，圍死他！'],
-   ['旁白','山賊從兩側衝來，其中舉紅旗的是頭目的命脈：旗在，頭目受傷減輕，增援不斷；旗倒，嘍囉全數僵直。先砍倒旗手！']
+   ['旁白','山賊從兩側衝來，其中舉紅旗的嘍囉是頭目的命脈：旗在，頭目受傷減輕，增援不斷；旗倒，嘍囉全數僵直。先砍倒旗手！']
   ],
   end:[
    ['旁白','刀疤頭目倒下，懷中掉出一塊黑風寨的令牌。'],
@@ -6319,7 +6514,7 @@ var DLGDATA={
    ['追風鬼影','我本是這渡口的船夫。窮人過江，我從不收錢，只在船頭刻了兩個字：渡你。'],
    ['追風鬼影','後來魔宮要我把抓來的人運過江。我不肯，他們便鑿沉了我的船，折斷了我的槳。'],
    ['追風鬼影','最後一夜，有個孩子拉著我的衣角，問：「船夫伯伯，明天你還渡我嗎？」我說，渡。'],
-   ['追風鬼影','他說，霧大，他會在岸邊掛一盞小燈，我就不會迷路。'],
+   ['追風鬼影','她說，霧大，她會在岸邊掛一盞小燈，我就不會迷路。'],
    ['追風鬼影','天亮前，魔宮的人來了。從那以後，我再沒看見那盞燈。'],
    ['追風鬼影','十五年，我在霧裡一遍遍地找。所以每個闖進來的人，我都要試上一試。']
   ],
@@ -6353,13 +6548,13 @@ var DLGDATA={
   ],
   boss:[
    ['守墓劍奴','你的劍，放得下嗎？我就放不下……'],
-   ['旁白','劍奴手持四把劍，隨血量換劍式：木劍刺地、鐵劍飛劍、重劍震地、隕鐵劍狂亂連發。換劍的瞬間他無法被傷害，趁機觀察。地上出現劍影就跳開，飛劍可以揮劍擊落！']
+   ['旁白','劍奴手持四把劍，隨血量換劍式：利劍刺地、軟劍飛劍、重劍震地、木劍狂亂連發。換劍的瞬間他無法被傷害，趁機觀察。地上出現劍影就跳開，飛劍可以揮劍擊落！']
   ],
   end:[
    ['旁白','劍奴倒下，眼中的血色漸漸褪去，碑前的土裡，依序插著四把劍。'],
-   ['旁白','一把凌厲剛猛的利劍，一把柔如秋水的秋水軟劍，一把沉鈍無鋒的隕鐵重劍，還有一柄朽舊的木劍。'],
+   ['旁白','一把凌厲剛猛的利劍，一把柔如秋水的軟劍，一把沉鈍無鋒的隕鐵重劍，還有一柄朽舊的木劍。'],
    ['旁白','少年明白了：劍塚立的不是勝者之墓，而是一個人終於放下勝負之心的紀念。'],
-   ['守墓劍奴','無名前輩一生四易其劍，到了後來，連劍也不再執著，心中有劍，隨手可得，萬物皆可為劍。'],
+   ['守墓劍奴','無名前輩一生四易其劍，到了後來，連劍本身也不再執著，心中有劍，隨手可得，萬物皆可為劍。'],
    ['守墓劍奴','這話刻在碑後，我讀了千百遍，卻始終悟不出。我越想握緊它，它越是離我遠去。'],
    ['守墓劍奴','取一把，是借前輩走過的路。不取，也是一條路。只求你，別讓魔宮的人拿走其餘的劍。'],
    ['守墓劍奴','對了，多年前也有位老者來過，在碑後坐了一夜，一把劍也沒取。臨走說，山裡有個孩子，總有一天會來。'],
@@ -6453,8 +6648,8 @@ var DLGDATA={
    ['墨影劍客','所以「留下名字」……'],
    ['黑風寨主','就是留下一條活路。魔宮認得兩種除名：死人，和不該活的人。我替你們造了第三種。'],
    ['墨影劍客','那你為什麼對我下重手？'],
-   ['黑風寨主','樓上有人看著。我若放水，你過不了這寨，我妹妹也過不了那關。'],
-   ['黑風寨主','雪嶺的劍姬是我妹妹。她那件棉衣，我送了七年，信裡只寫「再等等」。等的，就是今天。'],
+   ['黑風寨主','樓上有人看著。我若放水，瞞不過他們，我妹妹也過不了那關。'],
+   ['黑風寨主','雪嶺的劍姬是我妹妹。這七年，我每年冬天都託人送她一件棉衣，信裡只寫「再等等」。等的，就是今天。'],
    ['黑風寨主','替我帶句話給她：這一次，不用再等了。'],
    ['墨影劍客','從今以後，不必再演了。'],
    ['旁白','少年合上名冊，向北望去，雪嶺高聳，風雪漫天。']
@@ -6503,7 +6698,7 @@ var DLGDATA={
    ['旁白','金身碎裂，火焰熄滅，露出一座空蕩蕩的大殿。'],
    ['旁白','少年取出那塊黑玉令牌，翻到背面。背面刻著一個名字：「孫三」。'],
    ['墨影劍客','這個人，是惡人嗎？'],
-   ['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],['旁白','少年愣住了。鏢旗上那個斗大的「孫」字，忽然浮上心頭。'],['墨影劍客','他沒有做什麼。他只是個替人護鏢的老實人，這塊令牌，他貼身帶了一路。'],['墨影劍客','鏢在人在，鏢亡人亡……他護的那只匣子，從頭到尾，就是他自己。'],['墨影劍客','魔宮要他親手把自己的死令，送進城裡。'],
+   ['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],['旁白','少年愣住了。鏢旗上那個斗大的「孫」字，忽然浮上心頭。'],['墨影劍客','他沒有做什麼。他只是個替人護鏢的老實人，這塊令牌，他貼身帶了一路。'],['墨影劍客','鏢在人在，鏢亡人亡……他護的那隻匣子，裝的從頭到尾就是他自己的命。'],['墨影劍客','魔宮要他親手把自己的死令，送進城裡。'],
    ['羅漢金身','我鑄了三百二十塊令牌，每一塊背面一個名字。一個，我都沒查過。'],
    ['旁白','僧人們從後殿走出，一個個低著頭，有人手裡捧著那本寫滿名字的冊子。'],
    ['旁白','羅漢沉默了很久，舉起鐵錘，砸向自己的爐。爐火熄了。'],
@@ -6549,7 +6744,7 @@ var DLGDATA={
    ['旁白','雨幕驟濃時視野會縮小，修羅會在雨最濃時瞬移到你背後。看到頭上的「！」立刻閃避，再反擊！']
   ],
   end:[
-   ['旁白','修羅的劍脫手，落在斷橋上。他摘下斗笠，露出與少年相似的眉眼，兩人竟是師兄弟。'],
+   ['旁白','修羅的劍脫手，落在斷橋上。他摘下斗笠，起身時手按劍柄的姿勢，分明是劍廬的路數，兩人竟是師兄弟。'],
    ['旁白','雨停了，斷橋下的水聲變得清晰。修羅的手，在微微發抖。'],
    ['旁白','少年腰間的黑玉令牌，在雨水裡露了出來。修羅的目光，釘在上面。'],
    ['雨夜修羅','……我也有一塊。'],
@@ -6641,7 +6836,7 @@ var DLGDATA={
   ['幽冥判官','魔宮收遍天下門派，只有劍廬不肯低頭。那夜，他沒有叫醒你，獨自走出了門。'],
    ['墨影劍客','……他沒有丟下我。他是不想讓我跟著。'],
    ['幽冥判官','門檻上那塊令牌，是殺手倉皇間遺落的。你師父不是魔宮的人，他只是沒來得及，替你收走它。那封信，是斷橋上那個人遞的。他也領了同樣的令牌，卻借故沒有上山。'],
-   ['幽冥判官','你是他從山腳撿回來的孩子。他從沒告訴你，你們只以師徒相稱。他對外說從不收徒，是怕魔宮順著徒弟找上門，滅你的口。'],['墨影劍客','……他從來沒提過。我一直以為，我只是他的徒弟。'],['幽冥判官','在他眼裡，你是他最想護住的命。'],['幽冥判官','出門之前，他把那句話留在案上，只為把你推出山門。「去看看」，他不是要你報仇，是要你自己看清楚，這筆帳該怎麼算。'],
+   ['幽冥判官','你是他從山腳撿回來的孩子。這件事他從沒提過，你們一直只以師徒相稱。他對外說從不收徒，是怕魔宮順著徒弟找上門，滅你的口。'],['墨影劍客','……他從來沒提過。我一直以為，我只是他的徒弟。'],['幽冥判官','在他眼裡，你是他最想護住的命。'],['幽冥判官','出門之前，他把那句話留在案上，只為把你推出山門。「去看看」，他不是要你報仇，是要你自己看清楚，這筆帳該怎麼算。'],
    ['墨影劍客','師父……'],
    ['旁白','判官闔上生死簿，雙手托起，遞向少年。'],['幽冥判官','簿上還有一頁，寫的是他的歸處。你要看嗎？']
   ]
@@ -6670,7 +6865,7 @@ var DLGDATA={
   end:[
    ['旁白','魔宮至尊倒下，雲霧散去，天空澄澈。'],
    ['旁白','少年把一路拾得的信物、葫蘆、令牌，一一放在絕頂的台階上。'],
-   ['魔宮至尊','……你贏了。這座宮，沒有我，也會有人坐上來，可是他們不一定會像我，想改變這個世道。'],
+   ['魔宮至尊','……你贏了。這個位子，沒有我，也會有人坐上來，可他們未必像我一樣，是想改變這個世道。'],
    ['墨影劍客','武學的真諦，不是勝過誰，而是知道自己為何握緊兵器。'],
    ['旁白','風吹過空蕩蕩的大殿。少年望向那一階一階、刻滿豪傑名字的台階：這座魔宮，該如何處置？']
   ]
@@ -6689,7 +6884,7 @@ const HSUB=[['你的劍法，是你師父教的','你的招式，是你師父教
  ['原來最利的劍，是放得下的劍','原來最利的兵器，是放得下的兵器'],['一路拾得的劍','一路拾得的兵器'],['燈亮時出劍','燈亮時出手'],['再出劍','再出手'],['的位置出劍','的位置出手'],
  ['一瞬間出劍','一瞬間出手'],['側出劍','側出手']];
 /* 女角代換：素弦(1)、紙傘女俠(11) 為女性，旁白中指主角的「他」、稱呼與師門關係一併改掉 */
-const HFEM=[1,7,11];
+const HFEM=[1,7,11,30];
 const FSUB=[['寫著他自己的名字','寫著她自己的名字'],['在他眼中','在她眼中'],['他把那一頁','她把那一頁'],['沒有一個人迎他','沒有一個人迎她'],['學他揮劍','學她揮劍'],['他把燈點上','她把燈點上'],['他在背面','她在背面'],['他只帶著','她只帶著'],['一路跟著他','一路跟著她'],['有人敬他，有人怕他','有人敬她，有人怕她'],['沒有人真心跟著他','沒有人真心跟著她'],['他下了第一道令','她下了第一道令'],['他熔了魔宮','她熔了魔宮'],['他領了最後一道令','她領了最後一道令'],['他沒有動刀','她沒有動刀'],['他進了京','她進了京'],['他也成了他最想推翻的人','她也成了她最想推翻的人'],['兩人竟是師兄弟','兩人竟是師兄妹'],['怕驚動他','怕驚動她'],['少俠','女俠'],['小子，','丫頭，']];
 function heroT(t){if(!CH)return t;for(const[a,b]of HSUB)t=t.split(a).join(b);if(HFEM.includes(CH))for(const[a,b]of FSUB)t=t.split(a).join(b);return t.split('墨影劍客').join(HNAME()).split('主角').join(HNAME()).split('少年').join(HNAME())}
 const DLGCOL={'墨影劍客':'#1c1c1c','虎面擂主':'#b3261e','村長':'#7a5a2a','總鏢頭':'#a8741a','醉拳酒仙':'#8a3a2a','村民甲':'#5a6a5a','鐵鉤漁霸':'#2a5a7a','變臉戲霸':'#9a2a4a','荒廟道人':'#4a4a6a','楓林傘客':'#a8323a','鑄劍老匠':'#8a4a1a','刀疤頭目':'#6a3a2a','追風鬼影':'#3a4a7a','守墓劍奴':'#5a3a6a','蜃樓幻主':'#3a7a7a','六派老者':'#6a6a4a','鐵佛尊者':'#b08a1a','黑風寨主':'#2a2a2a','霜刃劍姬':'#4a8ab0','羅漢金身':'#c0841a','血月刀魔':'#8a1a1a','雨夜修羅':'#3a5a6a','萬毒尊者':'#4a7a2a','雷霆戰神':'#b09a1a','幽冥判官':'#4a3a6a','魔宮至尊':'#7a1a2a'};
@@ -7375,7 +7570,7 @@ function gDraw(){const F='KaiTi,STKaiti,"Noto Serif TC",serif',G=CHO.G,n=G.o.len
  g.restore()}
 /* --- 依旗標變化的對白 --- */
 {const B=(l,k)=>DLGDATA[l][k].slice(),sp=l=>SPARED[l]===1;
- DLGALT['13end']=()=>{const a=B(13,'end');if(SPARED[8]===1||SPARED[8]===3){BR.scar8=1;const i=a.findIndex(x=>x[1]&&x[1].indexOf('堂外的瞭望台上')===0);if(i>=0)a.splice(i,3,['旁白','堂外的瞭望台上，一個披黑斗篷的人影轉身離去。斗篷下擺掀起的一瞬，露出一對熟悉的雙刀。'],['墨影劍客','……刀疤頭目？'],['黑風寨主','你在竹林放過他，是不是？'],['黑風寨主','魔宮把他放在竹林三年，專看闖進來的人，哪一個肯信一句「我也怕」。信的，他就一路盯到寨前，再報上去。'],['墨影劍客','他說，是他逃出來的。'],['黑風寨主','逃是真的，怕也是真的。可怕和恨，從來不衝突。他讓你來打我，是想借你的手，除掉我這顆不聽話的棋。'],['墨影劍客','……我放過他，他卻替魔宮量了我的刀。'],['黑風寨主','走了。魔宮派來看我的人，總算看夠了。'])}return a};
+ DLGALT['13end']=()=>{const a=B(13,'end');if(SPARED[8]===1||SPARED[8]===3){BR.scar8=1;const i=a.findIndex(x=>x[1]&&x[1].indexOf('堂外的瞭望台上')===0);if(i>=0)a.splice(i,3,['旁白','堂外的瞭望台上，一個披黑斗篷的人影轉身離去。斗篷下擺掀起的一瞬，露出一對熟悉的雙刀。'],['墨影劍客','……刀疤頭目？'],['黑風寨主','你在竹林放過他，是不是？'],['黑風寨主','魔宮把他放在竹林三年，專看闖進來的人，哪一個肯信一句「我也怕」。信的，他就一路盯到寨前，再報上去。'],['墨影劍客','他說，是他逃出來的。'],['黑風寨主','逃是真的，怕也是真的。不過，怕和害人，從來不衝突。他讓你來打我，是想借你的手，除掉我這顆不聽話的棋。'],['墨影劍客','……我放過他，他卻替魔宮量了我的刀。'],['黑風寨主','走了。魔宮派來看我的人，總算看夠了。'])}return a};
  DLGALT['10end']=()=>{const a=B(10,'end');if(BR.sword==='forge')a.splice(a.length-1,0,['旁白','長劍上「勿忘初心」四個小字，映著碑前的天光。']);else if(BR.sword==='armor')a.splice(a.length-1,0,['旁白','少年按了按身上老匠所贈的護具，想起那句「天下的劍已經夠多了」。']);return a};
  DLGALT['14intro']=()=>B(14,'intro').slice(0,4).concat([['霜刃劍姬','我在這座關樓守了七年。魔宮說，我替他們攔住雪嶺，哥哥就能活。'],['霜刃劍姬','他在黑風寨，聽的也是同一句話。我們誰也不能先鬆手。'],['墨影劍客','魔宮的承諾，從來不算數。'],['霜刃劍姬','我知道。可「再等等」這三個字，我聽了七年，只剩這一句可以信了。']],sp(13)?[['霜刃劍姬','……哥哥託人帶信上來了。他說，若遇見一個放過他的人，請我手下留情。'],['霜刃劍姬','這冰，我只用來留人，不用來殺人。可關樓上有人看著，今天，我必須真打。']]:[['霜刃劍姬','我哥哥的刀，昨夜在風雪裡斷了。是你做的？'],['墨影劍客','……'],['霜刃劍姬','冰封千里——今日，我替他討回來！']]);
  DLGALT['14end']=()=>{const a=[['旁白','霜華劍斷在雪中。劍身裂開的剎那，整座山響起細碎的冰裂聲。'],['霜刃劍姬','……來了。'],['旁白','關樓後的冰壁一層層融開。冰裡站著人，一個、兩個，直到四十一個。睫毛上的霜化成水，他們一個接一個，吸進了第一口氣。'],['墨影劍客','他們是……'],['霜刃劍姬','被魔宮點了名的人。哥哥劃一筆「已除」，我就把他們凍進這座山。劍在，冰就在；劍斷，冬天才算過完。']];
@@ -7383,7 +7578,7 @@ function gDraw(){const F='KaiTi,STKaiti,"Noto Serif TC",serif',G=CHO.G,n=G.o.len
   else a.push(['霜刃劍姬','我不想傷任何人……可你，廢了他的武功。'],['旁白','少年沒有辯解，解下披風，蓋在她身上。'],['墨影劍客','我欠你一個交代。等魔宮倒下，你要的，我都還。'],['霜刃劍姬','……我只要他往後，再也不用握刀。'],['旁白','風雪漸歇。少年在雪中為那柄斷刀立了一塊小小的碑。山下，一座禪院燃起了熊熊烈火。']);
   return a};
  DLGALT['15intro']=()=>B(15,'intro').slice(0,4).concat(sp(12)?[['羅漢金身','沒有人逼我。魔宮給我一份名單，上面全是惡人。我鑄一塊令牌，就除一個惡。這是怒目金剛的慈悲。'],['旁白','山下遠遠傳來鐘聲，羅漢手裡的錘，頓了一下。'],['墨影劍客','聽見了嗎？有人，還在替別人守著。'],['羅漢金身','阿彌陀佛。……施主，得罪了。']]:[['羅漢金身','沒有人逼我。魔宮給我一份名單，上面全是惡人。我鑄一塊令牌，就除一個惡。這是怒目金剛的慈悲。'],['羅漢金身','山下的鐘聲，再也沒有響過。有人說，鐵佛師兄武功被廢，再也敲不動那口鐘了。'],['墨影劍客','……他是為了守住那座鐘。'],['羅漢金身','他守的是人，我守的是理。請施主，也讓我守住這一殿。']]);
-  DLGALT['15end']=()=>{const a=[['旁白','金身碎裂，火焰熄滅，露出一座空蕩蕩的大殿。'],['旁白','少年取出那塊黑玉令牌，翻到背面。背面刻著一個名字：「孫三」。'],['墨影劍客','這個人，是惡人嗎？'],['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],['旁白','少年愣住了。鏢旗上那個斗大的「孫」字，忽然浮上心頭。'],['墨影劍客','他沒有做什麼。他只是個替人護鏢的老實人，這塊令牌，他貼身帶了一路。'],['墨影劍客','鏢在人在，鏢亡人亡……他護的那只匣子，從頭到尾，就是他自己。'],['墨影劍客','魔宮要他親手把自己的死令，送進城裡。'],['羅漢金身','我鑄了三百二十塊令牌，每一塊背面一個名字。一個，我都沒查過。']];
+  DLGALT['15end']=()=>{const a=[['旁白','金身碎裂，火焰熄滅，露出一座空蕩蕩的大殿。'],['旁白','少年取出那塊黑玉令牌，翻到背面。背面刻著一個名字：「孫三」。'],['墨影劍客','這個人，是惡人嗎？'],['羅漢金身','……孫三。是個鏢師。我從沒問過，他做了什麼。'],['旁白','少年愣住了。鏢旗上那個斗大的「孫」字，忽然浮上心頭。'],['墨影劍客','他沒有做什麼。他只是個替人護鏢的老實人，這塊令牌，他貼身帶了一路。'],['墨影劍客','鏢在人在，鏢亡人亡……他護的那隻匣子，裝的從頭到尾就是他自己的命。'],['墨影劍客','魔宮要他親手把自己的死令，送進城裡。'],['羅漢金身','我鑄了三百二十塊令牌，每一塊背面一個名字。一個，我都沒查過。']];
    if(sp(12))a.push(['旁白','山下傳來熟悉的鐘聲，鐵佛尊者拄杖登階，與羅漢相視合十。']);else a.push(['旁白','山下那座鐘，再也敲不響了。僧人們從後殿走出，一個個低著頭，有人手裡捧著那本寫滿名字的冊子。']);
    a.push(['旁白','羅漢沉默了很久，舉起鐵錘，砸向自己的爐。爐火熄了。'],['羅漢金身','我鑄過的，收不回來。從今天起，這座爐，只打鋤頭。'],['旁白','少年走出禪院，北方的荒原上，一輪血色的月亮正緩緩升起。']);return a};
   DLGALT['20intro']=()=>{const a=B(20,'intro');if(BR.hu)a.splice(2,0,['旁白',BR.hu==='drink'?'腰間的酒葫蘆早已空了，少年想起酒仙那句「路也不能一個人走」。':'腰間的酒葫蘆仍是滿的，少年想起酒仙那句「路也不能一個人走」。']);return a};
@@ -7393,8 +7588,8 @@ function gDraw(){const F='KaiTi,STKaiti,"Noto Serif TC",serif',G=CHO.G,n=G.o.len
 /* ===== 第22關結局分支：魔宮的去留（見 GCH[21]）=====
    A 毀去魔宮「宮毀人歸」／B 留下空宮、把人心還回去「江湖太平」／C 坐上宮主之位：依放過人數分成 好「放字旗」(≥14)、中「孤峰之主」(7–13)、壞「魔宮易主」(<7)。 */
 function P2WIN1(){const n=CH?HNAME():'墨影劍客',e=BR.end;return e==='D1'?'十二關過盡，午門鼓聲三響，刀停在'+n+'頸邊。':e==='D2'?'十二關過盡，白旗亮起時，'+n+'的手還在抖。':e==='D3'?'十二關過盡，'+n+'出京那日，身後的城門一扇扇關上。':e==='D4'?'十二關過盡，'+n+'換了名姓，藏進南方小鎮。':'十二關過盡，'+n+'殺進了皇城深處，身後燈火一盞盞滅了。'}
-function P2WIN2(){const e=BR.end;return e==='D1'?'帳本成灰，可國舅留下的活口，記得每一頁。':e==='D2'?'被放過的人，把當年那口氣，還在了刑場上。':e==='D3'?'帳本成灰，兩條人命，沉進他往後的每一夜。':e==='D4'?'江湖上，再沒有人提起那個名字。':'京城的帳，才剛翻開第一頁。'}
-const ENDN={A:['兵器入爐','魔宮的鐵，重新鑄成了鋤頭。'],B:['孤身入京','最後一塊令牌，領命的是少年自己。'],Cg:['放字旗','白旗入京，一本帳，勝過萬把刀。'],Cm:['孤峰之主','兵入京城，有人敬，有人怕，名冊仍待書寫。'],Cb:['魔宮易主','黑旗入了京，握著它的，換成了另一個人。'],D1:['刀下留人','一場假罪，沒能換走最後一個說真話的人。'],D2:['劫法場','白旗在刑場亮起，被放過的人，把三條命從刀下搶了回來。'],D3:['亡命天涯','帳本燒了，少年活著，卻背上了通緝。'],D4:['隱姓埋名','人還活著，名字，已經埋了。']};
+function P2WIN2(){const e=BR.end;return e==='D1'?'帳本成灰，可國舅留下的活口，記得每一頁。':e==='D2'?'被放過的人，在刑場上還了當年那份情。':e==='D3'?'帳本成灰，兩條人命，沉進他往後的每一夜。':e==='D4'?'江湖上，再沒有人提起那個名字。':'京城的帳，才剛翻開第一頁。'}
+const ENDN={A:['兵器入爐','魔宮的鐵，重新鑄成了鋤頭。'],B:['孤身入京','最後一塊令牌，領命的是少年自己。'],Cg:['放字旗','白旗入京，一本帳，勝過萬把刀。'],Cm:['孤峰之主','兵入京城，有人敬，有人怕，名冊仍待書寫。'],Cb:['魔宮易主','黑旗入了京，握著它的，換成了另一個人。'],D1:['刀下留人','一場假罪，沒能換走最後一個說真話的人。'],D2:['劫法場','白旗亮起，三條命從刀下搶回；青兒活著，父親那一頁也活在她心裡。'],D3:['亡命天涯','帳本燒了，少年活著，卻背上了通緝。'],D4:['隱姓埋名','人還活著，名字，已經埋了。']};
 function ENDT(){return(ENDN[BR.end]||ENDN.B)[0]}
 function ENDL(){return(ENDN[BR.end]||ENDN.B)[1]}
 function p2EndScene(e,sa,t,dk){
@@ -7566,14 +7761,14 @@ const EPI=()=>{
  if(kil.length)L.push(['旁白','也有幾個人，武功盡廢，退出了江湖：'+kil.map(k=>NMN[k]).join('、')+'。']);
  L.push(SPARED[4]===2?['旁白','戲樓後台，總鏢頭孫三扛著鏢旗，靜靜站著。他的名字，還在名冊上。']:['旁白','戲樓後台，總鏢頭孫三靜靜鼓著掌。他的名字，還在名冊上。']);
  L.push(['旁白','山中劍廬，門檻上積著薄薄的灰。少年推開門，案上的燈，還是那一夜的位置。']);
- return L.concat(GB(),[['旁白','他把燈點上。山風穿過劍廬，像有人輕輕應了一聲。']].concat(LOVEL(),[['旁白','案上，那本冊子的最後一行，不知何時被人補上了結局：「'+({A:'他熔了魔宮的兵器，沒有熔掉這個世道。',B:'他領了最後一道令，一個人走完了。',Cg:'他沒有動刀，這本帳，替天下人說了話。',Cm:'他進了京，也成了新的名字。',Cb:'他也成了他最想推翻的人。'}[BR.end]||'他走完了。')+'」'+LOVES()]]))};
+ return L.concat(GB(),[['旁白','他把燈點上。山風穿過劍廬，像有人輕輕應了一聲。']].concat(LOVEL(),[['旁白','案上，那本冊子的最後一行，不知何時被人補上了結局：「'+({A:'他熔了魔宮的兵器，沒有熔掉這個世道。',B:'他領了最後一道令，一個人走完了。',Cg:'他沒有動刀，這本帳，替天下人說了話。',Cm:'他進了京，也成了名冊上的新名字。',Cb:'他也成了他最想推翻的人。'}[BR.end]||'他走完了。')+'」'+LOVES()]]))};
 GCH[21]=()=>({t:'魔宮的去留',a:'魔宮至尊已倒。魔宮的兵、鐵，和那個宦官，該如何處置？',o:[
- {t:'遣散魔宮的兵，把兵器熔掉',f:()=>{BR.end='A';return{tx:'兵器入爐',l:[['旁白','少年下令，魔宮的兵一隊一隊放下兵器。礦坑裡的僧人與農戶，被一個個接出地面。'],['旁白','玄鐵運來的車，轉頭往南，不再往北。爐火裡，刀劍熔成了鋤頭、鐵鍋和釘。'],SPN()>=14?['旁白','被放過的人一個接一個登上山來。僧人、船夫、戲班、鏢師……有人搬鐵，有人添火。']:['旁白','山下無人上來。少年一個人，守著爐火，熔了三天三夜。'],['旁白','百姓有了鋤頭，可京城裡的宦官還在，稅，還是一年重過一年。'],['墨影劍客','我拆得了魔宮，拆不了這個世道。']].concat(EPI())}}},
+ {t:'遣散魔宮的兵，把兵器熔掉',f:()=>{BR.end='A';return{tx:'兵器入爐',l:[['旁白','少年下令，魔宮的兵一隊一隊放下兵器。礦坑裡的僧人與農戶，被一個個接出地面。'],['旁白','運玄鐵的車，轉頭往南，不再往北。爐火裡，刀劍熔成了鋤頭、鐵鍋和釘。'],SPN()>=14?['旁白','被放過的人一個接一個登上山來。僧人、船夫、戲班、鏢師……有人搬鐵，有人添火。']:['旁白','山下無人上來。少年一個人，守著爐火，熔了三天三夜。'],['旁白','百姓有了鋤頭，可京城裡的宦官還在，稅，還是一年重過一年。'],['墨影劍客','我拆得了魔宮，拆不了這個世道。']].concat(EPI())}}},
  {t:'拿走最後一塊令牌，獨自進京',f:()=>{BR.end='B';return{tx:'孤身入京',l:[['旁白','至尊的案上，還剩一塊黑玉令牌，背面一個字也沒有。'],['旁白','令牌，從來都是派給殺手的。這一次，少年自己領了命。'],['旁白','他在背面，刻下京城裡那個人的名字，那個讓天下人餓著肚子的人。'],['墨影劍客','魔宮收人心，我不收。我只取一個人的命。'],['旁白','少年把令牌揣進懷裡，下山北上。身後，魔宮的黑旗在風中，一寸一寸垂了下去。'],['旁白','第二章　入朝篇']]}}},
  {t:'接手魔宮的兵，北上進京',f:()=>{const n=SPN();BR.end=n>=14?'Cg':n>=7?'Cm':'Cb';
-  const L=n>=14?[['旁白','少年沒有領兵。他只帶著被放過的人，和那本藏在冊子夾層裡的帳，北上。'],['旁白','被放過的人一路跟著少年：'+FOLLOWL()+'。'],['墨影劍客','刀能收，帳收不了。'],['旁白','魔宮的黑旗落下，換上一面白底的旗，旗上只有一個字：「放」。大隊人馬停在京郊，只有少年一人，走上了官道。']]:
-   n>=7?[['旁白','少年接下魔宮的兵符，領著黑旗北上。有人敬他，有人怕他，也有人在路旁遠遠望著，不肯同行。'],['墨影劍客','我不知道這條路對不對。但至少，這份名冊，由我來寫。'],['旁白','黑旗仍在，只是旗角被風吹得微微發白。兵馬停在京郊三十里，少年孤身，走上了官道。']]:
-   [['旁白','少年接下魔宮的兵符，可一路刀光太重，沒有人真心跟著他。'],['旁白','他下了第一道令，沒人應；下到第二道，才有人跪下。'],['魔宮至尊','……你看，你也成了我。'],['旁白','北上的路上，兵馬散了一半。少年握著那枚兵符，孤身走上了通往京城的官道。']];
+  const L=n>=14?[['旁白','少年沒有下令出征。他帶著被放過的人，和那本藏在冊子夾層裡的帳，北上。'],['旁白','被放過的人一路跟著少年：'+FOLLOWL()+'。'],['墨影劍客','刀能收，帳收不了。'],['旁白','魔宮的黑旗落下，換上一面白底的旗，旗上只有一個字：「放」。大隊人馬停在京郊，六名舊部舉著白旗，隨少年走上官道。']]:
+   n>=7?[['旁白','少年接下魔宮的兵符，領著黑旗北上。有人敬他，有人怕他，也有人在路旁遠遠望著，不肯同行。'],['墨影劍客','我不知道這條路對不對。但至少，這份名冊，由我來寫。'],['旁白','黑旗仍在，只是旗角被風吹得微微發白。兵馬停在京郊三十里，少年帶著四名親兵，走上了官道。']]:
+   [['旁白','少年接下魔宮的兵符，可一路刀光太重，沒有人真心跟著他。'],['旁白','他下了第一道令，沒人應；下了第二道，才有人跪下。'],['魔宮至尊','……你看，你也成了我。'],['旁白','北上的路上，兵馬散了一半。少年握著那枚兵符，帶著僅剩的三名親兵，走上了通往京城的官道。']];
   return{tx:'北上入京',l:L.concat([['旁白','第二章　入朝篇']])}}}]});
 GCH[16]=()=>({t:'血月刀魔的請求',a:'他求的不是饒命，是停下來。',o:[
  {t:'成全他',f:()=>{SPARED[LV]=3;return{tx:'成全',l:[['旁白','少年想起酒仙那句話：「你收劍那一下，我認得。」'],['旁白','少年握住刀身，把自己的劍鞘緩緩套上去，一寸一寸，把血刀收了進去。地上的血紋一道道褪去。'],['旁白','刀魔閉上眼，像是鬆了一口氣。月光落在他臉上，已經是白的。'],['旁白','少年望著荒原盡頭，細雨飄落，一座斷橋橫在雨中。']]}}},
@@ -7730,7 +7925,7 @@ const AMBTX={
   ['青衣女子','我發過誓，要替他討回這筆債。可憑我一個人，扳不倒宮裡的大人。魔宮想推翻朝廷，我便投了魔宮。'],
   ['青衣女子','我替魔宮管名冊、記帳，對自己說：借魔宮的刀，斬朝廷的根，我只記帳，不沾血。真帳，藏在冊子的夾層裡，總有一天要見光。'],
   ['青衣女子','可名冊上被圈的人，一個個都沒了。我才明白，為了報仇，我記下的每一筆，都是在替魔宮遞刀。'],
-  ['青衣女子','後來你一路放人。你放過誰，我就趁夜把誰名字上的朱圈，用墨塗掉。連孫三那一行，我也一直留著，沒敢劃。'],
+  ['青衣女子','後來你一路放人。你放過誰，我就趁夜用墨塗掉那人名字上的朱圈。連孫三那一行，我也一直留著，沒敢劃。'],
   ['青衣女子','鈴繩，是禪院那夜我自己剪斷的。父親給我的鈴，不該跟著我替魔宮點名。'],
   ['青衣女子','我從擂台就一直跟著你。起先是奉命盯你，後來，是我自己想看看，你的劍會停在哪裡。'],['青衣女子','你一路上，遇見不平就拔劍，從不問值不值得。我以為像我父親那樣的人，世上早就沒有了。'],
   ['青衣女子','我借魔宮的手，本想推翻朝廷，替父親討回這筆帳。可魔宮的手越來越髒，我不想再靠刀去討。我要的，是這本帳見光。'],
@@ -8486,7 +8681,7 @@ for(let j=0;j<7;j++){const lf=(T*.8+j*.14+ph)%1,sx=z.x+Math.sin(j*2.3+ph)*r*.8+M
  const isB=()=>{const b=LEVELS[LV]&&LEVELS[LV].boss;return !!b&&b.name==='守墓劍奴'};
  let XG={st:-1,tr:0,sp:2,sw:2.5,qk:3,Z:[],S:[]};
  const rs3=()=>{XG={st:-1,tr:0,sp:2,sw:2.5,qk:3,Z:[],S:[]}};
- const NAMES=['木劍・刺地','鐵劍・飛劍陣','重劍・震地','隕鐵劍・狂亂'],COL=['#a8742f','#c8ccd2','#5a6068','#7a2fa8'];
+ const NAMES=['利劍・刺地','軟劍・飛劍陣','重劍・震地','木劍・狂亂'],COL=['#c4d0dc','#7fb0c8','#7a7a86','#b98a52'];
  const base3=()=>ED[boss.k].dm*(LEVELS[LV].boss.dmx||1);
  const mHurt3=(dm)=>{const vx=P.vx,vy=P.vy,sk=shake;hurtP(dm,P.x);if(P.hp>0){P.vx=vx;P.vy=vy}if(P.inv>.45)P.inv=.45;shake=sk;stop=0};
  const gnd=()=>P.y>=GY-30;
@@ -8638,17 +8833,17 @@ registerPart(2,{name:'入朝篇',levels:[{name:'京郊驛道',tag:'驛',yd:1,len
 {name:'金鑾殿前',tag:'殿',len:4400,tint:'#e6c98e',w:'spore',wc:'rgba(255,150,90,.5)',sc:15,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'廠公護衛長',vis:'official',hp:650,sc:1.3,dmx:1.55,ab:['combo','blink','wave','fan'],mn:['n'],sh:'廠公之前，任何人不得越過！'}},
 {name:'司禮監',tag:'監',len:4800,tint:'#d9b98a',w:'spore',wc:'rgba(255,150,90,.5)',sc:17,oi:0,g0:270,g1:370,f:.08,d:.02,t:0,pair:.1,boss:{k:'n',name:'廠公',vis:'official',hp:1200,sc:1.3,dmx:1.7,ab:['combo','blink','wave','fan'],mn:['n'],sh:'咱家執掌天下三十年，豈會敗給你們？'}});Object.assign(c.dlg,{
 8:{intro:[['旁白','御花園內，桂花落了一地，禁軍列陣如牆。統領拄刀立在石橋中央。'],['禁軍統領','末將職責所在，不問是非。廠公有令，擅入宮禁者，殺無赦。'],['青衣女子','統領可知，你守的宮牆內，每年有多少人因一筆假帳而死？'],['禁軍統領','……軍令如山。'],['旁白','統領身後，一名副統領按刀而立，始終一言不發，只盯著青兒懷裡的帳冊。'],['墨影劍客','那就讓我打破這座山。']],boss:[['禁軍統領','列陣！']],end:[['旁白','統領單膝跪地，刀插入土中。'],['禁軍統領','末將輸了。宮門的鑰匙，在那棵桂樹下。'],['墨影劍客','你不攔我們？'],['禁軍統領','末將只守宮牆，不守奸臣。'],['旁白','副統領默默收刀。他沒看統領，也沒看少年，目光只在帳冊上停了一息，像在確認什麼，然後轉身往宮裡去了。'],['禁軍統領','……他今晚若再回來，你便當他是外人。']]},
-9:{intro:[['旁白','午門前，文武百官分列兩側，無人敢出聲。大內總管尖聲宣讀聖旨。'],['大內總管','奉旨：逆賊闖宮，格殺勿論！百官誰敢包庇，同罪！'],['旁白','百官低頭，唯有一位白髮老儒顫巍巍走出隊列。'],['清流領袖','老夫有本要奏！戶部侍郎篡改稅帳，每一筆，皆有真帳為證！'],['旁白','他展開奏摺，目光從青兒懷裡的帳冊上掠過，在末頁停了一瞬，又很快移開。'],['青衣女子','（低聲）他沒提末頁。'],['大內總管','大膽！午時三刻，宣旨的人，不聽奏摺。給咱家拿下！'],['墨影劍客','這道旨，你自己信嗎？'],['大內總管','咱家的嘴，只管念。念錯一個字，掉的是腦袋；念的是什麼，不歸咱家管。'],['墨影劍客','要拿他，先過我這關。']],boss:[['大內總管','奉旨——誅！'],['旁白','總管不肯近身，只在遠處宣旨、召人護駕。日晷光柱落下前要一直移動；先清掉護駕的人，他孤立無援時，趁機猛攻！']],end:[['旁白','總管跌坐在日晷旁，手裡還攥著半截黃綾。'],['墨影劍客','這道旨，是誰給你的？'],['大內總管','慈寧宮。蠟封，不經內閣，咱家只管念。'],['大內總管','……可咱家認得字。這三個月，咱家宣的每一道旨，只有墨字，沒有朱批。'],['墨影劍客','朱批？'],['大內總管','皇上的筆。'],['旁白','少年不明白這句話的分量，只把它記在心裡。'],['青衣女子','三個月。我記下了。'],['旁白','總管倒在午門前，聖旨散落一地。百官怔怔望著，不知是誰先跪了下去，隨後，百官紛紛向清流領袖行禮。'],['清流領袖','今日之後，朝堂不會再一樣了。'],['青衣女子','還剩最後一個人。']]},
-10:{intro:[['旁白','金鑾殿前，四名黑衣高手肅立如鐵，各據一方。'],['青衛','喲，來了來了！一路殺進宮還站得直，我還當是三頭六臂，原來跟我差不多年紀嘛！'],['白衛','……話多。'],['赤衛','哈哈哈！老子在這殿前站了三年，骨頭都鏽了！小子，今天可得陪我好好活動筋骨！'],['廠公護衛長','肅靜。廠公在殿內等你。要見他，須勝過我們四人。'],['墨影劍客','一個一個，還是一起上？'],['廠公護衛長','殿前有規矩：一人一陣，輪番接戰。我們不佔人多的便宜，你也別想佔時間的便宜。']],g0:[['旁白','刀槍出鞘，禁軍層層圍上，將墨影劍客困在核心。'],['禁軍','逆賊休走！拿下！'],['廠公護衛長','都退下。'],['禁軍','可是，護衛長——'],['廠公護衛長','此人武功極高，你們不是他的對手。退下！'],['旁白','禁軍面面相覷，收刀退去。殿前只剩四道黑影。'],['青衛','我先來！第一陣歸我，誰也別搶！'],['赤衛','憑什麼他先？老子站得比他久！'],['廠公護衛長','按序。青、白、赤，最後是我。'],['白衛','……可。']],g1:[['青衛','不……不服……再給我一次……'],['白衛','退下。丟人。'],['白衛','白衛。一劍。請。']],g2:[['白衛','……好劍。'],['赤衛','哈哈！輪到老子了！別愣著，放馬過來！劍越快，越痛快！']],g3:[['赤衛','痛快……哈哈……痛快！'],['廠公護衛長','三衛已敗。令旗，歸位。'],['廠公護衛長','這陣由我親自領教。廠公待我不薄，你，過不去。']],p2:[['廠公護衛長','十年了。第一次有人逼我拔刀。'],['廠公護衛長','四象——歸一！']],end:[['廠公護衛長','好刀……是我輸了。進去吧。廠公他，也等這一天很久了。'],['旁白','四名高手相繼倒下，殿門在風中緩緩洞開。'],['青衣女子','帳本在我這裡。無論結局如何，我陪你進去。']]},
-11:{intro:[['旁白','司禮監深處，燈火通明。廠公端坐簾後，把玩著一枚玉扳指。'],['廠公','來了。咱家等你們很久了。'],['青衣女子','我父親的名字，在你的朱筆下。'],['廠公','哦？你是那個帳房的女兒。咱家記得他。圈他名字那天，筆在紙上懸了半炷香。一手好字，落在名冊上，可惜了。'],['青衣女子','可惜？你也說可惜？'],['廠公','可惜，也還是圈了。天下的窟窿那麼大，總得有人去填。他不肯，咱家就只能找肯的人。'],['墨影劍客','窟窿是你們挖的。'],['廠公','誰挖的，不重要。天一塌，先死的是百姓。咱家把它改成天災，這朝廷才能再撐一年，兩年，三十年。你以為，它是靠清官撐起來的？'],['墨影劍客','你的帳，今日清算。'],['廠公','憑你？咱家替這座朝廷擦了三十年的血，豈會敗給一個江湖人？']],boss:[['廠公','來人！']],end:[['旁白','廠公倒在朱筆與帳冊之間，玉扳指滾落階前，碎成兩半。'],['廠公','咱家……不過是……這朝廷養出來的一條狗……'],['墨影劍客','誰養的？說！'],['廠公','咱家……不會說……說了……你們，活不過今夜……'],['旁白','他的手在帳冊上摸索，停在最末一頁。'],['廠公','這一頁……是你父親的字。這麼多年，咱家沒敢燒。'],['青衣女子','……為什麼不燒？'],['廠公','咱家不是好人。留著它，是怕哪天牽繩的人，要咱家的命。……沒想到，先來的，是你們。'],['青衣女子','你圈他名字的時候，手抖了嗎？'],['廠公','……抖了。所以這一頁，咱家沒敢燒。'],['旁白','青兒翻開末頁。那是一頁泛黃的原稿，筆跡端正，稅銀的缺口一筆一筆，寫得清清楚楚。頁角，蓋著半枚被朱筆塗去的印。'],['青衣女子','……是爹的字。'],['廠公','那印……不是咱家的。咱家，從來不敢蓋在這一頁。'],['旁白','廠公閉上眼的那一刻，簾外傳來腳步聲，清流領袖與禁軍趕到。'],['旁白','禁軍副統領的目光，在帳冊與屍身之間停了一瞬。那目光裡，沒有半分驚訝。少年心頭一沉，卻抓不住是哪裡不對。']]}
+9:{intro:[['旁白','午門前，文武百官分列兩側，無人敢出聲。大內總管尖聲宣讀聖旨。'],['大內總管','奉旨：逆賊闖宮，格殺勿論！百官誰敢包庇，同罪！'],['旁白','百官低頭，唯有一位白髮老儒顫巍巍走出隊列。'],['清流領袖','老夫有本要奏！戶部侍郎篡改稅帳，每一筆，皆有真帳為證！'],['旁白','他展開奏摺，目光從青兒懷裡的帳冊上掠過，在末頁停了一瞬，又很快移開。'],['青衣女子','（低聲）他沒提末頁。'],['大內總管','大膽！午時三刻已到！咱家只宣旨，不聽奏摺。給咱家拿下！'],['墨影劍客','這道旨，你自己信嗎？'],['大內總管','咱家的嘴，只管念。念錯一個字，掉的是腦袋；念的是什麼，不歸咱家管。'],['墨影劍客','要拿他，先過我這關。']],boss:[['大內總管','奉旨——誅！'],['旁白','總管不肯近身，只在遠處宣旨、召人護駕。日晷光柱落下前要一直移動；先清掉護駕的人，他孤立無援時，趁機猛攻！']],end:[['旁白','總管跌坐在日晷旁，手裡還攥著半截黃綾。'],['墨影劍客','這道旨，是誰給你的？'],['大內總管','慈寧宮。蠟封，不經內閣，咱家只管念。'],['大內總管','……可咱家認得字。這三個月，咱家宣的每一道旨，只有墨字，沒有朱批。'],['墨影劍客','朱批？'],['大內總管','皇上的筆。'],['旁白','少年不明白這句話的分量，只把它記在心裡。'],['青衣女子','三個月。我記下了。'],['旁白','總管倒在午門前，聖旨散落一地。百官怔怔望著，不知是誰先跪了下去，隨後，百官紛紛向清流領袖行禮。'],['清流領袖','今日之後，朝堂不會再一樣了。'],['青衣女子','還剩最後一個人。']]},
+10:{intro:[['旁白','金鑾殿前，禁軍重重把守。殿門深掩，看不見裡頭的人。']],g0:[['旁白','刀槍出鞘，禁軍層層圍上，將墨影劍客困在中央。'],['禁軍','逆賊休走！拿下！'],['旁白','殿內傳出一個低沉的聲音。'],['廠公護衛長','都退下。'],['禁軍','可是，護衛長——'],['廠公護衛長','此人武功極高，你們不是他的對手。退下！'],['旁白','禁軍面面相覷，收刀退去。']],q4:[['旁白','禁軍盡數退下。四名黑衣高手現身殿前，肅立如鐵，各據一方。'],['青衛','喲，來了來了！一路殺進宮還站得直，我還當是三頭六臂，原來跟我差不多年紀嘛！'],['白衛','……話多。'],['赤衛','哈哈哈！老子在這殿前站了三年，骨頭都鏽了！小子，今天可得陪我好好活動筋骨！'],['廠公護衛長','肅靜。廠公在殿內等你。要見他，須勝過我們四人。'],['墨影劍客','一個一個，還是一起上？'],['廠公護衛長','殿前有規矩：一人一陣，輪番接戰。我們不佔人多的便宜，你也別想佔時間的便宜。'],['青衛','我先來！第一陣歸我，誰也別搶！'],['赤衛','憑什麼他先？老子站得比他久！'],['廠公護衛長','按序。青、白、赤，最後是我。'],['白衛','……可。']],g1:[['青衛','不……不服……再給我一次……'],['白衛','退下。丟人。'],['白衛','白衛。一劍。請。']],g2:[['白衛','……好劍。'],['赤衛','哈哈！輪到老子了！別愣著，放馬過來！劍越快，越痛快！']],g3:[['赤衛','痛快……哈哈……痛快！'],['廠公護衛長','三衛已敗。令旗，歸位。'],['廠公護衛長','這陣由我親自領教。廠公待我不薄，你，過不去。']],p2:[['廠公護衛長','十年了。第一次有人逼我拔刀。'],['廠公護衛長','四象——歸一！']],end:[['廠公護衛長','好刀……是我輸了。進去吧。廠公他，也等這一天很久了。'],['旁白','四名高手相繼倒下，殿門在風中緩緩洞開。'],['青衣女子','帳本在我這裡。無論結局如何，我陪你進去。']]},
+11:{intro:[['旁白','司禮監深處，燈火通明。廠公端坐簾後，把玩著一枚玉扳指。'],['廠公','來了。咱家等你們很久了。'],['青衣女子','我父親的名字，在你的朱筆下。'],['廠公','哦？你是那個帳房的女兒。咱家記得他。圈他名字那天，筆在紙上懸了半炷香。一手好字，落在名冊上，可惜了。'],['青衣女子','可惜？你也說可惜？'],['廠公','可惜，也還是圈了。天下的窟窿那麼大，總得有人去填。他不肯，咱家就只能找肯的人。'],['墨影劍客','窟窿是你們挖的。'],['廠公','誰挖的，不重要。天一塌，先死的是百姓。咱家把它改成天災，這朝廷才能再撐一年，兩年，三十年。你以為，它是靠清官撐起來的？'],['墨影劍客','你的帳，今日清算。'],['廠公','憑你？咱家替這座朝廷擦了三十年的血，豈會敗給一個江湖人？']],boss:[['廠公','來人！']],end:[['旁白','廠公倒在朱筆與帳冊之間，玉扳指滾落階前，碎成兩半。'],['廠公','咱家……不過是……這朝廷養出來的一條狗……'],['墨影劍客','誰養的？說！'],['廠公','咱家……不會說……說了……你們，活不過今夜……'],['旁白','他的手在帳冊上摸索，停在最末一頁。'],['廠公','這一頁……是你父親的字。這麼多年，咱家沒敢燒。'],['青衣女子','……為什麼不燒？'],['廠公','咱家不是好人。留著它，是怕哪天牽繩的人，要咱家的命。……沒想到，先來的，是你們。'],['青衣女子','你圈他名字的時候，手抖了嗎？'],['廠公','……抖了。所以這一頁，咱家沒敢燒。'],['旁白','青兒翻開末頁。那是一頁泛黃的原稿，筆跡端正，稅銀的缺口一筆一筆，寫得清清楚楚。頁角，蓋著半枚被朱筆塗去的印。'],['青衣女子','……是爹的字。'],['廠公','那印……不是咱家的。咱家，從來不敢在這一頁上蓋印。'],['旁白','廠公閉上眼的那一刻，簾外傳來腳步聲，清流領袖與禁軍趕到。'],['旁白','禁軍副統領的目光，在帳冊與屍身之間停了一瞬。那目光裡，沒有半分驚訝。少年心頭一沉，卻抓不住是哪裡不對。']]}
 });{const d=c.dlg[11],raw=JSON.stringify(d.end);window.NM8=()=>'禁軍副統領';const _ll=loadLevel;loadLevel=function(){if(PART===2)d.end=JSON.parse(raw.split('禁軍統領').join(NM8()));return _ll.apply(this,arguments)}}c.gch[11]=()=>({t:'宦官的下場',a:'廠公臨終不吐一字。罪證在手，百官在側，朝廷該如何收場？',o:[
- {t:'把罪證交給朝廷，依法審判',f:()=>{let p1=null;try{p1=JSON.parse(localStorage.getItem('inkP1')||'null')}catch(e){}const sp1=(p1&&p1.sp)||[],N1=sp1.filter(v=>v===1||v===3).length,fn=[];for(let i=0;i<22&&fn.length<4;i++)if((sp1[i]===1||sp1[i]===3)&&i!==17&&CHAPTERS[1].ally[i])fn.push(CHAPTERS[1].ally[i].n);const ok=N1+SPN()>=14&&!(p1&&p1.end==='B');BR.spOK=N1+SPN()>=14;BR.end=ok?'D2':'D1';const A=[['旁白','少年把帳本與名單'+(SPARED[9]===1?'、大內總管獻上的宮中名冊':'')+'呈上，青兒親手翻開父親那一頁。清流領袖以三十年清名擔保，三司會審，一個不漏。'],[NM8(),'帳本事關重大，今夜由末將率禁軍看守，送刑部封存。'],['旁白','少年握著帳本，想起那一瞬毫無驚訝的目光，遲遲沒有鬆手。'],['清流領袖','你若連朝廷法度都不信，這案子，就只剩刀能審了。老夫以三十年清名擔保。'],['旁白','少年終於鬆手。他解下劍，交到'+NM8()+'手中：「廠公是我殺的，這罪我認。帳，請諸位審。」'],['旁白','當夜，禁軍看守封存的刑部走了水。帳本、名單、口供，燒得只剩一地灰。'],['旁白','罪名早已擬好，只等廠公一死。天亮時，一道懿旨自慈寧宮傳出：墨影劍客勾結魔宮餘孽，弒殺朝廷重臣，謀逆作亂；青衣女子為其同黨；清流領袖結黨包庇，一併收押。'],['青衣女子','真的那本……被人燒了。他們早就等在這裡。'],['清流領袖','老夫查了三十年的案，到頭來，審的是自己。'],['旁白','三日後，午門。監斬的是當朝國舅，太后的親兄。帳冊上被朱筆塗去的那半枚印，正是他府上的。外戚諸府的老爺們，在棚下看熱鬧。']];const B=ok?[['旁白','鼓聲未落，人群裡忽然揚起一面白旗。被放過的人，一個接一個從人群裡走了出來：'+(fn.length?fn.join('、')+'……':'酒仙、老匠……')+'。'],['旁白','刑場大亂。刀落下前一瞬，少年、青兒、清流領袖，被人從斷頭台上拖了下來。'],['清流領袖','老夫斷了三十年的案，今日才知道，天下還有人，肯為「公道」二字拔刀。'],['青衣女子','走！人還在，帳，就還有人記得！'],['旁白','一行人在被放過的人護送下，連夜出了京。懸賞告示貼滿了城門，可京城裡，國舅的臉色，一夜比一夜難看。'],['墨影劍客','廠公只是條狗。牽繩的人，總有一天要露面。']]:[['墨影劍客','廠公說得對……他只是條狗。'],['旁白','鼓聲三響，劊子手高舉鬼頭刀。台下沒有白旗，沒有一個人出聲。'],['旁白','刀懸在半空。監斬台上，國舅緩緩抬起了手。']];return{tx:ok?'劫法場':'午門問斬',l:A.concat(B)}}},
+ {t:'把罪證交給朝廷，依法審判',f:()=>{let p1=null;try{p1=JSON.parse(localStorage.getItem('inkP1')||'null')}catch(e){}const sp1=(p1&&p1.sp)||[],N1=sp1.filter(v=>v===1||v===3).length,fn=[];for(let i=0;i<22&&fn.length<4;i++)if((sp1[i]===1||sp1[i]===3)&&i!==17&&CHAPTERS[1].ally[i])fn.push(CHAPTERS[1].ally[i].n);const ok=N1+SPN()>=14&&!(p1&&p1.end==='B');BR.spOK=N1+SPN()>=14;BR.end=ok?'D2':'D1';const A=[['旁白','少年把帳本與名單'+(SPARED[9]===1?'、大內總管獻上的宮中名冊':'')+'呈上，青兒親手翻開父親那一頁。清流領袖以三十年清名擔保，三司會審，一個不漏。'],[NM8(),'帳本事關重大，今夜由末將率禁軍看守，送刑部封存。'],['旁白','少年握著帳本，想起那一瞬毫無驚訝的目光，遲遲沒有鬆手。'],['清流領袖','你若連朝廷法度都不信，這案子，就只剩刀能審了。老夫以三十年清名擔保。'],['旁白','少年終於鬆手。他解下劍，交到'+NM8()+'手中：「廠公是我殺的，這罪我認。帳，請諸位審。」'],['旁白','當夜，由禁軍看守的刑部庫房走了水。帳本、名單、口供，燒得只剩一地灰。'],['旁白','罪名早已擬好，只等廠公一死。天亮時，一道懿旨自慈寧宮傳出：墨影劍客勾結魔宮餘孽，弒殺朝廷重臣，謀逆作亂；青衣女子為其同黨；清流領袖結黨包庇，一併收押。'],['青衣女子','真的那本……被人燒了。他們早就等在這裡。'],['清流領袖','老夫查了三十年的案，到頭來，審的是自己。'],['旁白','三日後，午門。監斬的是當朝國舅，太后的親兄。帳冊上被朱筆塗去的那半枚印，正是他府上的。外戚諸府的老爺們，在棚下看熱鬧。']];const B=ok?[['旁白','鼓聲未落，人群裡忽然揚起一面白旗。被放過的人，一個接一個從人群裡走了出來：'+(fn.length?fn.join('、')+'……':'酒仙、老匠……')+'。'],['旁白','刑場大亂。刀落下前一瞬，少年、青兒、清流領袖，被人從斷頭台上拖了下來。'],['清流領袖','老夫斷了三十年的案，今日才知道，天下還有人，肯為「公道」二字拔刀。'],['青衣女子','走！人還在，帳，就還有人記得！'],['旁白','一行人在被放過的人護送下，連夜出了京。懸賞告示貼滿了城門，可京城裡，國舅的臉色，一夜比一夜難看。'],['旁白','城外的坡上，風裡還帶著刑部那場火的焦味。青兒回頭望了一眼京城，手心的銅鈴，被她握得發燙。'],['青衣女子','帳本燒了，名單燒了。可我是帳房的女兒，我爹那一頁，一筆一畫，我都背得下來。'],['清流領袖','老夫斷了三十年的案，頭一回，肯信一個證人的記性勝過一本帳。'],['墨影劍客','你不怕？通緝的告示上，有你的名字。'],['青衣女子','怕。可我不想再替誰的朱筆記帳了。往後，我記的，是被放過的人，和他們還你的這一回。'],['旁白','她把銅鈴繫回腰間，抬頭望向白旗護著的長路。這一回，她不是被人救走的帳房，是帶著真帳上路的證人。'],['墨影劍客','廠公只是條狗。牽繩的人，總有一天要露面。'],['青衣女子','到那天，我在你身邊，替你念帳。'],['旁白','後來，少年帶著這群被放過的人，立下一個新的組織，名叫白旗盟：不為私仇，只為公道。'],['旁白','盟規只有一條，凡是被朝廷冤枉的人，盟裡都收。他們開倉放糧，翻查舊案，一城一城地把真帳攤在百姓面前。'],['旁白','國舅的懸賞告示仍貼在城門，卻再沒人替朝廷去領賞。那一年，白旗在各州插起，朝廷的根基，一寸一寸鬆動。']]:[['墨影劍客','廠公說得對……他只是條狗。'],['旁白','鼓聲三響，劊子手高舉鬼頭刀。台下沒有白旗，沒有一個人出聲。'],['旁白','刀懸在半空。監斬台上，國舅緩緩抬起了手。']];return{tx:ok?'劫法場':'午門問斬',l:A.concat(B)}}},
  {t:'帶青兒連夜出京，隱姓埋名',f:()=>{BR.end='D4';return{tx:'隱姓埋名',l:[['旁白','百官散去後，少年在殿中站了很久。廠公臨終那句「活不過今夜」，一直在耳邊轉。'],['旁白','少年想起'+NM8()+'那一瞬毫無驚訝的目光：狗死了，牽繩的人，卻一點也不意外。'],['旁白','少年先去找清流領袖，勸他帶著帳本，連夜一同出京。'],['清流領袖','老夫查了三十年，三十年清名，不信這朝廷敢動。帳本是證物，離了朝堂，就成了贓物，只能留在老夫手裡。'],['墨影劍客','廠公說，活不過今夜。那不是氣話。'],['清流領袖','老夫若走，這案子就沒人審了。你帶青兒走，不必管老夫。'],['旁白','少年勸不動，只得把帳本留下。他回頭對青兒說：「人，跟我走，今夜就走。」'],['青衣女子','可是清流大人他們……'],['墨影劍客','他不肯走，我們不能陪他賭。我信不過這座宮。'],['旁白','二人換上粗布衣裳，混在出城的流民裡，連夜出了京。'],['旁白','三日後，身後傳來消息：刑部失火，帳本無存。又過數日，城門貼出告示，清流領袖及其同黨，問斬午門；墨影劍客與青衣女子，畫影圖形，通緝天下。'],['青衣女子','要是我們留下……'],['墨影劍客','留下，這張告示上，就是三個人的名字，而且，都在刑場上。'],['旁白','南方一座小鎮，多了一對教書與打鐵的外鄉人。沒有人知道，那位沉默的鐵匠，曾是名動江湖的墨影劍客。'],['旁白','兵器埋在後院的桂花樹下。有人問起來歷，只說是路過的逃難人。江湖再無那個名字，可京城裡，有人夜夜睡不安穩。']]}}},
  {t:'交出證據，轉身離去',f:()=>{BR.end='D3';return{tx:'亡命天涯',l:[['旁白','少年把帳本交給青兒與清流領袖。他想起'+NM8()+'那一瞬毫無驚訝的目光，始終放不下心。'],['墨影劍客','這座宮不對勁。帳本別留在宮裡，跟我走。'],['清流領袖','老夫一走，這案子就成了畏罪潛逃。查了三十年，老夫要親眼看它過堂。'],['青衣女子','我爹的帳，我得看它審完。你先走，我隨後就到。'],['旁白','少年勸了兩次，兩人都不肯動。他終究沒有硬拉她，一個人走出了宮門。'],['旁白','少年連夜出了京。三日後，身後傳來消息：刑部失火，帳本無存。'],['旁白','又過數日，城門貼出告示：墨影劍客勾結魔宮餘孽，弒殺重臣，謀逆作亂；青衣女子、清流領袖同黨，已定斬刑，擇日問斬。'],['墨影劍客','……我該把她扛在肩上帶走的。'],['旁白','少年活了下來，背上多了一道通緝，與兩條無法歸還的人命。城外的大道上，風很冷。']]}}}
 ].filter(x=>!(STL&&x.t==='把罪證交給朝廷，依法審判')).map(x=>{if(!STL)return x;const f0=x.f;
- if(x.t==='帶青兒連夜出京，隱姓埋名')return{t:x.t,f:()=>{const r=f0();r.l=[['旁白','廠公倒下後，少年在殿中站了很久。廠公臨終那句「活不過今夜」，一直在耳邊轉。'],['旁白','少年想起'+NM8()+'那一瞬毫無驚訝的目光：狗死了，牽繩的人，卻一點也不意外。'],['墨影劍客','廠公說，活不過今夜。那不是氣話。這座宮，留不得。'],['青衣女子','可是帳本……我爹那一頁……'],['墨影劍客','帳本帶在身上，人還在，帳就還在。走，今夜就走。'],['旁白','二人換上粗布衣裳，混在出城的流民裡，連夜出了京。'],['旁白','廠公的屍骨未寒，慈寧宮已下了懿旨：司禮監換了新的掌印，又是一個宦官。稅，照收；名冊上的名字，照圈。'],['旁白','三日後，城門貼出告示：墨影劍客弒殺朝廷重臣，與青衣女子一併，通緝天下。'],['青衣女子','要是我們留下……'],['墨影劍客','留下，這張告示上，就是兩個人的名字，而且，都在刑場上。'],['旁白','南方一座小鎮，多了一對教書與打鐵的外鄉人。沒有人知道，那位沉默的鐵匠，曾是名動江湖的墨影劍客。'],['旁白','兵器埋在後院的桂花樹下。有人問起來歷，只說是路過的逃難人。江湖再無那個名字。京城裡換了一個宦官，什麼也沒有變。']];return r}};
- if(x.t==='交出證據，轉身離去')return{t:x.t,f:()=>{const r=f0();r.l=[['旁白','少年把帳本交給青兒。他想起'+NM8()+'那一瞬毫無驚訝的目光，始終放不下心。'],['墨影劍客','這座宮不對勁。帳本別留在宮裡，跟我走。'],['青衣女子','我爹的帳，我得看它審完。你先走，我隨後就到。'],['旁白','少年勸了兩次，她都不肯動。他終究沒有硬拉她，一個人走出了宮門。'],['旁白','少年連夜出了京。三日後，身後傳來消息：刑部失火，帳本無存。'],['旁白','廠公的屍骨未寒，慈寧宮已下了懿旨：司禮監換了新的掌印，又是一個宦官。稅，照收；名冊上的名字，照圈。'],['旁白','又過數日，城門貼出告示：墨影劍客弒殺重臣，謀逆作亂；青衣女子同黨，已定斬刑，擇日問斬。'],['墨影劍客','……我該把她扛在肩上帶走的。'],['旁白','少年活了下來，背上多了一道通緝，與一條無法歸還的人命。城外的大道上，風很冷。']];return r}};
- return x})/* v543 結局B走屋頂暗殺：沒有蒐證、沒有證人，不能選「舉發」 */})}
+ if(x.t==='帶青兒連夜出京，隱姓埋名')return{t:x.t,f:()=>{const r=f0();r.l=[['旁白','廠公倒下後，少年在殿中站了很久。廠公臨終那句「活不過今夜」，一直在耳邊轉。'],['旁白','少年想起'+NM8()+'那一瞬毫無驚訝的目光：狗死了，牽繩的人，卻一點也不意外。'],['墨影劍客','廠公說，活不過今夜。那不是氣話。這座宮，留不得。'],['青衣女子','可是帳本……我爹那一頁……'],['墨影劍客','帳本帶在身上，人還在，帳就還在。走，今夜就走。'],['旁白','二人換上粗布衣裳，混在出城的流民裡，連夜出了京。'],['旁白','廠公的屍骨未寒，慈寧宮已下了懿旨：司禮監換了新的掌印，又是一個宦官。稅，照收；名冊上的名字，照圈。'],['旁白','三日後，城門貼出告示：墨影劍客弒殺朝廷重臣，與青衣女子一併，通緝天下。'],['青衣女子','要是我們留下……'],['墨影劍客','留下，這張告示上，就是兩個人的名字，而且，都在刑場上。'],['旁白','南方一座小鎮，多了一對教書與打鐵的外鄉人。沒有人知道，那位沉默的鐵匠，曾是名動江湖的墨影劍客。'],['旁白','兵器埋在後院的桂花樹下。有人問起來歷，只說是路過的逃難人。江湖再無那個名字。京城裡換了一個宦官，什麼也沒有變。']].concat(SPN()>=14?[['旁白','秋天，桂花落了一地。後院門口多了一封沒有署名的信：京城的稅又加了，但有幾個名字，還在偷偷替人擋著。'],['旁白','此後每年桂花開時，鎮口總有幾個路過的外鄉人，歇歇腳，喝碗茶，不問來歷，也不留名，喝完就走。'],['青衣女子','他們是來看看，你有沒有好好活著。'],['墨影劍客','……嗯。']]:SPN()>=7?[['旁白','秋天，桂花落了一地。後院門口多了一封沒有署名的信：京城的稅又加了，但有幾個名字，還在偷偷替人擋著。']]:[]);return r}};
+ if(x.t==='交出證據，轉身離去')return{t:x.t,f:()=>{const r=f0();r.l=[['旁白','少年把帳本交給青兒。他想起'+NM8()+'那一瞬毫無驚訝的目光，始終放不下心。'],['墨影劍客','這座宮不對勁。帳本別留在宮裡，跟我走。'],['青衣女子','我爹的帳，我得看它審完。你先走，我隨後就到。'],['旁白','少年勸了兩次，她都不肯動。他終究沒有硬拉她，一個人走出了宮門。'],['旁白','少年連夜出了京。三日後，身後傳來消息：刑部失火，帳本無存。'],['旁白','廠公的屍骨未寒，慈寧宮已下了懿旨：司禮監換了新的掌印，又是一個宦官。稅，照收；名冊上的名字，照圈。'],['旁白','又過數日，城門貼出告示：墨影劍客弒殺重臣，謀逆作亂；青衣女子同黨，已定斬刑，擇日問斬。'],['墨影劍客','……我該把她扛在肩上帶走的。'],['旁白','少年活了下來，背上多了一道通緝，與一條無法歸還的人命。城外的大道上，風很冷。']].concat(SPN()>=14?[['旁白','岔路口的老樹下，拴著一匹馬，鞍上放著乾糧、盤纏，還有一張字條：「江湖路遠，有人替你探過了。」'],['旁白','字條上沒有署名，只畫著一面鏢旗、一隻船槳、一副戲班的臉譜，一個一個，全是他一路上放過的人。'],['墨影劍客','……原來，我不是一個人。'],['旁白','少年翻身上馬。風還是很冷，卻不再只有他一個人在走。']]:SPN()>=7?[['旁白','岔路口的老樹下，拴著一匹馬，鞍上放著乾糧和盤纏。沒有字條，也沒有人影。'],['旁白','少年站了很久，翻身上馬。有人，還記得他。']]:[]);return r}};
+ return x}).map(x=>{const d4=x.t==='帶青兒連夜出京，隱姓埋名',d3=x.t==='交出證據，轉身離去';if(!d3&&!d4)return x;const f0=x.f;return{t:x.t,f:()=>{const r=f0();r.l=r.l.concat(d3?[['旁白','後來，通緝的告示換了一張又一張，少年始終沒有走遠。'],['旁白','帳本燒了，他就把還記得的名字，一個一個寫下來。紙燒得掉，記得的人燒不掉。'],['旁白','那年冬天，城外的破廟裡有了燈火。被冤枉的人找上門來，這一回，他沒有轉身離去。']]:[['旁白','又一年，小鎮院裡的桂花開了。青衣女子坐在窗下，把今年又加的稅，一筆一筆記進帳裡。']].concat(STL?[]:[['旁白','只是那位清流領袖，再也等不到這本帳見天日的那一天了。']]));return r}}})/* v543 結局B走屋頂暗殺：沒有蒐證、沒有證人，不能選「舉發」 */})}
 
 window.toPart2=function(){try{localStorage.setItem('inkP1',JSON.stringify({sp:SPARED.slice(),end:BR.end}))}catch(e){}
  if(!setPart(2)){window.__p2go=0;return}window.__carry={UP:UP,EQ:EQ,SW:SW,c:coin};reset();window.__p2go=0;txt('第二章　入朝篇',W/2,150,48,'#b3261e')};
@@ -8660,7 +8855,7 @@ window.toPart2=function(){try{localStorage.setItem('inkP1',JSON.stringify({sp:SP
   const b=JSON.parse(JSON.stringify(c.base)),sp=(p1&&p1.sp)||[],N=sp.filter(v=>v===1||v===3).length,nm=[],ids=[];
   for(let i=0;i<22&&nm.length<3;i++)if((sp[i]===1||sp[i]===3)&&i!==17&&CHAPTERS[1].ally[i])(nm.push(CHAPTERS[1].ally[i].n),ids.push(i));
   P2IDS=[];P2HELP=0; /* 第二章不再有第一章被放過者助陣（情理上不該出現在皇城）*/
-  if(p1)b.d[0].intro.splice(1,0,['青衣女子',N>=14?'一路上你放過的人，都在替你傳話。京城百姓已經在說，墨影劍客只斬惡人。':N>=7?'你一路放過了不少人，他們沒有忘記你。':'你一路殺得太多。京城裡傳的，是個煞星的名字。進了城，別指望有人替我們說話。']);
+  if(p1)b.d[0].intro.splice(5,0,['青衣女子',N>=14?'一路上你放過的人，都在替你傳話。京城百姓已經在說，墨影劍客只斬惡人。':N>=7?'你一路放過了不少人，他們沒有忘記你。':'你一路殺得太多。京城裡傳的，是個煞星的名字。進了城，別指望有人替我們說話。']);
   if(p1&&sp[17]===2){b.l[7].boss.name='蓑衣刀客';b.d[7]={intro:[['旁白','暗渠水聲潺潺，一個披蓑衣的刀客，立在斷水閘前。'],['蓑衣刀客','我是修羅的同門。他死前託我，若你走到這裡，替他把這條路清乾淨。'],['墨影劍客','他是我師兄……我很抱歉。'],['蓑衣刀客','不必道歉。他最後的話是：師父沒有白死。證明給我看。']],boss:[['蓑衣刀客','來！']],end:[['旁白','刀客收刀入鞘，轉身扳動閘門，渠水轟然退去，露出一條通往宮牆的暗道。'],['蓑衣刀客','東廠的人快追來了。這條路，我替你守。'],['旁白','少年想再開口，刀客已把閘門在身後關上。']]}}
   c.dlg=b.d;c.levels=b.l};
  {const _u=upd;upd=function(dt){_u(dt);
@@ -8705,7 +8900,7 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
   STL=!!(p1&&p1.end==='B');STK=0;STA=0;
   /* v417 第二章關主強化：血量 x1.4、傷害 x1.25（調整這兩個數字即可） */
   const BHP=1.4,BDM=1.25;if(c.levels)for(const lv of c.levels)if(lv&&lv.boss){if(lv.boss.hp)lv.boss.hp=Math.round(lv.boss.hp*BHP);lv.boss.dmx=Math.round((lv.boss.dmx||1)*BDM*100)/100}
-  if(STL){P2HELP=0;P2IDS=[];if(c.dlg&&c.dlg[0]&&c.dlg[0].intro)c.dlg[0].intro.splice(2,0,['青衣女子','這次你沒帶人。一路上別硬闖，躲開巡邏，從背後下手；真被發現了，再拔劍。'])
+  if(STL){P2HELP=0;P2IDS=[];if(c.dlg&&c.dlg[0]&&c.dlg[0].intro)c.dlg[0].intro.splice(6,0,['青衣女子','這次你沒帶人。一路上別硬闖，躲開巡邏，從背後下手；真被發現了，再拔劍。'])
    /* v543 結局B 專屬：第一關改為「翻牆潛入」，最終關改為「刺殺廠公」（開戰先吃一記背刺） */
    const w=c.levels&&c.levels.find(l=>l&&l.name==='京城南門');if(w){w.name='京城城牆';w.tag='牆';if(w.boss)w.boss.sh='……就在這兒了斷。';w.g0=520;w.g1=720;if(w.boss)w.boss.mn=[]}
    if(c.dlg&&c.dlg[1]){c.dlg[1].intro=[['旁白','京城南門前，城門緊閉，守軍逐一盤查，每個人身上都要搜出銀子才肯放行。'],['青衣女子','正門走不了。名冊上記著每一個進出的人。不過我打聽過，守門千戶每晚都支開手下，獨自在城頭點收私錢。'],['墨影劍客','那就不走正門。'],['旁白','少年解下腰間索鉤，擲上三丈城牆，抓緊繩索翻身而上，伏在垛口的陰影裡。'],['旁白','巡夜的守門千戶獨自走到這一段城牆。更鼓正響，風聲蓋過了所有動靜。'],['守門千戶','什麼——'],['墨影劍客','（劍已抵在喉前）別出聲。']];
@@ -8806,36 +9001,60 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
  const ydMix=y=>{y+=ydOY;const a=0.2*Math.min(1,Math.max(0,y)/GY);return `rgb(${(239*(1-a)+240*a)|0},${(231*(1-a)+170*a)|0},${(210*(1-a)+90*a)|0})`};
  const ydBkR=(c,x0,y0,x1,y1)=>{const q=c.createLinearGradient(0,y0,0,y1);q.addColorStop(0,ydMix(y0));q.addColorStop(1,ydMix(y1));c.fillStyle=q;c.fillRect(x0,y0,x1-x0,y1-y0)};
  const ydBkP=(c,pts)=>{const ys=pts.map(t=>t[1]),a=Math.min(...ys),b=Math.max(...ys),q=c.createLinearGradient(0,a,0,b+.01);q.addColorStop(0,ydMix(a));q.addColorStop(1,ydMix(b));c.fillStyle=q;c.beginPath();pts.forEach((t,i)=>i?c.lineTo(t[0],t[1]):c.moveTo(t[0],t[1]));c.closePath();c.fill()};
+ const ydBkMRoof=(c,x,y,w,h)=>ydBkP(c,mroofP(x,y,w,h));
  const ydBkRoof=(c,x,y,w,h)=>{const L=x-w/2-16,Rt=x+w/2+16;ydBkP(c,[[L,y-6],[x-w/2+8,y+2],[x-w/4,y-h*.5],[x,y-h],[x+w/4,y-h*.5],[x+w/2-8,y+2],[Rt,y-6],[x+w/2-4,y+6],[x,y+6],[x-w/2+4,y+6]])};
+ /* ---------- v544 第二章第一關（京郊驛道）界畫建築：需搭配場景內的不透明底襯（ydBk*） ---------- */
+ const ydBkJ=(c,x,y,w,h)=>{ydBkP(c,jroofP(x,y,w,h));ydBkR(c,x-w/2,y,x+w/2,y+5)};
+ /* 烽燧：夯土收分臺身、磚縫、垛口、小門洞（頂在 y=238，烽煙位置不變） */
+ const ydBeacon=(c,x)=>{ydBkP(c,[[x-11,296],[x-8,238],[x+8,238],[x+11,296]]);jpoly(c,[[x-10,296],[x-7,246],[x+7,246],[x+10,296]],'126,114,96',.92,.85,1.1);for(let y=256;y<296;y+=9)jln(c,x-9,y,x+9,y,.8,.3);
+  jrect(c,x-10,242,20,4,jcD,.7,.85,.9);for(let k=0;k<3;k++)jrect(c,x-7+k*5.5,238,3.5,5,jcS,.62,.85,.9);jrect(c,x-2.5,282,5,14,'30,24,20',.78,.85,.9)};
+ /* 驛站：台基踏跺、朱柱、格扇窗（窗位與動態燈光對齊）、板門、斗拱、廡殿頂、煙囪、拴馬樁 */
+ const ydStation=(c,x)=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,98,5,0,0,TAU);c.fill();
+  ydBkR(c,x-62,GY-70,x+62,GY);ydBkJ(c,x,GY-83,152,24);
+  jbase(c,x,140,6,22);jrect(c,x-62,GY-66,124,60,jcW,.55,.85,1);jwin(c,x-34,GY-52,26,22);jwin(c,x+8,GY-52,26,22);jdoor(c,x,GY-28,30,22);
+  for(const q of[-62,-37,37,62])jpil(c,x+q,GY-66,GY-6,5);iplaque(c,x,GY-63,16,16,'驛',13);
+  jbeam(c,x-68,x+68,GY-72,8);for(let q=-60;q<=60;q+=20)jdg(c,x+q,GY-72,5.5);
+  jroof(c,x,GY-83,152,24);jrect(c,x+33,GY-122,10,22,'96,90,86',.95,.85,1);jrect(c,x+31,GY-124,14,3,jcD,.95,.85,1);
+  ilantern(c,x-64,GY-46);ilantern(c,x+64,GY-46);
+  for(const dx of[92,126])jrect(c,x+dx-2,GY-34,4,34,'120,84,50',.85,.85,.9);jrect(c,x+88,GY-32,42,4,'120,84,50',.85,.85,.9);
+  blot(c,x+150,GY-3,6,.3,1);sflag(c,x-86,122,.5,IKR(.5))};
+ /* 長亭：四柱歇山亭，欄杆、額枋、斗拱、匾額 */
+ const ydPavilion=(c,x)=>{c.fillStyle=IKW(.1);c.beginPath();c.ellipse(x,GY-2,66,4,0,0,TAU);c.fill();
+  ydBkJ(c,x,GY-82,124,22);
+  for(const dx of[-46,46]){jpil(c,x+dx,GY-72,GY-8,6);jrect(c,x+dx-7,GY-8,14,8,jcS,.72,.85,1)}
+  jrect(c,x-46,GY-36,92,3,jcZ,.85,.85,.9);jrect(c,x-46,GY-22,92,2.5,jcZ,.85,.85,.9);for(let k=-42;k<=42;k+=8)jln(c,x+k,GY-33,x+k,GY-22,1.1,.7);
+  jbeam(c,x-54,x+54,GY-72,7);for(let q=-48;q<=48;q+=24)jdg(c,x+q,GY-72,5);
+  iplaque(c,x,GY-62,36,16,'長亭',11);jroof(c,x,GY-82,124,22)};
+ /* 里程碑：圭首石碑、須彌座 */
+ const ydMile=(c,x)=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,26,3,0,0,TAU);c.fill();
+  ydBkP(c,[[x-16,GY],[x-16,GY-8],[x-12,GY-8],[x-12,GY-54],[x-8,GY-62],[x+8,GY-62],[x+12,GY-54],[x+12,GY-8],[x+16,GY-8],[x+16,GY]]);jrect(c,x-16,GY-8,32,8,jcS,.8,.85,1);jrect(c,x-12,GY-54,24,46,jcS,.72,.85,1.1);jpoly(c,[[x-12,GY-54],[x-8,GY-62],[x+8,GY-62],[x+12,GY-54]],jcS,.72,.85,1.1);
+  c.fillStyle=jcK(.85);c.font='bold 10px KaiTi,STKaiti,\'Noto Serif TC\',serif';c.textAlign='center';c.textBaseline='middle';[...'京師三十里'].forEach((ch,i)=>c.fillText(ch,x,GY-49+i*9.2));
+  blot(c,x+20,GY-3,5,.3,1)};
+ /* 官倉：兩間倉房，通風窗、板門貼封條、廡殿頂 */
+ const ydGranary=(c,x)=>{c.fillStyle=IKW(.14);c.beginPath();c.ellipse(x,GY-2,100,5,0,0,TAU);c.fill();
+  for(const dx of[-42,42]){const sx=x+dx;ydBkR(c,sx-28,GY-58,sx+28,GY);ydBkJ(c,sx,GY-63,56,22);
+   jrect(c,sx-30,GY-4,60,4,jcS,.7,.85,1);jrect(c,sx-26,GY-52,52,48,jcW,.6,.85,1);for(let k=0;k<3;k++)jrect(c,sx-18+k*13,GY-46,8,8,'60,48,40',.7,.8,.8);
+   jdoor(c,sx,GY-34,26,30);jpil(c,sx-26,GY-52,GY-4,4);jpil(c,sx+26,GY-52,GY-4,4);jbeam(c,sx-28,sx+28,GY-58,6);jroof(c,sx,GY-63,56,22);
+   c.strokeStyle=IKR(.75);c.lineWidth=3;c.beginPath();c.moveTo(sx-22,GY-44);c.lineTo(sx+22,GY-12);c.moveTo(sx+22,GY-44);c.lineTo(sx-22,GY-12);c.stroke();iseal(c,sx-6,GY-32,12)}
+  iplaque(c,x,GY-24,30,16,'官倉',11)};
+ /* 官告示牌：兩朱柱、額枋、小瓦頂 */
+ const ydBoard=(c,x)=>{jpil(c,x-18,GY-86,GY,5);jpil(c,x+18,GY-86,GY,5);jrect(c,x-24,GY-82,48,60,'240,232,212',.92,.85,1.3);
+  c.fillStyle=IKW(.9);c.font='bold 13px KaiTi,STKaiti,\'Noto Serif TC\',serif';c.textAlign='center';c.textBaseline='middle';[...'官糧重地'].forEach((ch,i)=>c.fillText(ch,x,GY-74+i*13));
+  iseal(c,x+9,GY-30,10);jbeam(c,x-28,x+28,GY-90,5);jroof(c,x,GY-95,60,10)};
  const ydScene=()=>{
   /* 遠景 a：遠山＋兩座烽燧 */
   const A=L4(c=>{c.drawImage(L1,0,0);mist(c,GY-40,80,.3)});
   /* 遠景 b：近山＋官道楊樹行列＋烽燧孤煙 */
   const B=L4(c=>{c.drawImage(L2,0,0);
-   for(const x of[300,1010])wr(x,x=>{c.fillStyle=ik(.3,'44,34,28');c.fillRect(x-6,246,12,50);c.fillRect(x-9,242,18,5);c.fillStyle=ik(.34,'60,40,30');c.fillRect(x-7,238,14,4)});
+   for(const x of[300,1010])wr(x,x=>ydBeacon(c,x));
    for(let i=0;i<16;i++){const x=i*92+R(-12,12),h=R(62,92);c.strokeStyle=ik(.26,'38,34,26');c.lineWidth=2;c.beginPath();c.moveTo(x,GY-6);c.lineTo(x,GY-h*.7);c.stroke();c.fillStyle=ik(.2,'40,48,32');c.beginPath();c.ellipse(x,GY-h*.72,6.5,h*.34,0,0,TAU);c.fill()}
    mist(c,GY-36,60,.32)});
   /* 中景 c：驛站、長亭、里程碑、封條官倉、柳樹 */
   const C=L4(c=>{
-   wr(330,x=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,98,5,0,0,TAU);c.fill();
-    ydBkR(c,x-62,GY-70,x+62,GY);ydBkRoof(c,x,GY-68,152,30);ibody(c,x,124,GY-70,GY,.5);ilit(c,x-34,GY-52,26,22);ilit(c,x+8,GY-52,26,22);iroof(c,x,GY-68,152,30,.58);
-    c.fillStyle=IKW(.6);c.fillRect(x+33,GY-102,10,20);c.fillStyle=IKW(.72);c.fillRect(x+31,GY-104,14,3);
-    iplaque(c,x,GY-62,40,20,'驛',15);ilantern(c,x-64,GY-46);ilantern(c,x+64,GY-46);
-    stroke(c,x+92,GY,x+92,GY-34,3,IKW(.6));stroke(c,x+126,GY,x+126,GY-34,3,IKW(.6));stroke(c,x+90,GY-30,x+128,GY-30,2.4,IKW(.6));
-    blot(c,x+150,GY-3,6,.3,1);sflag(c,x-86,122,.5,IKR(.5))});
-   wr(760,x=>{c.fillStyle=IKW(.1);c.beginPath();c.ellipse(x,GY-2,66,4,0,0,TAU);c.fill();
-    ydBkRoof(c,x,GY-82,124,26);for(const dx of[-46,46])ipillar(c,x+dx,GY-84,GY,7,.52);
-    iwash(c,[[x-52,GY-50],[x+52,GY-50],[x+52,GY-45],[x-52,GY-45]],.4,'24,22,20');
-    iroof(c,x,GY-82,124,26,.56);iplaque(c,x,GY-72,36,16,'長亭',11)});
-   wr(1040,x=>{c.fillStyle=IKW(.12);c.beginPath();c.ellipse(x,GY-2,26,3,0,0,TAU);c.fill();
-    ydBkR(c,x-13,GY-60,x+13,GY);iwash(c,[[x-12,GY-60],[x+12,GY-60],[x+13,GY],[x-13,GY]],.56,'30,28,26');c.beginPath();c.arc(x,GY-60,12,Math.PI,TAU);c.fillStyle=IKW(.5);c.fill();
-    c.fillStyle=IKP(.85);c.font='bold 10px KaiTi,STKaiti,\'Noto Serif TC\',serif';c.textAlign='center';c.textBaseline='middle';[...'京師三十里'].forEach((ch,i)=>c.fillText(ch,x,GY-52+i*10));
-    blot(c,x+20,GY-3,5,.3,1)});
-   wr(1250,x=>{c.fillStyle=IKW(.14);c.beginPath();c.ellipse(x,GY-2,92,5,0,0,TAU);c.fill();
-    for(const dx of[-36,36]){const sx=x+dx;ydBkR(c,sx-26,GY-50,sx+26,GY);ydBkP(c,[[sx-32,GY-48],[sx,GY-86],[sx+32,GY-48]]);iwash(c,[[sx-24,GY-50],[sx+24,GY-50],[sx+26,GY],[sx-26,GY]],.54,'34,28,22');
-     c.fillStyle=ik(.6,'46,36,24');c.beginPath();c.moveTo(sx-32,GY-48);c.lineTo(sx,GY-86);c.lineTo(sx+32,GY-48);c.closePath();c.fill();
-     c.strokeStyle=IKR(.75);c.lineWidth=3;c.beginPath();c.moveTo(sx-22,GY-44);c.lineTo(sx+22,GY-12);c.moveTo(sx+22,GY-44);c.lineTo(sx-22,GY-12);c.stroke();iseal(c,sx-6,GY-32,12)}
-    iplaque(c,x,GY-24,38,16,'官倉',11)});
+   wr(330,x=>ydStation(c,x));
+   wr(760,x=>ydPavilion(c,x));
+   wr(1040,x=>ydMile(c,x));
+   wr(1250,x=>ydGranary(c,x));
    for(const x of[110,560,900,1390])willow(c,x,R(140,180),6,.4);
    mist(c,GY-20,60,.22)});
   /* 近景 d：流民、翻倒獨輪車、官告示牌、破袋流米 */
@@ -8844,10 +9063,7 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
    wr(420,x=>{/* 翻倒獨輪車 */c.save();c.translate(x,GY-4);c.rotate(-.5);c.fillStyle=IKW(.6);c.fillRect(-26,-10,52,8);c.fillRect(-30,-14,6,14);c.restore();
     c.strokeStyle=IKW(.6);c.lineWidth=2.4;c.beginPath();c.arc(x+22,GY-14,14,0,TAU);c.stroke();c.lineWidth=1.2;for(let i=0;i<8;i++){const a=i*.785;c.beginPath();c.moveTo(x+22,GY-14);c.lineTo(x+22+Math.cos(a)*14,GY-14+Math.sin(a)*14);c.stroke()}
     stroke(c,x-34,GY-6,x-52,GY-18,2.4,IKW(.55));c.fillStyle='rgba(250,246,230,.9)';for(let i=0;i<9;i++){c.beginPath();c.ellipse(x-18+R(-16,18),GY-R(1,4),1.6,1,R(0,3),0,TAU);c.fill()}});
-   wr(870,x=>{/* 官告示牌 */stroke(c,x-18,GY,x-18,GY-70,3,IKW(.6));stroke(c,x+18,GY,x+18,GY-70,3,IKW(.6));
-    c.fillStyle=IKP(.86);c.fillRect(x-24,GY-82,48,60);c.strokeStyle=IKW(.7);c.lineWidth=1.4;c.strokeRect(x-24,GY-82,48,60);
-    c.fillStyle=IKW(.9);c.font='bold 13px KaiTi,STKaiti,\'Noto Serif TC\',serif';c.textAlign='center';c.textBaseline='middle';[...'官糧重地'].forEach((ch,i)=>c.fillText(ch,x,GY-74+i*13));
-    iseal(c,x+9,GY-30,10);iroof(c,x,GY-80,60,12,.6)});
+   wr(870,x=>ydBoard(c,x));
    wr(1320,x=>{/* 糧袋堆，最上一袋破口流米，米粒灑向路面 */
     const sack=(sx,sy,a)=>{c.fillStyle=IKP(.84);c.strokeStyle=IKW(a);c.lineWidth=1.5;c.beginPath();c.ellipse(sx,sy,15,11,0,0,TAU);c.fill();c.stroke();c.fillStyle=IKR(.7);c.fillRect(sx-4,sy-3,8,8)};
     sack(x-32,GY-11,.7);sack(x,GY-11,.7);sack(x+32,GY-11,.7);sack(x-16,GY-32,.7);sack(x+16,GY-32,.7);
@@ -8884,15 +9100,16 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
    iwash(c,[[4,by-52],[cw-4,by-52],[cw-4,by],[4,by]],.58,'46,36,30');
    c.fillStyle=ik(.42,'46,36,30');for(let x=6;x<cw-10;x+=13)c.fillRect(x,by-59,8,8);
    c.strokeStyle=IKP(.12);c.lineWidth=1;for(let y=by-40;y<by;y+=13){c.beginPath();c.moveTo(6,y);c.lineTo(cw-6,y);c.stroke()}
-   /* 中央城樓：城門洞、兩層重檐、朱柱 */
-   const gx=260;ydBkR(c,gx-66,by-84,gx+66,by);ydBkR(c,gx-48,by-122,gx+48,by-86);ydBkRoof(c,gx,by-84,128,24);ydBkRoof(c,gx,by-124,104,26);iwash(c,[[gx-62,by-84],[gx+62,by-84],[gx+66,by],[gx-66,by]],.64,'40,30,26');
+   /* 中央城樓（v546 明制）：甕城箭樓壁面多排箭窗、馬面敵台、城門洞、兩層重檐、朱柱 */
+   const gx=260;ydBkR(c,gx-66,by-84,gx+66,by);ydBkR(c,gx-48,by-122,gx+48,by-86);ydBkMRoof(c,gx,by-84,128,24);ydBkMRoof(c,gx,by-124,104,26);iwash(c,[[gx-62,by-84],[gx+62,by-84],[gx+66,by],[gx-66,by]],.64,'40,30,26');
    c.fillStyle=ik(.8,'18,14,12');c.beginPath();c.moveTo(gx-18,by);c.lineTo(gx-18,by-26);c.quadraticCurveTo(gx,by-42,gx+18,by-26);c.lineTo(gx+18,by);c.closePath();c.fill();
-   for(const dx of[-44,-20,20,44]){c.fillStyle=IKR(.34);c.fillRect(gx+dx-2,by-122,4,36)}
+   c.fillStyle=ik(.5,'18,14,12');for(let r=0;r<3;r++)for(const q of[-52,-38,-24,24,38,52])c.fillRect(gx+q-2,by-76+r*14,4,6);c.fillStyle=ik(.2,'46,36,30');for(const x of[60,110,160,360,410,460])c.fillRect(x-7,by-56,14,56);
+    for(const dx of[-44,-20,20,44]){c.fillStyle=IKR(.34);c.fillRect(gx+dx-2,by-122,4,36)}
    iwash(c,[[gx-48,by-122],[gx+48,by-122],[gx+48,by-86],[gx-48,by-86]],.38,'44,34,30');
-   iroof(c,gx,by-84,128,24,.5);iroof(c,gx,by-124,104,26,.54);
-   c.fillStyle=IKR(.5);c.beginPath();c.arc(gx,by-150,2.6,0,TAU);c.fill();
+   mroof(c,gx,by-84,128,24,.5);mroof(c,gx,by-124,104,26,.54);
+   
    /* 兩側角樓 */
-   for(const x of[34,486]){ydBkR(c,x-20,by-92,x+20,by-52);ydBkRoof(c,x,by-90,60,20);iwash(c,[[x-18,by-92],[x+18,by-92],[x+20,by-52],[x-20,by-52]],.46,'44,34,30');iroof(c,x,by-90,60,20,.52)}
+   for(const x of[34,486]){ydBkR(c,x-20,by-92,x+20,by-52);ydBkMRoof(c,x,by-90,60,20);iwash(c,[[x-18,by-92],[x+18,by-92],[x+20,by-52],[x-20,by-52]],.46,'44,34,30');c.fillStyle=ik(.5,'18,14,12');for(const[qx,qy]of[[-10,-84],[4,-84],[-10,-68],[4,-68]])c.fillRect(x+qx,by+qy,5,6);mroof(c,x,by-90,60,20,.52)}
    /* v271 暮色亮燈：城樓窗火、角樓燈籠、城牆火把 */
    glow(c,gx,by-104,54,'255,184,92',.5);
    for(const dx of[-34,-12,12,34]){c.fillStyle='rgba(255,208,120,.9)';c.fillRect(gx+dx-3,by-112,6,10)}
@@ -8930,11 +9147,11 @@ cv.addEventListener('pointerdown',e=>{if(S!=='play'||DLG||CHO)return;const x=e.o
    const fl=.7+.3*Math.sin(T*5+lx),q=g.createRadialGradient(x,238,0,x,238,20);q.addColorStop(0,`rgba(255,150,70,${.3*fl})`);q.addColorStop(1,'rgba(255,150,70,0)');g.fillStyle=q;g.fillRect(x-20,218,40,40)})};
  const ydMid=()=>{
   ydAt(330,.6,x=>{
-   ydSmoke(x+38,GY-106,{n:8,sp:.1,h:76,dr:22,w:8,r:4.5,a:.24,c:'84,70,62'});
+   ydSmoke(x+38,GY-126,{n:8,sp:.1,h:76,dr:22,w:8,r:4.5,a:.24,c:'84,70,62'});
    for(const dx of[-64,64]){const ly=GY-46,fl=.55+.25*Math.sin(T*6+dx)+.1*Math.sin(T*11+dx*.3),q=g.createRadialGradient(x+dx,ly,0,x+dx,ly,34);q.addColorStop(0,`rgba(255,170,90,${fl*.42})`);q.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=q;g.fillRect(x+dx-34,ly-34,68,68)}
    for(const dx of[-34,8]){g.fillStyle=`rgba(255,206,120,${.1+.07*Math.sin(T*2.3+dx)})`;g.fillRect(x+dx,GY-52,26,22)}
-   ydCrow(x-16,GY-91,.1);ydCrow(x+13,GY-90,.55)});
-  ydAt(760,.6,x=>ydCrow(x+4,GY-80,.3))};
+   ydCrow(x-16,GY-112,.1);ydCrow(x+13,GY-112,.55)});
+  ydAt(760,.6,x=>ydCrow(x+4,GY-109,.3))};
  const ydNear=()=>{
   ydAt(700,.75,x=>{
    const fl=.88+.12*Math.sin(T*11)+.07*Math.sin(T*23+1.3),by=GY-4;
@@ -9171,6 +9388,7 @@ const brazier=(c,x)=>{c.fillStyle='rgba(255,150,70,.16)';c.beginPath();c.ellipse
 /* v244：不透明底襯——遮住後方遠山，讓山只出現在牆／屋脊之後 */
 const nmMix=y=>{const a=0.38*Math.min(1,Math.max(0,y)/GY);return `rgb(${(239*(1-a)+70*a)|0},${(231*(1-a)+80*a)|0},${(210*(1-a)+130*a)|0})`};
 const nmBkR=(c,x0,y0,x1,y1)=>{const q=c.createLinearGradient(0,y0,0,y1);q.addColorStop(0,nmMix(y0));q.addColorStop(1,nmMix(y1));c.fillStyle=q;c.fillRect(x0,y0,x1-x0,y1-y0)};
+const nmBkMRoof=(c,x,y,w,h)=>{const pts=mroofP(x,y,w,h),q=c.createLinearGradient(0,y-h-12,0,y+7);q.addColorStop(0,nmMix(y-h-12));q.addColorStop(1,nmMix(y+7));c.fillStyle=q;c.beginPath();pts.forEach((t,i)=>i?c.lineTo(t[0],t[1]):c.moveTo(t[0],t[1]));c.closePath();c.fill()};
 const nmBkRoof=(c,x,y,w,h)=>{const L=x-w/2-16,Rt=x+w/2+16,pts=[[L,y-6],[x-w/2+8,y+2],[x-w/4,y-h*.5],[x,y-h],[x+w/4,y-h*.5],[x+w/2-8,y+2],[Rt,y-6],[x+w/2-4,y+6],[x,y+6],[x-w/2+4,y+6]],q=c.createLinearGradient(0,y-h,0,y+6);q.addColorStop(0,nmMix(y-h));q.addColorStop(1,nmMix(y+6));c.fillStyle=q;c.beginPath();pts.forEach((t,i)=>i?c.lineTo(t[0],t[1]):c.moveTo(t[0],t[1]));c.closePath();c.fill()};
 /* v272 夜空：靛藍天幕、月暈、閃爍星點、流雲（畫在遠山之後） */
 const nmSky=()=>{const mx=600,my=120;
@@ -9225,13 +9443,13 @@ const ndScene=()=>{
  const B=L4(c=>{c.drawImage(L2,0,0);
   nmBkR(c,0,GY-108,TW,GY);
   iwash(c,[[0,GY-98],[TW,GY-98],[TW,GY-30],[0,GY-30]],.5,'52,46,48');
-  c.fillStyle=ik(.46,'52,46,48');for(let x=2;x<TW;x+=14)c.fillRect(x,GY-106,8,9);
+  c.fillStyle=ik(.46,'52,46,48');for(let x=2;x<TW;x+=14)c.fillRect(x,GY-106,8,9);/* v546 明制：垛口帶射孔、宇牆壓頂、條石基座 */c.fillStyle=ik(.55,'40,36,40');c.fillRect(0,GY-98,TW,3);c.fillStyle='rgba(16,12,14,.78)';for(let x=2;x<TW;x+=14)c.fillRect(x+3,GY-103,2,4);c.fillStyle=ik(.4,'36,32,36');c.fillRect(0,GY-38,TW,8);
   /* v484 城牆立體感：女牆下陰影、磚縫、馬面墩台（間距均分 TW，接縫不錯位） */
   {const sh=c.createLinearGradient(0,GY-98,0,GY-30);sh.addColorStop(0,'rgba(24,22,34,.36)');sh.addColorStop(.2,'rgba(24,22,34,.08)');sh.addColorStop(1,'rgba(24,22,34,.3)');c.fillStyle=sh;c.fillRect(0,GY-98,TW,68);
   const nb=Math.round(TW/22),sb=TW/nb;c.strokeStyle=ik(.22,'30,26,30');c.lineWidth=1;
-  for(let r=0;r<5;r++){const y=GY-88+r*12;c.beginPath();c.moveTo(0,y);c.lineTo(TW,y);c.stroke();for(let i=(r%2)*.5;i<nb;i++){const x=i*sb;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+12);c.stroke()}}
-  const np=Math.round(TW/190),sp=TW/np;for(let i=0;i<np;i++){const x=60+i*sp;c.fillStyle=ik(.3,'40,36,40');c.fillRect(x-9,GY-100,18,70);c.fillStyle=ik(.5,'52,46,48');c.fillRect(x-11,GY-102,22,4)}}
-  for(let x=140;x<TW;x+=380)wr(x,x=>{nmBkR(c,x-24,GY-150,x+24,GY-98);nmBkRoof(c,x,GY-148,64,20);iwash(c,[[x-22,GY-150],[x+22,GY-150],[x+24,GY-98],[x-24,GY-98]],.34,'48,42,44');iroof(c,x,GY-148,64,20,.4);ilantern(c,x-16,GY-112);glow(c,x,GY-124,40,'255,176,90',.4);c.fillStyle='rgba(255,206,120,.9)';c.fillRect(x-4,GY-134,8,12)});
+  for(let r=0;r<8;r++){const y=GY-92+r*8;c.beginPath();c.moveTo(0,y);c.lineTo(TW,y);c.stroke();for(let i=(r%2)*.5;i<nb;i++){const x=i*sb;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+8);c.stroke()}}
+  const np=Math.round(TW/190),sp=TW/np;for(let i=0;i<np;i++){const x=60+i*sp;c.fillStyle=ik(.34,'40,36,40');c.fillRect(x-14,GY-100,28,70);c.fillStyle=ik(.5,'52,46,48');c.fillRect(x-16,GY-102,32,4);for(let q=-13;q<13;q+=9)c.fillRect(x+q,GY-109,6,7);c.fillStyle='rgba(16,12,14,.78)';for(let q=-13;q<13;q+=9)c.fillRect(x+q+2,GY-106,2,3)}}
+  for(let x=140;x<TW;x+=380)wr(x,x=>{nmBkR(c,x-24,GY-150,x+24,GY-98);nmBkMRoof(c,x,GY-148,64,20);iwash(c,[[x-22,GY-150],[x+22,GY-150],[x+24,GY-98],[x-24,GY-98]],.5,'48,42,44');c.fillStyle='rgba(16,12,14,.8)';for(const[qx,qy]of[[-14,-142],[8,-142],[-14,-126],[8,-126],[-14,-110],[-3,-110],[8,-110]])c.fillRect(x+qx,GY+qy,6,8);mroof(c,x,GY-148,64,20,.4);ilantern(c,x-30,GY-122);glow(c,x,GY-124,40,'255,176,90',.4);c.fillStyle='rgba(255,206,120,.9)';c.fillRect(x-3,GY-138,6,9)});
   const w=c.createLinearGradient(0,GY-16,0,GY);w.addColorStop(0,'rgba(86,104,128,0)');w.addColorStop(1,'rgba(86,104,128,.42)');c.fillStyle=w;c.fillRect(0,GY-16,TW,16);
   c.strokeStyle=IKP(.35);c.lineWidth=1;for(let i=0;i<60;i++){const x=R(0,TW),y=R(GY-14,GY-3);c.beginPath();c.moveTo(x,y);c.lineTo(x+R(10,26),y);c.stroke()}
   for(let x=60;x<TW;x+=R(90,130))willow(c,x,R(110,150),5,.3);
@@ -9262,24 +9480,38 @@ function rsNm(){NM={z:[],l:[],t:2.6,n:0,ph:0,cast:0,wl:0,wt:0,dead:0,dt:0}}rsNm(
 const drawNmGate=()=>{const x0=LEN-290;if(cam+W<x0||cam>x0+290)return;
  if(!GTC)GTC=__mkProp(-231,280,236,c=>{const gy=232;
   c.fillStyle=IKW(.14);c.beginPath();c.ellipse(140,gy-1,134,6,0,0,TAU);c.fill();
-  iwash(c,[[6,gy-98],[274,gy-98],[278,gy],[2,gy]],.58,'46,40,40');
-  c.strokeStyle=IKP(.14);c.lineWidth=1;for(let y=gy-84;y<gy;y+=14){c.beginPath();c.moveTo(4,y);c.lineTo(276,y);c.stroke()}
-  c.fillStyle=ik(.58,'46,40,40');for(let x=6;x<274;x+=14)c.fillRect(x,gy-106,8,9);
-  c.fillStyle='rgba(16,12,10,.94)';c.fillRect(100,gy-86,80,86);iwash(c,[[94,gy-96],[186,gy-96],[186,gy-86],[94,gy-86]],.7,'40,28,22');
-  iroof(c,140,gy-98,256,26,.58);
-  iwash(c,[[46,gy-166],[234,gy-166],[234,gy-122],[46,gy-122]],.46,'46,40,40');ilit(c,64,gy-156,24,20);ilit(c,192,gy-156,24,20);
-  iroof(c,140,gy-164,200,28,.6);iplaque(c,140,gy-152,54,20,'南門',14);
-  c.fillStyle=IKR(.5);c.beginPath();c.arc(140,gy-196,2.8,0,TAU);c.fill();
+  /* v546 明制城門：青磚包砌收分城台、條石基座、垛口帶射孔、券洞、重檐歇山城樓（平座欄杆、紅柱、箭窗隔扇） */
+  iwash(c,[[8,gy-98],[272,gy-98],[278,gy],[2,gy]],.62,'46,40,40');
+  c.strokeStyle=IKP(.14);c.lineWidth=1;for(let r=0;r<12;r++){const y=gy-92+r*7.6;c.beginPath();c.moveTo(4,y);c.lineTo(276,y);c.stroke();for(let x=(r%2)*9;x<278;x+=18){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+7.6);c.stroke()}}
+  c.fillStyle=ik(.5,'30,26,26');c.fillRect(2,gy-12,276,12);c.fillStyle=IKP(.16);c.fillRect(2,gy-12,276,1.2);
+  c.fillStyle=ik(.58,'46,40,40');for(let x=8;x<272;x+=14)c.fillRect(x,gy-107,8,10);
+  c.fillStyle='rgba(16,12,12,.8)';for(let x=8;x<272;x+=14)c.fillRect(x+3,gy-103,2,4);
+  c.fillStyle=ik(.62,'60,54,50');c.fillRect(6,gy-99,268,3);
+  const ar=()=>{c.beginPath();c.moveTo(100,gy);c.lineTo(100,gy-46);c.arc(140,gy-46,40,Math.PI,0);c.lineTo(180,gy);c.closePath()};
+  c.strokeStyle='rgba(128,118,104,.6)';c.lineWidth=7;ar();c.stroke();c.fillStyle='rgba(16,12,10,.94)';ar();c.fill();
+  c.strokeStyle='rgba(40,32,26,.5)';c.lineWidth=1;for(let a=Math.PI;a<TAU;a+=Math.PI/10){c.beginPath();c.moveTo(140+Math.cos(a)*36,gy-46+Math.sin(a)*36);c.lineTo(140+Math.cos(a)*47,gy-46+Math.sin(a)*47);c.stroke()}
+  iwash(c,[[50,gy-126],[230,gy-126],[230,gy-98],[50,gy-98]],.5,'46,40,40');
+  for(let k=0;k<7;k++){c.fillStyle=IKR(.42);c.fillRect(52+k*28.7,gy-126,4,28)}
+  ilit(c,96,gy-120,22,16);ilit(c,162,gy-120,22,16);
+  c.fillStyle=ik(.62,'44,38,38');c.fillRect(44,gy-130,192,5);c.strokeStyle=IKP(.2);c.lineWidth=1;c.beginPath();for(let x=48;x<236;x+=8){c.moveTo(x,gy-130);c.lineTo(x,gy-125)}c.stroke();
+  mroof(c,140,gy-130,244,24,.58);
+  iwash(c,[[72,gy-180],[208,gy-180],[208,gy-154],[72,gy-154]],.46,'46,40,40');
+  for(const px of[74,106,174,206]){c.fillStyle=IKR(.4);c.fillRect(px-2,gy-180,4,26)}
+  ilit(c,84,gy-174,20,14);ilit(c,176,gy-174,20,14);iplaque(c,140,gy-174,54,20,'南門',14);
+  mroof(c,140,gy-180,200,28,.6);
   for(const[x,y]of[[24,gy-60],[256,gy-60],[70,gy-112],[210,gy-112]])ilantern(c,x,y)});
  g.drawImage(GTC,x0,GY-231);
  for(const[lx,ly]of[[24,GY-59],[256,GY-59],[70,GY-119],[210,GY-119]]){const fl=.55+.25*Math.sin(T*5.3+lx)+.1*Math.sin(T*10+lx*.3),q=g.createRadialGradient(x0+lx,ly,0,x0+lx,ly,32);q.addColorStop(0,`rgba(255,160,84,${fl*.45})`);q.addColorStop(1,'rgba(255,160,84,0)');g.fillStyle=q;g.fillRect(x0+lx-32,ly-32,64,64)}
  for(const tx of[x0+82,x0+198]){stroke(g,tx,GY-8,tx,GY-34,3,'rgba(40,28,20,.9)');g.fillStyle='rgba(40,28,20,.95)';g.fillRect(tx-4,GY-38,8,5);const q=g.createRadialGradient(tx,GY-50,0,tx,GY-50,70);q.addColorStop(0,'rgba(255,160,80,.3)');q.addColorStop(1,'rgba(255,160,80,0)');g.fillStyle=q;g.fillRect(tx-70,GY-120,140,140);nmFlame(tx,GY-38,.85,tx*.02)}
  const k=NM.dead?1-Math.pow(1-Math.min(1,NM.dt/1.8),3):0,gx=x0+140,hw=40,hh=86;
- if(k>0){const gr=g.createLinearGradient(0,GY-hh,0,GY);gr.addColorStop(0,'rgba(255,214,120,.95)');gr.addColorStop(1,'rgba(255,170,80,.8)');g.fillStyle=gr;g.fillRect(gx-hw,GY-hh,hw*2,hh);
-  g.save();g.globalAlpha=.3*k;g.fillStyle='#ffd98a';g.beginPath();g.ellipse(gx,GY+2,100,16,0,0,TAU);g.fill();g.restore()}
- for(const s of[-1,1]){const w=hw*(1-k*.85);g.save();g.translate(gx+s*hw,GY);g.fillStyle='#8a2a22';g.strokeStyle='#1c1c1c';g.lineWidth=2;g.beginPath();g.rect(Math.min(0,-s*w),-hh,w,hh);g.fill();g.stroke();
-  g.fillStyle='#d4a73a';for(let r=0;r<4;r++)for(let q=0;q<4;q++){g.beginPath();g.arc(-s*w*(q+.5)/4,-hh+(r+.5)*hh/4,1.7,0,TAU);g.fill()}
-  g.strokeStyle='#d4a73a';g.lineWidth=2;g.beginPath();g.arc(-s*w*.85,-hh*.5,3.4,0,TAU);g.stroke();g.restore()}};
+ const arch=()=>{g.beginPath();g.moveTo(gx-hw,GY);g.lineTo(gx-hw,GY-hh+hw);g.arc(gx,GY-hh+hw,hw,Math.PI,0);g.lineTo(gx+hw,GY);g.closePath()};
+  if(k>0){const gr=g.createLinearGradient(0,GY-hh,0,GY);gr.addColorStop(0,'rgba(255,214,120,.95)');gr.addColorStop(1,'rgba(255,170,80,.8)');g.save();arch();g.clip();g.fillStyle=gr;g.fillRect(gx-hw,GY-hh,hw*2,hh);g.restore();
+   g.save();g.globalAlpha=.3*k;g.fillStyle='#ffd98a';g.beginPath();g.ellipse(gx,GY+2,100,16,0,0,TAU);g.fill();g.restore()}
+  g.save();arch();g.clip();
+  for(const s of[-1,1]){const w=hw*(1-k*.85);g.save();g.translate(gx+s*hw,GY);g.fillStyle='#8a2a22';g.strokeStyle='#1c1c1c';g.lineWidth=2;g.beginPath();g.rect(Math.min(0,-s*w),-hh,w,hh);g.fill();g.stroke();
+   g.fillStyle='#d4a73a';for(let r=0;r<5;r++)for(let q=0;q<5;q++){g.beginPath();g.arc(-s*w*(q+.5)/5,-hh+(r+.5)*hh/5,1.6,0,TAU);g.fill()}
+   g.strokeStyle='#d4a73a';g.lineWidth=2;g.beginPath();g.arc(-s*w*.85,-hh*.5,3.4,0,TAU);g.stroke();g.restore()}
+  g.restore()};
 {const _dr=drawRing;drawRing=function(){_dr();if(isNM()){nmPud();nmPool();drawNmGate()}}}
 {const _ll=loadLevel;loadLevel=function(){rsNm();const r=_ll.apply(this,arguments);if(isNM())SC=scene('nm');return r}}
 {const _r0=reset;reset=function(){rsNm();return _r0.apply(this,arguments)}}
@@ -9470,7 +9702,7 @@ const nsFar=()=>{const cnt=Math.floor(TW/240),st=TW/cnt;
   nsAt(px,.45,x=>{g.fillStyle=`rgba(255,170,90,${.09*fl})`;g.beginPath();g.arc(x,py,22,0,TAU);g.fill();g.fillStyle=`rgba(255,190,110,${.14*fl})`;g.beginPath();g.arc(x,py,11,0,TAU);g.fill()})}}};
 const nsMid=()=>{
  nsAt(300,.6,x=>{nsPuppets(x);for(const dx of[-58,58]){const ly=GY-42,fl=.55+.25*Math.sin(T*5.3+dx)+.1*Math.sin(T*10+dx*.3),q=g.createRadialGradient(x+dx,ly,0,x+dx,ly,30);q.addColorStop(0,`rgba(255,160,84,${fl*.45})`);q.addColorStop(1,'rgba(255,160,84,0)');g.fillStyle=q;g.fillRect(x+dx-30,ly-30,60,60)}});
- nsAt(700,.6,x=>{nsSmoke(x+53,GY-140,{n:8,sp:.09,h:84,dr:26,w:8,r:4.5,a:.24,c:'190,170,170'});
+ nsAt(700,.6,x=>{nsSmoke(x+53,GY-172,{n:8,sp:.09,h:84,dr:26,w:8,r:4.5,a:.24,c:'190,170,170'});
   for(const dx of[-76,76]){const ly=GY-70,fl=.55+.25*Math.sin(T*5.3+dx)+.1*Math.sin(T*10+dx*.3),q=g.createRadialGradient(x+dx,ly,0,x+dx,ly,32);q.addColorStop(0,`rgba(255,160,84,${fl*.45})`);q.addColorStop(1,'rgba(255,160,84,0)');g.fillStyle=q;g.fillRect(x+dx-32,ly-32,64,64)}
   [[-44,-86,24,22],[20,-86,24,22],[-44,-50,24,20],[20,-50,24,20]].forEach(([dx,dy,w,h],i)=>{g.fillStyle=`rgba(255,196,110,${.1+.09*Math.sin(T*2.3+i*1.7)})`;g.fillRect(x+dx,GY+dy,w,h)});
   g.save();g.beginPath();g.rect(x+20,GY-86,24,22);g.clip();const bx=x+32+Math.sin(T*.7)*6;g.fillStyle='rgba(24,16,14,.7)';g.beginPath();g.arc(bx,GY-74,3.4,0,TAU);g.fill();g.beginPath();g.moveTo(bx-6,GY-64);g.quadraticCurveTo(bx,GY-72,bx+6,GY-64);g.closePath();g.fill();g.restore()});
@@ -9484,27 +9716,51 @@ const nsPud=()=>{for(const[px,py,rx,ry]of[[130,GY+22,34,4.4],[360,GY+34,28,4],[6
   const gx=wx+Math.sin(T*.6+px)*rx*.4,ga=.3+.3*Math.sin(T*2.6+px);g.strokeStyle=`rgba(255,240,200,${ga})`;g.lineWidth=1.1;g.lineCap='round';g.beginPath();g.moveTo(gx-rx*.2,py-ry*.15);g.lineTo(gx+rx*.2,py-ry*.15);g.stroke()}};
 const nsPool=()=>{for(const lx of[100,800,1230])nsAt(lx,.75,sx=>{const fl=.88+.12*Math.sin(T*11+lx*.01)+.07*Math.sin(T*23+lx*.013);g.save();g.translate(sx+cam,GY+20);g.scale(1,.2);const q=g.createRadialGradient(0,0,0,0,0,120);q.addColorStop(0,`rgba(255,150,70,${.4*fl})`);q.addColorStop(.6,`rgba(255,140,60,${.13*fl})`);q.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=q;g.fillRect(-120,-120,240,240);g.restore()})};
 {const _p2=par;par=function(img,f){_p2(img,f);if(SC&&SC.nsx){if(img===SC.b)nsFar();else if(img===SC.c)nsMid();else if(img===SC.d)nsNear()}}}
+/* ---------- v544 第二章第三關（夜市長街）界畫建築：搭配場景內的夜色底襯（nsBk*） ---------- */
+const nsBkJ=(c,x,y,w,h)=>{const P=jroofP(x,y,w,h),q=c.createLinearGradient(0,y-h,0,y+5);q.addColorStop(0,nsMix(y-h));q.addColorStop(1,nsMix(y+5));c.fillStyle=q;c.beginPath();P.forEach((t,i)=>i?c.lineTo(t[0],t[1]):c.moveTo(t[0],t[1]));c.closePath();c.fill();c.fillRect(x-w/2,y,w,5)};
+/* v546 背景民房用的硬山剪影（與 jvTile 同形） */
+const nsBkT=(c,x,y,w,h)=>{const P=[[x-w/2-8,y],[x-w/2-2,y-h+3],[x-w*.42,y-h],[x+w*.42,y-h],[x+w/2+2,y-h+3],[x+w/2+8,y]],q=c.createLinearGradient(0,y-h,0,y+5);q.addColorStop(0,nsMix(y-h));q.addColorStop(1,nsMix(y+5));c.fillStyle=q;c.beginPath();P.forEach((t,i)=>i?c.lineTo(t[0],t[1]):c.moveTo(t[0],t[1]));c.closePath();c.fill();c.fillRect(x-w/2,y,w,5)};
+/* 皮影戲棚：台基、朱柱、暖光影幕（影幕位置與皮影動態對齊）、額枋斗拱、小瓦頂 */
+const nsBooth=(c,x)=>{nsBkR(c,x-46,GY-70,x+46,GY);nsBkJ(c,x,GY-80,104,20);
+ jrect(c,x-46,GY-8,92,8,jcS,.7,.85,1);jrect(c,x-40,GY-22,80,14,'110,80,52',.85,.88,1);jrect(c,x-34,GY-62,68,40,'255,226,160',.88,.88,1.4);jrect(c,x-31,GY-59,62,34,null,0,.45,.8);
+ for(const dx of[-40,40])jpil(c,x+dx,GY-70,GY-8,6);jbeam(c,x-46,x+46,GY-70,6);for(const q of[-40,-20,0,20,40])jdg(c,x+q,GY-70,4.5);
+ iplaque(c,x,GY-61,36,14,'影戲',11);jroof(c,x,GY-80,104,20);ilantern(c,x-58,GY-42);ilantern(c,x+58,GY-42)};
+/* 酒樓：兩層木構，樓層梁、格扇窗（窗位與動態窗火、窗內人影對齊）、板門、斗拱、廡殿頂、煙囪 */
+const nsTavern=(c,x)=>{nsBkR(c,x-76,GY-118,x+76,GY);nsBkJ(c,x,GY-129,172,26);
+ jbase(c,x,152,8,30);jrect(c,x-70,GY-110,140,48,jcW,.55,.85,1);jrect(c,x-70,GY-62,140,54,jcW,.55,.85,1);jbeam(c,x-74,x+74,GY-66,8);
+ jwin(c,x-44,GY-86,24,22);jwin(c,x+20,GY-86,24,22);jwin(c,x-44,GY-50,24,20);jwin(c,x+20,GY-50,24,20);jdoor(c,x,GY-44,28,36);
+ for(const q of[-70,-48,48,70])jpil(c,x+q,GY-110,GY-66,5);for(const q of[-70,-48,-17,17,48,70])jpil(c,x+q,GY-58,GY-8,5);
+ iplaque(c,x,GY-100,36,18,'酒',14);jbeam(c,x-76,x+76,GY-118,8);for(let q=-66;q<=66;q+=22)jdg(c,x+q,GY-118,5.5);
+ jroof(c,x,GY-129,172,26);jrect(c,x+46,GY-166,12,24,'96,90,86',.95,.85,1);jrect(c,x+44,GY-168,16,3,jcD,.95,.85,1);
+ jln(c,x-70,GY-84,x-76,GY-84,2,.8);jln(c,x+70,GY-84,x+76,GY-84,2,.8);ilantern(c,x-76,GY-70);ilantern(c,x+76,GY-70)};
+/* 糖人攤：兩柱小瓦頂、木櫃、糖人 */
+const nsCandy=(c,x)=>{for(const dx of[-30,30])jpil(c,x+dx,GY-56,GY,4);jrect(c,x-34,GY-26,68,6,'110,80,52',.85,.88,1);
+ for(let i=0;i<4;i++){jln(c,x-24+i*16,GY-26,x-24+i*16,GY-44,1.2,.7);c.fillStyle='rgba(214,150,60,.9)';c.beginPath();c.arc(x-24+i*16,GY-47,4.5,0,TAU);c.fill();c.strokeStyle=jcK(.5);c.lineWidth=.8;c.stroke()}
+ jroof(c,x,GY-56,84,14)};
+/* 布莊：三開間店面、格扇窗、板門、匾額、斗拱、小廡殿頂 */
+const nsCloth=(c,x)=>{nsBkR(c,x-52,GY-64,x+52,GY);nsBkJ(c,x,GY-71,118,22);
+ jbase(c,x,104,6,24);jrect(c,x-46,GY-56,92,50,jcW,.55,.85,1);jwin(c,x-42,GY-48,18,22);jwin(c,x+24,GY-48,18,22);jdoor(c,x,GY-34,24,28);
+ for(const q of[-46,-20,20,46])jpil(c,x+q,GY-56,GY-6,5);jbeam(c,x-52,x+52,GY-62,6);for(const q of[-46,-23,0,23,46])jdg(c,x+q,GY-62,4.5);
+ iplaque(c,x,GY-54,36,16,'布莊',11);jroof(c,x,GY-71,118,22);ilantern(c,x-52,GY-40)};
 const nsScene=()=>{
  const A=L4(c=>{c.drawImage(L1,0,0);
-  for(let x=0;x<TW-100;x+=R(60,100)){const w=R(46,80),h=R(40,86);nsBkR(c,x,GY-30-h,x+w,GY-30);nsBkRoof(c,x+w/2,GY-30-h,w+14,16);iwash(c,[[x,GY-30-h],[x+w,GY-30-h],[x+w,GY-30],[x,GY-30]],.26,'40,32,44');iroof(c,x+w/2,GY-30-h,w+14,16,.3);if(Math.random()<.7){c.fillStyle='rgba(255,196,110,.7)';c.fillRect(x+w*.3,GY-30-h*.6,6,8)}}
+  for(let x=0;x<TW-100;x+=R(60,100)){const w=R(46,80),h=R(40,86);nsBkR(c,x,GY-30-h,x+w,GY-30);nsBkT(c,x+w/2,GY-30-h,w+14,16);jnight(c,x+w/2,w,h,GY-30,16);if(Math.random()<.7){c.fillStyle='rgba(255,196,110,.7)';c.fillRect(x+w*.3,GY-30-h*.6,6,8)}}
   mist(c,GY-30,70,.3)});
  const B=L4(c=>{
-  for(let x=20;x<TW-120;x+=R(100,150)){const w=R(80,120);nsBkR(c,x,GY-100,x+w,GY-30);nsBkRoof(c,x+w/2,GY-98,w+16,20);iwash(c,[[x,GY-100],[x+w,GY-100],[x+w,GY-30],[x,GY-30]],.3,'42,34,40');iroof(c,x+w/2,GY-98,w+16,20,.36)}
+  for(let x=20;x<TW-120;x+=R(100,150)){const w=R(80,120);nsBkR(c,x,GY-100,x+w,GY-30);nsBkT(c,x+w/2,GY-100,w+14,20);jnight(c,x+w/2,w,70,GY-30,20)}
   const cnt=Math.floor(TW/240),st=TW/cnt;
   for(let i=0;i<cnt;i++){const x0=i*st,x1=x0+st,y0=GY-146,yc=GY-112;c.strokeStyle=IKW(.4);c.lineWidth=1.2;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo((x0+x1)/2,yc,x1,y0);c.stroke();
    for(const t of[.2,.5,.8]){const px=x0+(x1-x0)*t,py=(1-t)*(1-t)*y0+2*t*(1-t)*yc+t*t*y0;glow(c,px,py+16,26,'255,160,80',.34);ilantern(c,px,py+10)}}
   mist(c,GY-30,60,.3)});
  const C=L4(c=>{
-  wr(300,x=>{nsBkR(c,x-40,GY-70,x+40,GY-20);nsBkRoof(c,x,GY-68,104,22);for(const dx of[-40,40])ipillar(c,x+dx,GY-70,GY,6,.5);c.fillStyle='rgba(255,226,160,.85)';c.fillRect(x-34,GY-62,68,40);c.strokeStyle=IKW(.7);c.lineWidth=1.4;c.strokeRect(x-34,GY-62,68,40);
-   iroof(c,x,GY-68,104,22,.56);iplaque(c,x,GY-60,36,14,'影戲',11);ilantern(c,x-58,GY-42);ilantern(c,x+58,GY-42)});
-  wr(700,x=>{nsBkR(c,x-70,GY-110,x+70,GY);nsBkRoof(c,x,GY-108,172,30);ibody(c,x,140,GY-110,GY,.5);ilit(c,x-44,GY-86,24,22);ilit(c,x+20,GY-86,24,22);ilit(c,x-44,GY-50,24,20);ilit(c,x+20,GY-50,24,20);iroof(c,x,GY-108,172,30,.58);c.fillStyle=IKW(.6);c.fillRect(x+48,GY-136,10,20);c.fillStyle=IKW(.72);c.fillRect(x+46,GY-138,14,3);iplaque(c,x,GY-100,36,18,'酒',14);ilantern(c,x-76,GY-70);ilantern(c,x+76,GY-70)});
-  wr(1020,x=>{for(const dx of[-30,30])stroke(c,x+dx,GY,x+dx,GY-50,3,IKW(.6));iroof(c,x,GY-50,84,16,.54);iwash(c,[[x-34,GY-26],[x+34,GY-26],[x+34,GY-20],[x-34,GY-20]],.5,'52,38,26');
-   for(let i=0;i<4;i++){stroke(c,x-24+i*16,GY-26,x-24+i*16,GY-44,1.2,IKW(.6));c.fillStyle='rgba(214,150,60,.9)';c.beginPath();c.arc(x-24+i*16,GY-47,4.5,0,TAU);c.fill()}});
-  wr(1250,x=>{nsBkR(c,x-46,GY-64,x+46,GY);nsBkRoof(c,x,GY-62,118,24);ibody(c,x,92,GY-64,GY,.5);iroof(c,x,GY-62,118,24,.56);iplaque(c,x,GY-54,36,16,'布莊',11);ilantern(c,x-52,GY-40)});
+  wr(300,x=>nsBooth(c,x));
+  wr(700,x=>nsTavern(c,x));
+  wr(1020,x=>nsCandy(c,x));
+  wr(1250,x=>nsCloth(c,x));
   mist(c,GY-20,60,.28)});
  const D=L4(c=>{
   [60,140,196,250,320,380,440,500,630,690,760,845,880,940,1000,1060,1120,1180,1290,1340,1395].forEach((x,i)=>lw(c,x,(cc,xx)=>person3(cc,xx,i%3==1?1:0,.9,i),i%4==3?'b':'w',R(40,90)));
-  wr(560,x=>{iwash(c,[[x-54,GY-100],[x+54,GY-100],[x+54,GY],[x-54,GY]],.5,'52,44,40');
+  wr(560,x=>{jrect(c,x-54,GY-100,108,100,'112,100,88',.88,.88,1.3);jbrick(c,x-54,GY-100,x+54,GY,6,13,.3);jpoly(c,[[x-60,GY-100],[x+60,GY-100],[x+56,GY-108],[x-56,GY-108]],jcD,.9,.9,1.2);for(let k=-56;k<=56;k+=7)jln(c,x+k,GY-107,x+k*.97,GY-100,.8,.5);
    for(const[dx,dy]of[[-40,-86],[-34,-42],[30,-80],[32,-44]]){c.fillStyle=IKP(.88);c.fillRect(x+dx-9,GY+dy,18,24);c.strokeStyle=IKW(.35);c.lineWidth=1;for(let q=0;q<3;q++){c.beginPath();c.moveTo(x+dx-5+q*5,GY+dy+4);c.lineTo(x+dx-5+q*5,GY+dy+19);c.stroke()}}
    c.fillStyle=IKP(.92);c.fillRect(x-17,GY-88,34,66);c.strokeStyle=IKW(.6);c.lineWidth=1.3;c.strokeRect(x-17,GY-88,34,66);
    c.fillStyle=IKW(.9);c.font="bold 12px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';[...'官倉鼠如斗'].forEach((ch,i)=>c.fillText(ch,x,GY-80+i*12));
@@ -9518,7 +9774,7 @@ const nsScene=()=>{
 const drawNsStall=()=>{const x0=LEN-215;if(cam+W<x0||cam>x0+210)return;
  if(!STC)STC=__mkProp(-155,200,160,c=>{const gy=156;
   c.fillStyle=IKW(.14);c.beginPath();c.ellipse(100,gy-1,92,6,0,0,TAU);c.fill();
-  ipillar(c,30,gy-96,gy,6,.55);ipillar(c,170,gy-96,gy,6,.55);iroof(c,100,gy-94,190,24,.58);iplaque(c,100,gy-84,36,16,'麵',13);
+  jpil(c,30,gy-92,gy,6);jpil(c,170,gy-92,gy,6);jbeam(c,22,178,gy-96,6);jroof(c,100,gy-101,176,20);iplaque(c,100,gy-88,36,16,'麵',13);
   ibody(c,110,64,gy-40,gy,.55);c.fillStyle=IKW(.7);c.beginPath();c.ellipse(110,gy-44,26,7,0,0,TAU);c.fill();
   iwash(c,[[132,gy-34],[184,gy-34],[184,gy-28],[132,gy-28]],.6,'52,38,26');stroke(c,138,gy-28,138,gy,3,IKW(.6));stroke(c,178,gy-28,178,gy,3,IKW(.6));
   c.fillStyle='rgba(236,224,190,.55)';c.beginPath();c.ellipse(52,gy-2,38,5,0,0,TAU);c.fill();
@@ -9671,32 +9927,45 @@ const nhBeam=()=>{
  for(const[x0,w,k]of[[90,70,0],[330,90,1],[560,70,2]]){const pu=.75+.25*Math.sin(T*.5+k*2.1),q=g.createLinearGradient(x0,0,x0-150,GY);q.addColorStop(0,'rgba(255,214,150,'+.4*pu+')');q.addColorStop(1,'rgba(255,214,150,0)');g.fillStyle=q;g.globalCompositeOperation='lighter';g.beginPath();g.moveTo(x0,0);g.lineTo(x0+w,0);g.lineTo(x0+w-170,GY);g.lineTo(x0-170,GY);g.closePath();g.fill();g.globalCompositeOperation='source-over'}
  for(let i=0;i<40;i++){const x=((i*83+T*(4+i%3*3))%(W+40)),y=GY-((i*47+T*(3+i%4*2))%GY),a=.18+.4*Math.abs(Math.sin(T*.9+i*1.3));g.fillStyle='rgba(255,232,180,'+a+')';g.fillRect(x,y,1.2+i%3*.5,1.2+i%3*.5)}};
 {const _par=par;par=function(img,f){_par(img,f);if(SC&&SC.nhx){if(img===SC.a){g.save();nhShade();g.restore()}else if(img===SC.b){g.save();nhBeam();g.restore()}}}}
+/* ---------- v545 戶部衙門室內：夜宴圖式工筆重彩（細勁線描、朱砂石青赭石設色、屏風／帳榻／朱柱斗拱）；沿用界畫 j* 工具 ---------- */
+const nhScr=(c,x,pw,h,k)=>{const n=3,w2=pw*n;jrect(c,x-w2/2-4,GY-h-6,w2+8,h+6,'92,58,38',.92,.85,1.2);
+ for(let i=0;i<n;i++){const px=x-w2/2+i*pw,o=(i+k)%3*6;jrect(c,px+2,GY-h,pw-4,h-8,'230,214,172',.94,.8,.9);
+  jpoly(c,[[px+2,GY-14],[px+pw*.3,GY-h*.62-o],[px+pw*.55,GY-h*.34],[px+pw*.8,GY-h*.56+o],[px+pw-2,GY-14]],jcT,.34,0,0);
+  jpoly(c,[[px+2,GY-14],[px+pw*.45,GY-h*.3],[px+pw-2,GY-14]],jcQ,.3,0,0);
+  jln(c,px+pw*.3,GY-h*.62-o,px+pw*.55,GY-h*.34,.8,.45);jln(c,px+pw*.55,GY-h*.34,px+pw*.8,GY-h*.56+o,.8,.45)}
+ jrect(c,x-w2/2-8,GY-6,w2+16,6,'70,44,30',.92,.85,1)};
+const nhCouch=(c,x)=>{for(const dx of[-48,48])jpil(c,x+dx,GY-96,GY-22,5);jbeam(c,x-52,x+52,GY-98,6);
+ jrect(c,x-46,GY-92,92,58,'206,224,214',.22,.5,.8);for(let q=-40;q<=40;q+=10)jln(c,x+q,GY-92,x+q,GY-34,.5,.3);
+ jrect(c,x-54,GY-24,108,9,'104,66,42',.94,.88,1);for(const dx of[-48,42])jrect(c,x+dx,GY-15,6,15,'80,50,34',.94,.85,1);
+ jrect(c,x-20,GY-36,40,12,jcZ,.78,.8,.9);jrect(c,x-44,GY-33,16,9,'82,128,132',.85,.8,.9)};
 const nhScene=()=>{
- const A=L4(c=>{iwash(c,[[0,GY-190],[TW,GY-190],[TW,GY-26],[0,GY-26]],.46,'96,76,58');
-  c.strokeStyle=IKW(.12);c.lineWidth=1;for(let y=GY-180;y<GY-30;y+=16){c.beginPath();c.moveTo(0,y);c.lineTo(TW,y);c.stroke()}
-  const s=TW/Math.round(TW/170);
-  for(let x=60;x<TW;x+=s)wr(x,x=>{iwash(c,[[x-24,GY-150],[x+24,GY-150],[x+24,GY-78],[x-24,GY-78]],.36,'255,206,130');c.strokeStyle=IKW(.5);c.lineWidth=1.6;c.strokeRect(x-24,GY-150,48,72);c.lineWidth=1;c.beginPath();c.moveTo(x,GY-150);c.lineTo(x,GY-78);c.moveTo(x-24,GY-114);c.lineTo(x+24,GY-114);c.stroke();glow(c,x,GY-114,90,'255,190,110',.26)});
-  for(let x=s/2+60;x<TW;x+=s*2)wr(x,x=>{iwash(c,[[x-12,GY-140],[x+12,GY-140],[x+12,GY-92],[x-12,GY-92]],.5,'226,214,184');c.strokeStyle=IKW(.5);c.lineWidth=1.2;c.strokeRect(x-12,GY-140,24,48);c.fillStyle=IKW(.7);c.fillRect(x-1,GY-132,2,28)});
+ const A=L4(c=>{jrect(c,0,GY-190,TW,164,'216,198,160',.84,0,0);jrect(c,0,GY-64,TW,38,'122,86,56',.72,0,0);jln(c,0,GY-64,TW,GY-64,1,.6);
+  const n=Math.round(TW/170),s=TW/n;
+  for(let k=0;k<=n;k++){const x=k*s;jpil(c,x,GY-186,GY-26,7)}
+  for(let k=0;k<n;k++){const x=k*s+s/2;jwin(c,x-22,GY-150,44,66);jrect(c,x-26,GY-154,52,4,jcO,.9,.8,.9);glow(c,x,GY-117,90,'255,190,110',.26);
+   jrect(c,x-18,GY-52,36,18,jcQ,.3,.7,.8);jln(c,x-18,GY-43,x+18,GY-43,.6,.5)}
+  jbeam(c,0,TW,GY-186,9);for(let k=0;k<=n;k++){jdg(c,k*s,GY-177,5);if(k<n)jdg(c,k*s+s/2,GY-177,5)}
   mist(c,GY-30,70,.3)});
- const B=L4(c=>{iwash(c,[[0,GY-190],[TW,GY-190],[TW,GY-172],[0,GY-172]],.6,'70,34,26');
-  iwash(c,[[0,GY-92],[TW,GY-92],[TW,GY-84],[0,GY-84]],.5,'60,26,22');
-  for(let x=30;x<TW;x+=96)ipillar(c,x,GY-172,GY-26,9,.5);
-  for(let x=78;x<TW;x+=192)ilantern(c,x,GY-70);
-  for(const x of[200,760,1240])wr(x,x=>{iwash(c,[[x-46,GY-136],[x+46,GY-136],[x+46,GY-100],[x-46,GY-100]],.55,'110,66,34');c.strokeStyle=IKW(.65);c.lineWidth=1.6;c.strokeRect(x-46,GY-136,92,36);c.beginPath();c.moveTo(x-46,GY-124);c.lineTo(x+46,GY-124);c.stroke();for(let r=0;r<2;r++)for(let q=0;q<9;q++){c.fillStyle=(q+r)%3?'rgba(60,34,20,.85)':'rgba(190,60,40,.85)';c.beginPath();c.ellipse(x-38+q*9.5,GY-130+r*17,3.2,4.2,0,0,TAU);c.fill()}});
+ const B=L4(c=>{jbeam(c,0,TW,GY-172,8);
+  for(let x=30;x<TW;x+=192)jpil(c,x,GY-164,GY-26,9);
+  for(let x=126;x<TW;x+=192){jln(c,x,GY-164,x,GY-84,.8,.5);ilantern(c,x,GY-80)}
+  for(const[x,k]of[[200,0],[760,1],[1240,2]])wr(x,x=>nhScr(c,x,32,88,k));
   mist(c,GY-30,60,.3)});
  const C=L4(c=>{
-  wr(300,x=>{iwash(c,[[x-62,GY-100],[x+62,GY-100],[x+62,GY],[x-62,GY]],.5,'52,40,30');
-   for(let r=0;r<4;r++)for(let q=0;q<5;q++){const bx=x-52+q*21,by=GY-94+r*23;c.fillStyle=IKW(.55);c.fillRect(bx,by,18,20);c.fillStyle=IKP(.82);c.fillRect(bx+2,by+10,14,8);c.fillStyle=IKP(.7);c.fillRect(bx+3,by+3,3,6);if((r+q)%3===0)iseal(c,bx+9,by+3,6)}
-   iplaque(c,x,GY-114,38,14,'帳房',11)});
-  wr(700,x=>{iwash(c,[[x-56,GY-84],[x+56,GY-84],[x+56,GY],[x-56,GY]],.56,'50,46,44');c.fillStyle='rgba(16,12,10,.9)';c.fillRect(x-22,GY-60,44,60);
-   c.strokeStyle=IKR(.78);c.lineWidth=4;c.beginPath();c.moveTo(x-22,GY-56);c.lineTo(x+22,GY-6);c.moveTo(x+22,GY-56);c.lineTo(x-22,GY-6);c.stroke();iseal(c,x-6,GY-36,12);
-   iroof(c,x,GY-82,126,22,.56);iplaque(c,x,GY-74,38,14,'銀庫',11);
-   for(const[dx,dy]of[[40,0],[30,-9],[46,-9]]){c.fillStyle='rgba(214,218,226,.95)';c.strokeStyle=IKW(.6);c.lineWidth=1.2;c.beginPath();c.moveTo(x+dx-9,GY+dy-2);c.lineTo(x+dx+9,GY+dy-2);c.lineTo(x+dx+6,GY+dy-9);c.lineTo(x+dx-6,GY+dy-9);c.closePath();c.fill();c.stroke()}});
-  wr(1030,x=>{const w=150,h=86;c.fillStyle=ik(.55,'72,46,26');c.fillRect(x-w/2,GY-h-4,w,h);c.fillStyle='rgba(236,222,190,.5)';c.fillRect(x-w/2+6,GY-h+2,w-12,h-12);
-   c.strokeStyle=IKW(.7);c.lineWidth=2;c.strokeRect(x-w/2,GY-h-4,w,h);for(let r=0;r<5;r++){const ry=GY-h+8+r*15;c.beginPath();c.moveTo(x-w/2+6,ry);c.lineTo(x+w/2-6,ry);c.stroke();for(let q=0;q<7;q++){c.fillStyle=(q+r)%3?'rgba(190,60,40,.9)':'rgba(214,168,58,.95)';c.beginPath();c.ellipse(x-w/2+16+((q*17+r*11)%(w-34)),ry+(r%2?-4:4),4.5,3.4,0,0,TAU);c.fill()}}
-   stroke(c,x-w/2+4,GY-4,x-w/2-6,GY,3,IKW(.6))});
-  wr(1290,x=>{iwash(c,[[x-48,GY-92],[x+48,GY-92],[x+48,GY-8],[x-48,GY-8]],.5,'86,56,36');c.fillStyle='rgba(236,222,190,.55)';c.fillRect(x-42,GY-86,84,72);c.strokeStyle=IKW(.7);c.lineWidth=1.6;c.strokeRect(x-42,GY-86,84,72);
-   c.fillStyle=IKW(.9);c.font="bold 16px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';[...'清正'].forEach((ch,i)=>c.fillText(ch,x-16+i*0,GY-66+i*22));[...'廉明'].forEach((ch,i)=>c.fillText(ch,x+16,GY-66+i*22));iseal(c,x+26,GY-30,10)});
+  wr(300,x=>{jbeam(c,x-66,x+66,GY-106,6);jrect(c,x-62,GY-100,124,100,'120,82,52',.92,.88,1.2);
+   for(let r=0;r<4;r++)for(let q=0;q<5;q++){const bx=x-52+q*21,by=GY-94+r*23;jrect(c,bx,by,18,20,'60,40,28',.8,.8,.8);jrect(c,bx+2,by+11,14,7,'236,226,198',.95,.7,.7);jrect(c,bx+3,by+3,3,6,jcZ,.9,.5,.6);if((r+q)%3===0)iseal(c,bx+9,by+3,6)}
+   iplaque(c,x,GY-120,38,14,'帳房',11)});
+  wr(700,x=>{jbase(c,x,132,8,24);jrect(c,x-56,GY-84,112,76,'94,88,82',.92,.88,1.2);jbrick(c,x-56,GY-84,x+56,GY-8,6,13,.3);
+   jrect(c,x-22,GY-62,44,54,'28,24,22',.95,.9,1.3);c.strokeStyle='rgba(172,62,46,.88)';c.lineWidth=4;c.beginPath();c.moveTo(x-22,GY-56);c.lineTo(x+22,GY-14);c.moveTo(x+22,GY-56);c.lineTo(x-22,GY-14);c.stroke();iseal(c,x-6,GY-36,12);
+   for(const dx of[-58,58])jpil(c,x+dx,GY-84,GY-8,6);jroof(c,x,GY-84,126,20);iplaque(c,x,GY-74,38,14,'銀庫',11);
+   for(const[dx,dy]of[[78,0],[68,-9],[84,-9]]){c.fillStyle='rgba(214,218,226,.95)';c.strokeStyle=jcK(.6);c.lineWidth=1.1;c.beginPath();c.moveTo(x+dx-9,GY+dy-2);c.lineTo(x+dx+9,GY+dy-2);c.lineTo(x+dx+6,GY+dy-9);c.lineTo(x+dx-6,GY+dy-9);c.closePath();c.fill();c.stroke()}});
+  wr(1030,x=>{jrect(c,x-76,GY-52,152,7,'110,72,46',.95,.88,1.1);jrect(c,x-70,GY-45,140,6,'92,58,38',.92,.85,1);for(const dx of[-70,64])jrect(c,x+dx,GY-45,6,45,'92,58,38',.94,.85,1);
+   jrect(c,x-36,GY-66,64,14,'150,104,60',.95,.85,1);jln(c,x-36,GY-59,x+28,GY-59,.8,.6);for(let q=0;q<8;q++)for(let r=0;r<2;r++){c.fillStyle=(q+r)%3?'rgba(60,34,20,.9)':'rgba(190,60,40,.9)';c.beginPath();c.ellipse(x-30+q*8,GY-63+r*7,2.6,2.6,0,0,TAU);c.fill()}
+   for(let i=0;i<3;i++)jrect(c,x-70,GY-59-i*6,26,6,i%2?'82,128,132':'236,226,198',.95,.8,.9);
+   jln(c,x+54,GY-52,x+54,GY-70,1.6,.8);glow(c,x+54,GY-76,60,'255,190,100',.34);flame(c,x+54,GY-70,8,2.6,.9)});
+  wr(1290,x=>{jroof(c,x,GY-98,108,14);jrect(c,x-48,GY-96,96,90,'92,58,38',.92,.88,1.2);jrect(c,x-42,GY-90,84,78,'232,218,176',.94,.8,.9);
+   c.fillStyle=jcK(.9);c.font="bold 16px KaiTi,STKaiti,'Noto Serif TC',serif";c.textAlign='center';c.textBaseline='middle';[...'清正'].forEach((ch,i)=>c.fillText(ch,x-16,GY-66+i*22));[...'廉明'].forEach((ch,i)=>c.fillText(ch,x+16,GY-66+i*22));iseal(c,x+26,GY-30,10)});
+  wr(520,x=>nhCouch(c,x));
   mist(c,GY-20,60,.28)});
  const D=L4(c=>{
   for(const x of[160,880])wr(x,x=>{iwash(c,[[x-34,GY-38],[x+34,GY-38],[x+34,GY-33],[x-34,GY-33]],.7,'52,38,26');stroke(c,x-28,GY,x-28,GY-34,3,IKW(.62));stroke(c,x+28,GY,x+28,GY-34,3,IKW(.62));
@@ -9870,17 +10139,24 @@ const ngBeam=()=>{const sx=600,sy=120;g.globalCompositeOperation='lighter';
  for(const[a,b,k]of[[-460,-330,0],[-300,-170,1],[-120,0,2]]){const pu=.75+.25*Math.sin(T*.5+k*2),q=g.createLinearGradient(sx,sy,sx+(a+b)/2,GY);q.addColorStop(0,'rgba(255,230,150,'+.1*pu+')');q.addColorStop(1,'rgba(255,230,150,0)');g.fillStyle=q;g.beginPath();g.moveTo(sx-6,sy+10);g.lineTo(sx+6,sy+10);g.lineTo(sx+b,GY);g.lineTo(sx+a,GY);g.closePath();g.fill()}
  g.globalCompositeOperation='source-over'};
 {const _par=par;par=function(img,f){if(SC&&SC.ngx&&img===SC.a){g.save();ngSky();g.restore()}_par(img,f);if(SC&&SC.ngx){if(img===SC.a){g.save();ngCrane();g.restore()}else if(img===SC.b){g.save();ngBeam();g.restore()}}}}
+/* ---------- v545 國子監：白描（李公麟式）——只用勁挺墨線，不設色，淡紙色托底；樑柱、瓦壟、格扇、磚縫皆直線 ---------- */
+const bmP='240,234,216',bmR=(c,x,y,w,h,fa)=>jrect(c,x,y,w,h,bmP,fa==null?.95:fa,.85,1);
+const bmPil=(c,x,t,b,w)=>{bmR(c,x-w/2,t,w,b-t);jln(c,x-w*.2,t+2,x-w*.2,b-2,.5,.35)};
+const bmRoof=(c,x,y,w,h)=>{const P=jroofP(x,y,w,h),t=y-h,tw=w*.27;jpoly(c,P,bmP,.96,.85,1.1);
+ for(let k=-1;k<=1.001;k+=.1)jln(c,x+k*tw,t+2,x+k*(w/2+8),y-9,.6,.5);
+ jln(c,x-tw,t,x+tw,t,2.2,.85);bmR(c,x-w/2,y,w,5);for(let q=-w/2+4;q<w/2;q+=8)jln(c,x+q,y,x+q,y+5,.5,.45)};
+const bmWin=(c,x,y,w,h)=>{bmR(c,x,y,w,h,.9);c.fillStyle='rgba(255,230,160,.16)';c.fillRect(x,y,w,h);c.strokeStyle=jcK(.7);c.lineWidth=.7;c.beginPath();for(let i=1;i<4;i++){c.moveTo(x+w*i/4,y);c.lineTo(x+w*i/4,y+h)}for(let j=1;j<5;j++){c.moveTo(x,y+h*j/5);c.lineTo(x+w,y+h*j/5)}c.stroke();jrect(c,x-1.5,y-1.5,w+3,h+3,null,0,.85,1.2)};
 const ngScene=()=>{
  const A=L4(c=>{c.drawImage(L1,0,0);for(let x=30;x<TW-30;x+=R(70,120))cypress(c,x,R(130,190),.3);mist(c,GY-30,70,.34)});
  const B=L4(c=>{c.drawImage(L2,0,0);
   ngBkR(c,0,GY-68,TW,GY);
-  iwash(c,[[0,GY-60],[TW,GY-60],[TW,GY-28],[0,GY-28]],.34,'70,66,60');c.fillStyle=ik(.4,'50,48,44');for(let x=0;x<TW;x+=22)c.fillRect(x,GY-66,18,7);
-  for(let x=140;x<TW;x+=320)wr(x,x=>{c.fillStyle='rgba(16,12,10,.85)';c.beginPath();c.arc(x,GY-34,20,Math.PI,TAU);c.fillRect(x-20,GY-34,40,34);c.fill()});
+  bmR(c,0,GY-62,TW,56,.82);jbrick(c,0,GY-62,TW,GY-6,7,18,.3);bmR(c,0,GY-6,TW,6,.9);bmR(c,0,GY-70,TW,8);for(let x=0;x<TW;x+=10)jln(c,x,GY-70,x,GY-62,.6,.5);
+  for(let x=140;x<TW;x+=320)wr(x,x=>{c.beginPath();c.moveTo(x-20,GY-6);c.lineTo(x-20,GY-34);c.arc(x,GY-34,20,Math.PI,TAU);c.lineTo(x+20,GY-6);c.closePath();c.fillStyle='rgba(40,36,32,.55)';c.fill();c.strokeStyle=jcK(.85);c.lineWidth=1.3;c.stroke();jln(c,x-26,GY-6,x-26,GY-40,1.1,.8);jln(c,x+26,GY-6,x+26,GY-40,1.1,.8)});
   for(let x=60;x<TW-60;x+=R(110,170))cypress(c,x,R(110,160),.38);mist(c,GY-30,60,.32)});
  const C=L4(c=>{
   wr(300,x=>{c.fillStyle='rgba(90,110,130,.4)';c.beginPath();c.ellipse(x,GY-3,120,8,0,0,TAU);c.fill();
-   ngBkRoof(c,x,GY-64,126,24);for(const dx of[-38,38])ipillar(c,x+dx,GY-66,GY-6,6,.52);iroof(c,x,GY-64,126,24,.56);iwash(c,[[x-40,GY-30],[x+40,GY-30],[x+40,GY-26],[x-40,GY-26]],.5,'60,26,22');iplaque(c,x,GY-56,36,14,'辟雍',11);ilantern(c,x-58,GY-40);ilantern(c,x+58,GY-40)});
-  wr(680,x=>{ngBkR(c,x-75,GY-80,x+75,GY);ngBkRoof(c,x,GY-78,176,28);ibody(c,x,150,GY-80,GY,.5);for(const dx of[-48,-12,24])ilit(c,x+dx,GY-62,26,24);for(const dx of[-35,-1,37]){c.fillStyle=IKW(.8);c.beginPath();c.arc(x+dx,GY-46,3.6,0,TAU);c.fill();c.fillRect(x+dx-3.6,GY-43,7.2,6)}iroof(c,x,GY-78,176,28,.58);iplaque(c,x,GY-70,44,16,'學舍',12);ilantern(c,x-78,GY-46);ilantern(c,x+78,GY-46)});
+   ngBkRoof(c,x,GY-64,126,24);bmR(c,x-58,GY-8,116,8);for(const dx of[-38,38])bmPil(c,x+dx,GY-66,GY-8,6);jrect(c,x-40,GY-34,80,5,bmP,.9,.85,1);bmRoof(c,x,GY-64,126,24);iplaque(c,x,GY-56,36,14,'辟雍',11)});
+  wr(680,x=>{ngBkR(c,x-75,GY-80,x+75,GY);ngBkRoof(c,x,GY-78,176,28);bmR(c,x-80,GY-8,160,8);bmR(c,x-74,GY-72,148,64,.9);for(const dx of[-74,-30,30,74])bmPil(c,x+dx,GY-72,GY-8,6);for(const dx of[-52,-8,34])bmWin(c,x+dx,GY-62,28,30);for(const dx of[-52,-8,34])jln(c,x+dx+14,GY-30,x+dx+14,GY-8,.7,.4);jrect(c,x-76,GY-72,152,5,bmP,.95,.85,1);bmRoof(c,x,GY-78,176,28);iplaque(c,x,GY-70,44,16,'學舍',12)});
   for(const x of[980,1010,1040,1070])wr(x,x=>stele(c,x,.5));
   wr(1260,x=>{cypress(c,x,R(160,190),.5)});
   mist(c,GY-20,60,.28)});
@@ -11689,7 +11965,7 @@ const drawJlHall=()=>{const x0=LEN-350;if(cam+W<x0-480||cam>x0+370)return;
  g.strokeStyle='rgba(28,25,23,.8)';g.lineWidth=2;g.strokeRect(L0-2,TP-2,64,BT-TP+4);
  const xs=[x0-110,x0-74,x0-38];
  if(JQ.dead){const a=Math.min(1,JQ.dt/.5);for(let i=0;i<3;i++)jFall(xs[i],JC[i],a)}
- else if(!lock){for(let i=0;i<3;i++)jGuard(xs[i],GY-1,-1,JC[i],0,1)}};
+ };
 const jPx=(px,f)=>{let sx=px-((cam*f)%TW);if(sx<-80)sx+=TW;return sx};
 const drawJlLife=()=>{
  {const sx=jPx(620,.6);if(sx<W+40){const wx=cam+sx;for(let i=0;i<3;i++){const t=(T*.32+i/3)%1,yy=GY-44-t*84,xx=wx+Math.sin(T*1.1+i*2.1+t*5)*9*t;g.fillStyle='rgba(150,146,138,'+(.34*(1-t))+')';g.beginPath();g.arc(xx,yy,3+t*9,0,TAU);g.fill()}}}
@@ -11833,11 +12109,19 @@ const jUp=dt=>{
  /* 每次完整招式後：氣息未定（歸一斬後更久、更痛） */
  const bz=jBusy();if(JQ.wb&&!bz&&!JQ.ch.length){JQ.weak=Math.max(JQ.weak,JQ.cw?2.5:1.6);JQ.wm=JQ.cw?1.3:1.25;JQ.cw=0;txt(JQ.cur<3?['……','哼！','可惡！'][JQ.cur]:'氣息未定……',(jAl(JQ.cur)?JQ.g[JQ.cur]:boss).x,boss.y-150,22,'#5a6a7a')}JQ.wb=bz||JQ.ch.length>0};
 {const _u=upd;upd=function(dt){_u(dt);if(S!=='play'||!P||!isJL())return;if(boss&&boss.dead){JQ.dt+=dt;return}if(!isJB())return;
- if(!JQ.g&&boss.x<=cam+W-70){JQ.g=[null,null,null];jSpawn(0);txt('四大高手　輪番接戰',P.x,P.y-130,20,'#c9a24a');JQ.sol=[];for(const dx of[-150,150,-220,220,-90,90]){const q=spawn('n',cl(P.x+dx,cam+50,cam+W-50));q.cd=99;q.ap=0;/* v543 禁軍現身完整（不留 ap 半透明，對白期間畫面凍結，否則整段喊話都是淡淡的虛影），護衛長才喝退 */q.f=P.x>q.x?1:-1;q.hp=q.mx=30;JQ.sol.push(q);ink(q.x,q.y-40,10,'#1c1c24')}try{AAR.length=0}catch(_){}dlgStart('g0')}
+ /* v547 守衛全部退場後，四大高手才出場 */
+ if(!JQ.g){boss.hide=1;boss.x=LEN+60;boss.vx=0;boss.cd=99;boss.st=0;boss.chg=0;
+  if(!JQ.sol){if(cam<LEN-W-6)return;JQ.sw=0;JQ.sol=[];for(const dx of[-150,150,-220,220,-90,90]){const q=spawn('n',cl(P.x+dx,cam+50,cam+W-50));q.cd=99;q.ap=0;/* v543 禁軍現身完整（不留 ap 半透明，對白期間畫面凍結，否則整段喊話都是淡淡的虛影），護衛長才喝退 */q.f=P.x>q.x?1:-1;q.hp=q.mx=30;JQ.sol.push(q);ink(q.x,q.y-40,10,'#1c1c24')}try{AAR.length=0}catch(_){}dlgStart('g0');return}
+  for(const e of E)if(!e.dead&&!e.cl&&e!==boss&&JQ.sol.indexOf(e)<0){JQ.sol.push(e);e.cd=99;e.st=0;e.chg=0}
+  if(DLG||CHO||stop>0)return;jSol(dt);JQ.sw+=dt;
+  if(JQ.sw>6)for(const e of JQ.sol)e.dead=1;/* 保險：避免守衛卡住導致無法開戰 */
+  if(JQ.sol.every(e=>e.dead)){JQ.g=[null,null,null];boss.hide=0;boss.x=cam+W-210;boss.cd=1;ink(boss.x,boss.y-60,22,'#1c1c24');jSpawn(0);for(let i=0;i<3;i++)ink(jSx(i),GY-50,14,'#1c1c24');txt('四大高手　輪番接戰',P.x,P.y-130,20,'#c9a24a');dlgStart('q4')}
+  return}
  if(JQ.g&&JQ.sol)for(const e of E)if(!e.dead&&!e.cl&&e!==boss&&e.gi==null&&JQ.sol.indexOf(e)<0){JQ.sol.push(e);e.cd=99;e.st=0;e.chg=0}
  if(jShield()&&boss.hp<boss.mx)boss.hp=boss.mx;
  if(DLG||CHO||stop>0)return;jUp(dt)}}
 {const _he=hurtE;hurtE=function(e,dm,kb,big){
+ if(e===boss&&boss.hide&&isJL())return;
  if(e===boss&&!e.dead&&lock&&isJL()&&jShield()){if(T-JQ.sT>.6){JQ.sT=T;txt('令旗護體・先破三衛',e.x,e.y-130,18,'#c9a24a')}ink(e.x,e.y-50,5,'#c9a24a');return}
  if(e===boss&&!e.dead&&lock&&isJL()){const sd=JQ.sd;
   if(sd&&sd.ph===0){sd.hits+=big?2:1;ink(e.x+e.f*30,e.y-60,5,'#5a78c8');if(T-JQ.sT>.4){JQ.sT=T;txt('架！',e.x,e.y-130,18,'#5a78c8')}if(sd.hits>=5)JQ.brk=1;else if(!JQ.rf)JQ.rf=.3;return}
@@ -12783,7 +13067,7 @@ const BANK=[
 {q:'廠公死前，帳冊最末一頁上蓋著什麼？',a:'半枚被朱筆塗去的印',w:['廠公的親筆簽名','皇上的玉璽','一個血手印']},
 {q:'廠公臨終前，說自己不過是朝廷養出來的什麼？',a:'一條狗',w:['一把刀','一枚棋子','一個替死鬼']},
 {q:'廠公氣絕的那一瞬，誰的目光裡沒有半分驚訝？',a:()=>nm(),w:['清流領袖','青衣女子','廠公護衛長']},
-{q:'廠公說，青衣女子的父親寫得一手好字，可惜什麼？',a:'不肯改帳',w:['不肯認罪','不肯入朝','不肯逃走']}];
+{q:'廠公為什麼圈了青衣女子父親的名字？',a:'他不肯改帳',w:['他寫了反詩','他偷了帳本','他想逃出京城']}];
 const INTRO={
 D1:'午門。刀懸在半空，國舅緩步走下監斬台。「刀先別落。這本帳，你看懂了幾分？答對了，本公留你一命；答錯，刀就落下。」',
 D2:'連夜出京的官道上，追兵攔在前頭，為首的是國舅的心腹。白旗下的人們擋在你身前，卻擋不住轎中傳來的聲音。當朝國舅，太后的親兄：「三題。答對，放你；答錯，一次就夠了。」',
@@ -12857,7 +13141,7 @@ function endBehead(tag,msg){
  const b=btn(p,'　回到標題　',()=>{stop();try{P.hp=0}catch(_){}window.__ch3direct=0;S='menu'});b.classList.add('q3e-b','q3e-t');b.style.animationDelay='3.3s'}
 function dieP(msg,again){endBehead('尋龍篇　答錯，即被斬首',msg+'刀光一閃，你被當場斬首。')}
 function c1(){const p=ov();scene(p,'#d9c9a6','#8a7a64','案一');el(p,'第三章　案一：真旨',TA);
- el(p,'國舅的人給你換上侍衛的衣裳，連夜把你帶到宮門前。換衣時，你隨身的兵器被收走了，說是宮中不得帶刃。可守衛只認真聖旨。你亮出國舅給的令牌，上頭刻著「承恩」二字，守衛看都不看。轎中的聲音提點了一句：「皇上批摺，從來只用朱筆。」而皇上，已失蹤三個月。三道聖旨攤在你面前，只有一道是真的：',TB);
+ el(p,'國舅的人給你換上侍衛的衣裳，連夜把你帶到宮門前。換衣時，你隨身的兵器被收走了，說是宮中不得帶刃。可守衛只認真的聖旨。你亮出國舅給的令牌，上頭刻著「承恩」二字，守衛看都不看。轎中的聲音提點了一句：「皇上批摺，從來只用朱筆。」而皇上，已失蹤三個月。三道聖旨攤在你面前，只有一道是真的：',TB);
  shuf([['三個月零五日前所下','朱筆御批','蓋全印',1],['上月所下','墨筆書寫','蓋全印',0],['昨日所下','朱筆書寫','蓋全印，印泥猶新',0]]).forEach(x=>card(p,'<b style="color:#7a1c14;letter-spacing:.3em">聖　旨</b><br>時間：'+x[0]+'<br>筆跡：'+x[1]+'<br>印鑑：'+x[2],()=>{
   if(x[3]){const q=ov();scene(q,'#d6e0cf','#6f8a76','真旨');el(q,'真旨驗過',TA);el(q,'守衛驗過朱批，躬身放行，還給了你一個多出來的時辰。',TB);btn(q,'　入　宮　',()=>c2(1))}else dieP('你遞上的是假旨。守衛當場拿下：「矯詔，立斬！」',c1)}))}
 /* ===== v491 護駕戰：沿用主遊戲戰鬥引擎，劍被收走，赤手空拳（傷害×0.6、無劍氣），打倒領頭人過關 ===== */
@@ -12876,7 +13160,7 @@ function rescueFight(done){
 function rescueEnd(){const dn=RS&&RS.done,dir=window.__ch3direct;rescueOff();window.__q3run=1;S=dir?'menu':'play';endT=0;rescueWon(dn)}
 function rescueWon(dn){const p=ov();scene(p,'#b8b0b8','#4a4650','護駕','cold');el(p,'拳風散盡',"font-size:30px;font-weight:bold;color:#2f7f6e;margin-bottom:10px");
  el(p,'領頭人倒在階下，一手死死按住臉上的黑巾，不讓你看清面目；腰間半枚玉印滾落，停在皇上腳邊。皇上默默拾起，收進袖中。你喘著氣，指節都磨破了，扶著皇上從亂人堆裡走出來。皇上低頭看看你空蕩蕩的腰間：「兵器被收走，朕都瞧見了。沒想到，你的拳頭也夠硬。」',TB);btn(p,'　繼　續　',()=>dn())}
-function rescue(done){const p=ov();scene(p,'#b8b0b8','#4a4650','冷宮','cold');el(p,'護　駕',TA);
+function rescue(done){const p=ov();scene(p,'#b8b0b8','#4a4650','冷宮','cold');el(p,'第三章　案二：護駕',TA);
  el(p,'皇上才剛開口，院牆外便傳來雜沓的腳步。國舅的人一路尾隨，領頭的拱手道：「奉國舅之命，恭迎聖駕回宮。」皇上卻拉住你的衣袖：「他們不是來接駕的。」話音未落，幾個人已架起皇上往外拖。你下意識去摸腰間，空的，'+(!CH||CH===3?'劍':'兵器')+'早被收走，只剩一雙拳頭。'+(luck()?'被你放過的人替你傳了話，你的身子骨比平日硬朗些。':''),TB);
  el(p,'操作與平時相同（連擊、閃避）。兵器被收走：拳腳傷害降低，也用不出絕招；但學過的秘籍功夫照樣能用。殺出一條路，打倒領頭人，把皇上搶回來。留心他的「斷弦」飛鉤（跳起可避）與「挾天子」：打倒兩名執繩暗衛才能逼他放人；拖太久皇上受驚，聖安歸零即護駕失敗。','font-size:14px;line-height:1.7;color:#7a1c14;margin-bottom:10px;text-align:left');
  btn(p,'　赤手護駕　',()=>rescueFight(done))}
@@ -12943,7 +13227,7 @@ function c3(){const p=ov();scene(p,'#b8b0b8','#4a4650','冷宮','cold');el(p,'�
 window.__ch3start=function(){window.__ch3direct=1;window.__q3run=1;ch3()};
 
 function c4(){let i=0;const R=[
-{s:'國舅負手而立，眼裡沒有笑意。禁軍無聲地圍了上來。',n:'「找到了，辦得好。皇上累了，你也累了。來人，這個挾持皇上的刺客，拿下！」',a:'皇上藏了三個月，是你限我四個時辰替你找。',w:['我是奉太后的口諭，進宮來探望皇上。','帳冊是我一人所偷，與皇上全然無關。','這一切都是誤會，還請國舅多多明察。']},
+{s:'國舅負手而立，眼裡沒有笑意。禁軍無聲地圍了上來。',n:'「找到了，辦得好。皇上累了，你也累了。來人，這個挾持皇上的刺客，拿下！」',a:'皇上被藏了三個月，是你限我四個時辰找出來的。',w:['我是奉太后的口諭，進宮來探望皇上。','帳冊是我一人所偷，與皇上全然無關。','這一切都是誤會，還請國舅多多明察。']},
 {s:'他慢慢轉著拇指上的玉扳指，笑意淡了。刀，離你近了半步。',n:'「就算如此，禁軍把皇上關進冷宮，與本公何干？」',a:'蒙面人遺落的半枚承恩玉印，與帳冊上那半枚成對，承恩侯正是國舅。',w:['領頭的是禁軍副統領，國舅不過是被他連累，與此事無關。','那半枚印是廠公的私印，廠公已死，與國舅向來毫無往來。','皇上是自己躲進冷宮的，國舅從頭到尾毫不知情。']},
 {s:'國舅的目光，第一次落在了皇上的袖口。',n:'「一枚塗去的印，一個蒙面人，憑什麼說是本公？」',a:'皇上手裡那半枚玉印，與拓紙上帳冊末頁被朱筆塗去的那半，邊緣正好對得上。',w:['我自幼苦練劍術，一身武藝，足以讓皇上相信我的話。','太后親口說過，她從來沒有懷疑過我今日所說的每一句。','清流領袖願意以三十年清名，替我擔保今天所說的一切。']}
 ];
@@ -12955,12 +13239,12 @@ function c4(){let i=0;const R=[
   el(p,'皇上低聲問：「舅舅，朕還想問一件事。清流領袖那三十道奏摺，每一道，都先過了你的手，是不是？」國舅沒有否認：「他彈劾的，是我放到他案頭的人。外戚的案卷，到不了他手上，他也從不問為什麼到不了。他不拿我一分銀子，只是什麼都不問，清清白白地不問。他的兒子在我府上當差，他怕的，從來不是我，是那孩子的前程。那個帳房的女兒捧著真帳去見他的那天，他就知道，這本帳遲早要翻到我的印。他怕牽出自己的兒子，便親手把她的名字，遞進了東廠。」你想起東廠大牢裡，那個被朱筆圈了的名字；想起午門前，他的目光在帳冊末頁停了一瞬，又移開。國舅輕輕笑了：「三十年清名，是我替他立的碑。碑立久了，他自己也信了。」',TB);
   el(p,'皇上緩緩站起，把那半碗涼透的安神湯放下。「舅舅，你教過朕，執繩的人，最怕繩斷。禁軍聽令，拿下國舅。」禁軍副統領的刀停在半空，喉結動了動：「末將奉的是密令，不是聖旨。」皇上看著他：「現在，這是聖旨。」副統領望了他許久，單膝跪下，刀落在地上。',TB);
   el(p,'國舅被押走時，在門檻邊停了一停，像在等誰喊住他。沒有人開口。簾後，太后輕聲說：「哀家只想護著你。」皇上沉默良久：「母后護朕三個月，也關了朕三個月。」他親手扶起母親，下旨請她遷居慈寧宮靜養，不再過問朝政。「朕不怪母后。只是往後，朕想自己走。」',TB);
-  el(p,'皇上問你想要什麼賞賜。你說，帳冊上被改過的每一筆稅，請還給百姓。皇上點頭：「稅，朕還。」他讓人捧來一個布包，裡頭是你進宮時被收走的兵器。「可你殺過廠公，罪能赦，京城卻留不得你。這是朕能給的，離京的路。」他頓了頓，「朕見過你赤手的樣子。往後，別再替任何人牽著使了。」',TB);
+  el(p,'皇上問你想要什麼賞賜。你說，帳冊上被改過的每一筆稅，請還給百姓。皇上點頭：「稅，朕還。」他讓人捧來一個布包，裡頭是你進宮時被收走的兵器。「可你殺過廠公，罪能赦，京城卻留不得你。這是朕能給的，離京的路。」他頓了頓，「朕見過你赤手的樣子。往後，別再讓任何人牽著走了。」',TB);
   el(p,'——第三章　尋龍篇　完','font-size:15px;color:#7a1c14;margin:6px 0 10px');
   btn(p,'　尾　聲　',ep)};
- const EP={D1:'午門的鼓聲再響起時，落下的已是別人的頭。那一年秋天，京城的稅，減了一成，沒有人記得，是誰先開的口。',D2:'白旗下的人們在城門口等你。他們沒有多問，只遞給你一碗熱酒。那一年，帳上被改過的每一筆稅，都一一還給了百姓。',D3:'通緝告示一張張被揭下。你走在城外的大道上，行囊裡多了一道皇上親筆的赦令。往後的路，再沒有人攔你。',D4:'你回到南方的小鎮，繼續打鐵。桂花樹下的兵器，再也不用挖出來了。偶爾有人問起京城的事，你只笑笑，把燒紅的鐵放進水裡。滋的一聲，什麼都沒說。',D0:'你走出皇城，沒有回頭。宮門外那條拴著告示的繩子，被人解了下來。帳上的每一筆，終於有人去還；而你的名字，從此不在任何一本冊子上。往後，沒有人再牽著你，你也不再替任何人牽繩。'};
+ const EP={D1:'午門的鼓聲再響起時，落下的已是別人的頭。那一年秋天，京城的稅，減了一成，沒有人記得，是誰先開的口。',D2:'後來，你帶著這群被放過的人離了京，立下一個新的組織，名叫白旗盟：不為私仇，只為公道。盟規只有一條，凡是被朝廷冤枉的人，盟裡都收。他們開倉放糧，翻查舊案，一城一城地把真帳攤在百姓面前。國舅的懸賞告示仍貼在城門，卻再沒人替朝廷去領賞。那一年，白旗在各州插起，朝廷的根基，一寸一寸鬆動。',D3:'通緝告示一張張被揭下。你走在城外的大道上，行囊裡多了一道皇上親筆的赦令。往後的路，再沒有人攔你。',D4:'你回到南方的小鎮，繼續打鐵。桂花樹下的兵器，再也不用挖出來了。偶爾有人問起京城的事，你只笑笑，把燒紅的鐵放進水裡。滋的一聲，什麼都沒說。',D0:'你走出皇城，沒有回頭。宮門外那條拴著告示的繩子，被人解了下來。帳上的每一筆，終於有人去還；而你的名字，從此不在任何一本冊子上。往後，沒有人再牽著你，你也不再替任何人牽繩。'};
  const ep=()=>{const p=ov();scene(p,'#f0dcae','#b98a5a','尾聲','light');el(p,'尾　聲',TA);el(p,EP.D0,TB); /* 尾聲主段固定；v487 另補一句青兒的下落，依第二章結局而定 */
-  {const QE={D1:'同押在午門的青衣女子與清流領袖，也在那道赦旨下解了枷。'+(BR.spOK?'青兒揉著被勒紅的手腕，從階下快步走來，在你面前站定，眼睛亮亮的，像是忍了很久。她輕輕拉住你的衣袖，聲音有些啞：「你放過的那些人，今天沒能來。這一路，你一個人扛了多少，我都看見了。」她笑了一下，眼角還是濕的，「他們沒來，我來了。你不是一個人。」她從腰間解下那枚銅鈴，塞進你手心，「你要離京，我攔不住。可這鈴我借你，等你哪天回來，親手還我。我就在城門口等，等多久都行。」':'青兒揉著被勒紅的手腕，走到你面前停住，一時沒有開口。她望著那道赦旨，輕聲說：「帳本成了灰，可說真話的人，還站在這裡。」她抬起眼，眼眶微微發紅，「我欠你一條命。今天不說謝，等我真的還得起，再來找你。」她朝你深深福了一禮。'),D2:'城門口白旗下的人群最前面，青衣女子捧著一碗熱酒，眼眶是紅的。她沒有問你去了哪裡，只說：「走吧，帳還有人記得。」',D3:'走到城外大道的盡頭，身後有馬蹄聲追上來，是皇上的內侍。他遞來一封手諭：午門那日，換上刑場的是兩個死囚，真正的青衣女子與清流領袖，一直被太后暗中關在慈寧宮偏殿，只為保他們一命。遠遠的城門口，青兒提著裙角朝你跑來，邊跑邊喊：「你這人，說好的我隨後就到！」',D4:'小鎮院裡的桂花開了。青衣女子坐在窗下，把今年新還的稅，一筆一筆記進帳裡。只是那位清流領袖，再也等不到這一天了。'},E3=(window.BR&&BR.end)||'D3';el(p,QE[E3]||QE.D3,TB)}
+  {const QE={D1:'同押在午門的青衣女子與清流領袖，也在那道赦旨下解了枷。'+(BR.spOK?'青兒揉著被勒紅的手腕，從階下快步走來，在你面前站定，眼睛亮亮的，像是忍了很久。她輕輕拉住你的衣袖，聲音有些啞：「你放過的那些人，今天沒能來。這一路，你一個人扛了多少，我都看見了。」她笑了一下，眼角還是濕的，「他們沒來，我來了。你不是一個人。」她從腰間解下那枚銅鈴，塞進你手心，「你要離京，我攔不住。可這鈴我借你，等你哪天回來，親手還我。我就在城門口等，等多久都行。」':'青兒揉著被勒紅的手腕，走到你面前停住，一時沒有開口。她望著那道赦旨，輕聲說：「帳本成了灰，可說真話的人，還站在這裡。」她抬起眼，眼眶微微發紅，「我欠你一條命。今天不說謝，等我真的還得起，再來找你。」她朝你深深福了一禮。'),D2:'城門口白旗下的人群最前面，青衣女子捧著一碗熱酒，眼眶是紅的。她沒有問你去了哪裡，只說：「走吧，帳還有人記得。」她輕輕晃了晃腰間的銅鈴：「我爹那一頁，我一個字都沒忘。白旗盟的帳房，我來當。往後，我替他一筆一筆，記到天亮，記到這朝廷，換了天。」',D3:'走到城外大道的盡頭，身後有馬蹄聲追上來，是皇上的內侍。他遞來一封手諭：午門那日，換上刑場的是兩個死囚，真正的青衣女子與清流領袖，一直被太后暗中關在慈寧宮偏殿，只為保他們一命。遠遠的城門口，青兒提著裙角朝你跑來，邊跑邊喊：「你這人，說好的我隨後就到！」',D4:'小鎮院裡的桂花開了。青衣女子坐在窗下，把今年新還的稅，一筆一筆記進帳裡。只是那位清流領袖，再也等不到這一天了。'},E3=(window.BR&&BR.end)||'D3';el(p,QE[E3]||QE.D3,TB);if(E3==='D2')el(p,EP.D2,TB)}
   el(p,'結局　牽繩之人','color:#b3261e;').className='q3big';p.lastChild.style.fontSize='34px';
   el(p,'尋龍篇　終','font-size:15px;color:#7a1c14;letter-spacing:.4em;margin-bottom:10px');
   btn(p,window.__ch3direct?'　回到標題　':'　繼　續　',()=>{window.__q3BR=BR;stop();if(window.__ch3direct){window.__ch3direct=0;S='menu'}else{S='win';endT=0;score+=Math.round(P.hp)*5}})};
@@ -14196,7 +14480,7 @@ function photo(){
  /* 相框 */
  g.strokeStyle='#2a2420';g.lineWidth=3;g.strokeRect(6,6,W-12,H-12);g.strokeStyle='rgba(179,38,30,.6)';g.lineWidth=1;g.strokeRect(12.5,12.5,W-25,H-25);
 
- if(t>1.6){const ca=cl((t-1.6)/.6,0,1);tx('遊戲總監／武術指導：Eric Huang',W/2,H-33,14,'#3a342a',ca);tx('劇本／美術／程式動畫／音樂：Sonnect 5.5',W/2,H-16,14,'#3a342a',ca)}
+ if(t>1.6){const ca=cl((t-1.6)/.6,0,1);tx('遊戲總監／武術指導：Eric Huang',W/2,H-33,14,'#3a342a',ca);tx('劇本／美術／程式動畫／音樂：Sonnet 5.5',W/2,H-16,14,'#3a342a',ca)}
  if(t>2.6)tx('點擊畫面或按 J 回到標題',W-92,H-22,12,'#7a1c14',(.6+.4*Math.sin(T*4))*cl((t-2.6)/.5,0,1));
  /* 快門閃光 */
  if(t<.5){g.fillStyle='rgba(255,255,255,'+(1-t/.5)*.95+')';g.fillRect(0,0,W,H)}
@@ -14209,5 +14493,49 @@ const gate=e=>{if(S!=='win'||endT<=.6)return;
 addEventListener('pointerdown',gate,true);
 addEventListener('keydown',e=>{const a=M[e.code];if(a==='j'||a==='a'||a==='s')gate(e)},true);
 })();
+</script>
+<script>
+/* ===== v559 接手魔宮的兵：第二章由魔宮兵隨行作戰（Cg 6 名、Cm 4 名、Cb 3 名），每關補齊 ===== */
+{
+ const N={Cg:6,Cm:4,Cb:3};
+ const end=()=>{try{return(JSON.parse(localStorage.getItem('inkP1')||'null')||{}).end||''}catch(e){return BR.end||''}};
+ const _ll=loadLevel;loadLevel=function(){const r=_ll.apply(this,arguments);
+  const k=end(),n=N[k]||0;
+  if(PART===2&&LV!==10&&n&&!window.__rescue&&!window.__q3run){
+   for(let i=0;i<n;i++){const hp=220+LV*25,x=P.x-40-i*22;
+    PU.push({x,y:GY,f:1,hp,mx:hp,t:9999,mt:9999,st:0,tm:0,cd:.3+i*.15,vx:0,fl:0,mv:0,ph:i*2,born:.3,dead:0,k2:'m',white:k==='Cg',off:(i-(n-1)/2)*24})}
+   txt('魔宮舊部隨行',P.x+80,GY-170,20,'#b3261e')}
+  return r};
+ const _ph=puHit;puHit=function(u){if(u.k2!=='m')return _ph(u);
+  for(const e of E)if(!e.dead){const dx=(e.x-u.x)*u.f;if(dx>-14&&dx<72+14*ED[e.k].s&&Math.abs(e.y-u.y)<64)hurtE(e,32+LV*3,u.f*220,false)}};
+ const _pd=puD;puD=function(u){if(u.k2!=='m')return _pd(u);
+  const e=u.e||(u.e={k:'n',vx:0,hp:1,mx:1,cd:0,sw:-1,chg:0,cs:0,ds:0,ph:0,dead:0,wp:0,ms:0,hs:0,ap:0,sn:u.ph,sc:1});
+  /* 腳步：依實際移動距離推進（wp＝步伐相位、ms＝擺腿幅度） */
+  const d=u.x-(e.lx??u.x);e.lx=u.x;const w=Math.abs(d)>.2;if(w){e.wp+=Math.min(Math.abs(d),12)*.1;e.mt=T}
+  const mv=T-(e.mt??-9)<.1?1:0;
+  Object.assign(e,{x:u.x+u.off,y:u.y,f:u.f,mv,ms:mv,st:u.st,tm:u.tm,fl:u.fl});eDraw(e);
+  g.save();g.strokeStyle='#1c1c1c';g.lineWidth=2.5;g.beginPath();g.moveTo(u.x+u.off-u.f*14,u.y-30);g.lineTo(u.x+u.off-u.f*14,u.y-96);g.stroke();
+  g.fillStyle=u.white?'#f4ecd8':'#1c1c1c';g.beginPath();g.moveTo(u.x+u.off-u.f*14,u.y-96);g.lineTo(u.x+u.off-u.f*38,u.y-88);g.lineTo(u.x+u.off-u.f*14,u.y-80);g.closePath();g.fill();g.stroke();g.restore()};
+ const _c2=window.carry2;if(_c2)window.carry2=function(c){_c2(c);
+  if(!N[end()]||!c.dlg)return;
+  for(const d of Object.values(c.dlg))if(d&&d.boss)for(const l of d.boss)if(l[1].startsWith('一個人？'))l[1]='就這幾個人？……好，算我們賺了。拿下！';
+  if(c.dlg[0]&&c.dlg[0].intro){const a=c.dlg[0].intro;a.splice(1,0,['旁白','身後，幾名魔宮舊部按刀相隨。']);
+   /* 首頁直進沒有放過紀錄：青兒的評語照兵力路線 */
+   if(!window.__story){const k=end(),l=a.find(x=>x[1].startsWith('你一路殺得太多'));if(l&&k!=='Cb')l[1]=k==='Cg'?'一路上你放過的人，都在替你傳話。京城百姓已經在說，墨影劍客只斬惡人。':'你一路放過了不少人，他們沒有忘記你。'}}
+  if(c.dlg[10]&&c.dlg[10].intro)c.dlg[10].intro.push(['旁白','魔宮舊部留在丹陛之下，替少年守住來路。'])};
+}
+</script>
+<script>
+/* ===== v561 從首頁直接玩第二章：沒走第一章劇情時，視為接手魔宮兵（不改寫存檔） ===== */
+{
+ window.__story=0;
+ const _sp=setPart;setPart=function(n){window.__story=window.__p2go?1:0;return _sp.apply(this,arguments)};
+ const _get=Storage.prototype.getItem;
+ Storage.prototype.getItem=function(k){const v=_get.call(this,k);
+  if(k!=='inkP1'||window.__story||PART!==2)return v;
+  let o={};try{o=JSON.parse(v||'null')||{}}catch(e){}
+  if(!String(o.end||'').startsWith('C'))o.end='Cm';
+  o.sp=o.sp||[];return JSON.stringify(o)};
+}
 </script>
 </body></html>
