@@ -1759,11 +1759,11 @@ function upPU(dt){PU=PU.filter(u=>!u.dead);
   if(u.born>0)return;
   let tg=null,bd=u.k2==='z'?900:600,ex=u.k2==='z'?170:120;for(const e of E)if(!e.dead&&e.x>cam-ex&&e.x<cam+W+ex){const d=Math.abs(e.x-u.x);if(d<bd){bd=d;tg=e}}
   if(u.st===0){
-   if(tg){u.f=tg.x>u.x?1:-1;if(bd>(u.k2==='z'?46:40)){const z=u.k2==='z';u.x+=u.f*(z?(bd>160?300:220):(bd>160?300:190))*dt;u.mv=1}else if(u.cd<=0){u.st=1;u.tm=u.k2==='z'?.15:.22}}
+   if(tg){u.f=tg.x>u.x?1:-1;if(bd>(u.k2==='z'?46:u.rg||40)){const z=u.k2==='z';u.x+=u.f*(z?(bd>160?300:220):(bd>160?300:190))*(u.spm||1)*dt;u.mv=1}else if(u.cd<=0){u.st=1;u.tm=u.k2==='z'?.15:u.wu||.22}}
    else{const gx=P.x-P.f*(46+i*34),dx=gx-u.x;if(Math.abs(dx)>10){u.f=dx>0?1:-1;u.x+=u.f*(Math.abs(dx)>160?330:170)*dt;u.mv=1}else u.f=P.f}}
   else if(u.st===1){u.tm-=dt;if(u.tm<=0){u.st=2;u.tm=.16;puHit(u)}}
   else if(u.st===2){u.tm-=dt;if(u.tm<=0){u.st=3;u.tm=.25}}
-  else{u.tm-=dt;if(u.tm<=0){u.st=0;u.cd=u.k2==='z'?.22:.35}}
+  else{u.tm-=dt;if(u.tm<=0){u.st=0;u.cd=u.k2==='z'?.22:u.cdb||.35}}
   if(Math.abs(u.x-P.x)>(u.k2==='z'?760:420)){u.x=P.x-P.f*46;ink(u.x,GY-30,6)}
   u.x=cl(u.x,cam+14,lock?cam+W-14:LEN-14)})}
 function drawSeal(f){const q=cl(f.t/f.d,0,1),a=Math.sin(Math.PI*q),r=f.r*(.5+.5*Math.min(1,q*3));g.translate(f.x,f.y);g.scale(1,.3);g.rotate(f.t*3);
@@ -14579,22 +14579,35 @@ addEventListener('keydown',e=>{const a=M[e.code];if(a==='j'||a==='a'||a==='s')ga
 /* ===== v559 接手魔宮的兵：第二章由魔宮兵隨行作戰（Cg 6 名、Cm 4 名、Cb 3 名），每關補齊 ===== */
 {
  const N={Cg:6,Cm:4,Cb:3};
+ /* v575 魔宮兵分兵種：n刀手 r盾衛 w暗器手 a刺客 t力士 h鏈錘手
+    hp/dm＝血量與傷害倍率、rg＝出手距離、sp＝移速倍率、wu＝前搖、cd＝出手間隔 */
+ const MT={n:{nm:'刀手',hp:1,dm:1,rg:40,sp:1,wu:.22,cd:.35},r:{nm:'盾衛',hp:1.7,dm:.7,rg:44,sp:.8,wu:.3,cd:.55},
+  w:{nm:'暗器手',hp:.75,dm:.8,rg:300,sp:.9,wu:.45,cd:1.1},a:{nm:'刺客',hp:.8,dm:.7,rg:34,sp:1.4,wu:.14,cd:.16},
+  t:{nm:'力士',hp:1.5,dm:1.8,rg:54,sp:.7,wu:.5,cd:.9},h:{nm:'鏈錘手',hp:1.1,dm:1.2,rg:88,sp:.9,wu:.35,cd:.6}};
+ const SQ={Cg:['r','n','t','h','a','w'],Cm:['r','n','h','w'],Cb:['t','a','w']};
  const end=()=>{try{return(JSON.parse(localStorage.getItem('inkP1')||'null')||{}).end||''}catch(e){return BR.end||''}};
  const _ll=loadLevel;loadLevel=function(){const r=_ll.apply(this,arguments);
   const k=end(),n=N[k]||0;
   if(PART===2&&LV!==10&&n&&!window.__rescue&&!window.__q3run){
-   for(let i=0;i<n;i++){const hp=220+LV*25,x=P.x-40-i*22;
-    PU.push({x,y:GY,f:1,hp,mx:hp,t:9999,mt:9999,st:0,tm:0,cd:.3+i*.15,vx:0,fl:0,mv:0,ph:i*2,born:.3,dead:0,k2:'m',white:k==='Cg',off:(i-(n-1)/2)*24})}
+   for(let i=0;i<n;i++){const ty=SQ[k][i],m=MT[ty],hp=Math.round((220+LV*25)*m.hp),x=P.x-40-i*22;
+    PU.push({x,y:GY,f:1,hp,mx:hp,t:9999,mt:9999,st:0,tm:0,cd:.3+i*.15,vx:0,fl:0,mv:0,ph:i*2,born:.3,dead:0,k2:'m',ty,rg:m.rg,spm:m.sp,wu:m.wu,cdb:m.cd,dmm:m.dm,ar:[],white:k==='Cg',off:(i-(n-1)/2)*24})}
    txt('魔宮舊部隨行',P.x+80,GY-170,20,'#b3261e')}
   return r};
  const _ph=puHit;puHit=function(u){if(u.k2!=='m')return _ph(u);
-  for(const e of E)if(!e.dead){const dx=(e.x-u.x)*u.f;if(dx>-14&&dx<72+14*ED[e.k].s&&Math.abs(e.y-u.y)<64)hurtE(e,32+LV*3,u.f*220,false)}};
+  const dm=Math.round((32+LV*3)*u.dmm);
+  if(u.ty==='w'){u.ar.push({x:u.x+u.off+u.f*16,y:u.y-40,f:u.f,l:.6,dm});return}
+  for(const e of E)if(!e.dead){const dx=(e.x-u.x)*u.f;if(dx>-14&&dx<u.rg+32+14*ED[e.k].s&&Math.abs(e.y-u.y)<64)hurtE(e,dm,u.f*(u.ty==='t'?340:220),u.ty==='t')}};
+ const _up=upPU;upPU=function(dt){_up(dt);
+  for(const u of PU)if(u.ar)u.ar=u.ar.filter(a=>{a.x+=a.f*700*dt;a.l-=dt;
+   for(const e of E)if(!e.dead&&Math.abs(e.x-a.x)<14+10*ED[e.k].s&&Math.abs(e.y-40-a.y)<52){hurtE(e,a.dm,a.f*140,false);return false}
+   return a.l>0})};
  const _pd=puD;puD=function(u){if(u.k2!=='m')return _pd(u);
-  const e=u.e||(u.e={k:'n',vx:0,hp:1,mx:1,cd:0,sw:-1,chg:0,cs:0,ds:0,ph:0,dead:0,wp:0,ms:0,hs:0,ap:0,sn:u.ph,sc:1});
+  const e=u.e||(u.e={k:u.ty,vx:0,hp:1,mx:1,cd:0,sw:-1,chg:0,cs:0,ds:0,ph:0,dead:0,wp:0,ms:0,hs:0,ap:0,sn:u.ph,sc:1});
   /* 腳步：依實際移動距離推進（wp＝步伐相位、ms＝擺腿幅度） */
   const d=u.x-(e.lx??u.x);e.lx=u.x;const w=Math.abs(d)>.2;if(w){e.wp+=Math.min(Math.abs(d),12)*.1;e.mt=T}
   const mv=T-(e.mt??-9)<.1?1:0;
-  Object.assign(e,{x:u.x+u.off,y:u.y,f:u.f,mv,ms:mv,st:u.st,tm:u.tm,fl:u.fl});eDraw(e);
+  Object.assign(e,{x:u.x+u.off,y:u.y,f:u.f,mv,ms:mv,st:u.st,tm:u.st===1?u.tm/u.wu*ED[u.ty].wu:u.tm,fl:u.fl});eDraw(e);
+  for(const a of u.ar){g.save();g.strokeStyle='#1c1c1c';g.lineWidth=2.5;g.beginPath();g.moveTo(a.x-a.f*22,a.y);g.lineTo(a.x,a.y);g.stroke();g.fillStyle='#b3261e';g.beginPath();g.moveTo(a.x+a.f*7,a.y);g.lineTo(a.x-a.f*2,a.y-4);g.lineTo(a.x-a.f*2,a.y+4);g.closePath();g.fill();g.restore()}
   g.save();g.strokeStyle='#1c1c1c';g.lineWidth=2.5;g.beginPath();g.moveTo(u.x+u.off-u.f*14,u.y-30);g.lineTo(u.x+u.off-u.f*14,u.y-96);g.stroke();
   g.fillStyle=u.white?'#f4ecd8':'#1c1c1c';g.beginPath();g.moveTo(u.x+u.off-u.f*14,u.y-96);g.lineTo(u.x+u.off-u.f*38,u.y-88);g.lineTo(u.x+u.off-u.f*14,u.y-80);g.closePath();g.fill();g.stroke();g.restore()};
  const _c2=window.carry2;if(_c2)window.carry2=function(c){_c2(c);
