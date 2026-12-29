@@ -14594,7 +14594,7 @@ addEventListener('keydown',e=>{const a=M[e.code];if(a==='j'||a==='a'||a==='s')ga
    txt('魔宮舊部隨行',P.x+80,GY-170,20,'#b3261e')}
   return r};
  const _ph=puHit;puHit=function(u){if(u.k2!=='m')return _ph(u);
-  const dm=Math.round((32+LV*3)*u.dmm);
+  const dm=Math.round(6*u.dmm);/* v577 魔宮兵傷害低於主角（主角普攻約 13～26） */
   if(u.ty==='w'){u.ar.push({x:u.x+u.off+u.f*16,y:u.y-40,f:u.f,l:.6,dm});return}
   for(const e of E)if(!e.dead){const dx=(e.x-u.x)*u.f;if(dx>-14&&dx<u.rg+32+14*ED[e.k].s&&Math.abs(e.y-u.y)<64)hurtE(e,dm,u.f*(u.ty==='t'?340:220),u.ty==='t')}};
  const _up=upPU;upPU=function(dt){_up(dt);
