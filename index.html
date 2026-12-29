@@ -1727,7 +1727,7 @@ function upd(dt){const p=P;if(CH===12&&!p.mv&&p.at<=0&&p.dash<=0&&p.y>=GY-1&&Mat
  if(lock)cam+=(LEN-W-cam)*Math.min(1,dt*4);else cam=cl(Math.max(cam,cam+(p.x-W*.4-cam)*Math.min(1,dt*6)),0,LEN-W);
  while(SP.length&&SP[0].x<cam+W+60&&E.length<6)spawn(SP.shift().k,cam+W+50);
  upPU(dt);upBB(dt);upVL(dt);for(const e of E)upE(e,dt);E=E.filter(e=>!e.dead);
- for(const d of DT){d.x+=d.vx*dt;if(!d.flat)d.vy+=90*dt;d.y+=d.vy*dt;if(CH===11&&!d.flat&&d.vx*P.f<0&&Math.abs(d.x-(P.x+P.f*22))<22&&Math.abs(d.y-(P.y-40))<40){d.x=-999;P.mp=Math.min(MPX(P),P.mp+2);ink(P.x+P.f*22,P.y-40,6);txt('擋',P.x+P.f*22,P.y-70,15,'#5a6068');continue}if(Math.abs(d.x-P.x)<14&&Math.abs(d.y-(P.y-34))<34){d.x=-999;hurtP(d.dm,P.x-Math.sign(d.vx))}if(d.y>GY)d.x=-999}
+ for(const d of DT){d.x+=d.vx*dt;if(!d.flat)d.vy+=90*dt;d.y+=d.vy*dt;if(CH===11&&!d.flat&&d.vx*P.f<0&&Math.abs(d.x-(P.x+P.f*22))<22&&Math.abs(d.y-(P.y-40))<40){d.x=-999;P.mp=Math.min(MPX(P),P.mp+2);ink(P.x+P.f*22,P.y-40,6);txt('擋',P.x+P.f*22,P.y-70,15,'#5a6068');continue}for(const u of PU)if(!u.dead&&u.k2==='m'&&u.born<=0&&Math.abs(d.x-u.x)<14&&Math.abs(d.y-(u.y-34))<34){hurtU(u,d.dm,d.x-Math.sign(d.vx));d.x=-999;break}if(Math.abs(d.x-P.x)<14&&Math.abs(d.y-(P.y-34))<34){d.x=-999;hurtP(d.dm,P.x-Math.sign(d.vx))}if(d.y>GY)d.x=-999}
  DT=DT.filter(d=>d.x>cam-50&&d.x<cam+W+50);
  for(const k of PK){k.vy+=900*dt;k.x+=k.vx*dt;k.y+=k.vy*dt;if(k.y>GY-12){k.y=GY-12;k.vy=0;k.vx*=.8}const dx=P.x-k.x;if(boss&&boss.dead&&winT<1.2){const q=Math.min(1,dt*6);k.x+=dx*q;k.y+=(P.y-34-k.y)*q;k.vy=0;k.vx=0}else if(Math.abs(dx)<70&&Math.abs(P.y-34-k.y)<80)k.x+=Math.sign(dx)*220*dt;if(Math.abs(dx)<22&&Math.abs(P.y-34-k.y)<60){k.got=1;if(k.k==='c'){coin+=3;score+=10;txt('+10',k.x,k.y-20,14,'#c99a2e')}else if(k.k==='e')getGear(k.it,k.x,k.y);else{P.hp=Math.min(P.mh,P.hp+25);txt('療傷 +25',k.x,k.y-24,16,'#3f8f6b')}}}
  PK=PK.filter(k=>!k.got);
@@ -14589,8 +14589,8 @@ addEventListener('keydown',e=>{const a=M[e.code];if(a==='j'||a==='a'||a==='s')ga
  const _ll=loadLevel;loadLevel=function(){const r=_ll.apply(this,arguments);
   const k=end(),n=N[k]||0;
   if(PART===2&&LV!==10&&n&&!window.__rescue&&!window.__q3run){
-   for(let i=0;i<n;i++){const ty=SQ[k][i],m=MT[ty],hp=Math.round((220+LV*25)*m.hp),x=P.x-40-i*22;
-    PU.push({x,y:GY,f:1,hp,mx:hp,t:9999,mt:9999,st:0,tm:0,cd:.3+i*.15,vx:0,fl:0,mv:0,ph:i*2,born:.3,dead:0,k2:'m',ty,rg:m.rg,spm:m.sp,wu:m.wu,cdb:m.cd,dmm:m.dm,ar:[],white:k==='Cg',off:(i-(n-1)/2)*24})}
+   for(let i=0;i<n;i++){const ty=SQ[k][i],m=MT[ty],hp=Math.round((110+LV*10)*m.hp),x=P.x-40-i*22;
+    PU.push({x,y:GY,f:1,hp,mx:hp,t:9999,mt:9999,st:0,tm:0,cd:.3+i*.15,vx:0,fl:0,mv:0,ph:i*2,born:.3,dead:0,k2:'m',ty,rg:m.rg,spm:m.sp,wu:m.wu,cdb:m.cd,dmm:m.dm,ar:[],white:k==='Cg',off:0})}
    txt('魔宮舊部隨行',P.x+80,GY-170,20,'#b3261e')}
   return r};
  const _ph=puHit;puHit=function(u){if(u.k2!=='m')return _ph(u);
