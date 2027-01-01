@@ -1346,8 +1346,8 @@ function shopGo(){if(GMB.t>0)gambleResolve();P.mp=MPX(P);for(const k in jp)jp[k]
 function shopTap(x,y){const xo=x;x-=(W-720)/2;const i=Math.floor((x-12)/116);
  if(i===5&&y>=112&&y<=192&&x>=12&&x-12-i*116<=106){UP.pk=((UP.pk|0)+1)%3;SFX.tick();return}
  if(y>=92&&y<=282&&x>=12&&i>=0&&i<6&&x-12-i*116<=106){SHs=i;shopBuy(i)}
- else if(y>=306&&y<=358&&Math.abs(xo-W/2)<120){SHs=6;shopGo()}
- else if(y>=306&&y<=358&&xo>=W/2-250&&xo<=W/2-130){SHs=7;shopGamble()}}
+ else if(y>=306&&y<=358&&Math.abs(xo-(W/2+65))<=120){SHs=6;shopGo()}
+ else if(y>=306&&y<=358&&xo>=W/2-185&&xo<=W/2-65){SHs=7;shopGamble()}}
 function shopStep(dt){if(SHm.t>0)SHm.t-=dt;if(GMB.t>0){GMB.t-=dt;if(GMB.t<=0)gambleResolve()}if(jp.d&&endT>.6){UP.pk=((UP.pk|0)+1)%3;SFX.tick()}
  {const od=[0,1,2,3,4,5,7,6],oi=od.indexOf(SHs);if(jp.l){SHs=od[(oi+7)%8];SFX.tick()}if(jp.r){SHs=od[(oi+1)%8];SFX.tick()}}
  if(endT>.6){if(jp.a||jp.j){SHs===6?shopGo():SHs===7?shopGamble():shopBuy(SHs)}else if(jp.s)shopGo()}}
@@ -1406,14 +1406,16 @@ function drawShop(){g.fillStyle='rgba(239,231,210,.8)';g.fillRect(0,0,W,H);
   tx(it.d[0],x+w/2,y+135,14,'#1c1c1c',.85);tx(it.d[1],x+w/2,y+154,16,'#2f7f6e');
   tx(mx?'已滿':fl?(it.ft||'血量已滿'):'銀 '+c,x+w/2,y+178,mx||fl?16:21,mx||fl?'rgba(28,28,28,.5)':can?'#8a6a1c':'#b3261e')}
  if(SHm.t>0)tx(SHm.s,W/2,295,15,'#7a1c14',cl(SHm.t*2,0,1));
- {const gb=SHs===7,bx=W/2-250;g.fillStyle=gb?'rgba(138,106,28,.95)':'rgba(138,106,28,.75)';g.fillRect(bx,308,120,48);g.strokeStyle=gb?'#1c1c1c':'rgba(28,28,28,.5)';g.lineWidth=gb?3:1.6;g.strokeRect(bx,308,120,48);g.font='bold 22px KaiTi,STKaiti,"Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fffaf0';g.fillText('🎲 賭一把',bx+60,324);g.font='bold 14px KaiTi,STKaiti,"Noto Serif TC",serif';g.fillText('押 銀 '+GMB.bet,bx+60,345)}
- const gs=SHs===6;g.fillStyle=gs?'rgba(179,38,30,.92)':'rgba(179,38,30,.72)';g.fillRect(W/2-120,308,240,48);
- g.strokeStyle=gs?'#1c1c1c':'rgba(28,28,28,.5)';g.lineWidth=gs?3:1.6;g.strokeRect(W/2-120,308,240,48);
- g.font='bold 24px KaiTi,STKaiti,"Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fffaf0';g.fillText('出發　第'+CN[LV]+'關',W/2,332);
+ {const gb=SHs===7,bx=W/2-185;g.fillStyle=gb?'rgba(138,106,28,.95)':'rgba(138,106,28,.75)';g.fillRect(bx,308,120,48);g.strokeStyle=gb?'#1c1c1c':'rgba(28,28,28,.5)';g.lineWidth=gb?3:1.6;g.strokeRect(bx,308,120,48);g.font='bold 22px KaiTi,STKaiti,"Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fffaf0';g.fillText('🎲 賭一把',bx+60,324);g.font='bold 14px KaiTi,STKaiti,"Noto Serif TC",serif';g.fillText('押 銀 '+GMB.bet,bx+60,345)}
+ const gs=SHs===6;g.fillStyle=gs?'rgba(179,38,30,.92)':'rgba(179,38,30,.72)';g.fillRect(W/2-55,308,240,48);
+ g.strokeStyle=gs?'#1c1c1c':'rgba(28,28,28,.5)';g.lineWidth=gs?3:1.6;g.strokeRect(W/2-55,308,240,48);
+ g.font='bold 24px KaiTi,STKaiti,"Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fffaf0';g.fillText('出發　第'+CN[LV]+'關',W/2+65,332);
  tx(matchMedia('(pointer:coarse)').matches?'點選物品購買　點「賭一把」碰運氣　點「出發」前往下一關':'←→ 選擇　J／空白 購買／賭　K 出發',W/2,382,14,'#1c1c1c',.7)}
 function bossPhase(e){e.ph=1;txt(e.sh,e.x,e.y-140,26,'#b3261e');shake=Math.max(shake,.3);SFX.intro();ink(e.x,e.y-40,30,'#b3261e');e.mn.forEach((m,i)=>spawn(m,i%2?cam+20:cam+W+30))}
 function bossAfter(e){if(e!==boss||e.chg||e.st!==2||!e.ab.includes('combo'))return;if((e.cb=(e.cb||0)+1)<(e.ph?4:3)&&Math.random()<.65){e.st=1;e.tm=.2;e.f=P.x>e.x?1:-1}else e.cb=0}
 /* 小王（k==='B'）血越少出手越快：冷卻與前搖最多縮短到約 1/2.4，走路最多加快約 40% */
+/* 反派攻速：cd＝出手間隔倍率（越小越快），rec＝收招秒數（原 0.3），wu＝前搖倍率 */
+const EAS={cd:.55,rec:.16,wu:.85};
 function RGE(e){return e.k==='B'?1+Math.max(0,1-e.hp/e.mx)*1.4:1}
 function bossSkill(e,d,ad){const a=e.ab,dm=d.dm*(e.dmx||1);
  if(e.k==='B'&&!e.vis&&LV===13){/* 黑風寨主．滾木落／擂鼓震寨／火油罈 */
@@ -1704,10 +1706,10 @@ function upE(e,dt){let tgx=P.x;for(const u of PU)if(!u.dead&&u.born<=0&&Math.abs
  if(e===boss&&!e.ph)if(e.hp<e.mx*.5)bossPhase(e)
  if(e.st===0){e.f=dx>0?1:-1;let w=0;if(e.k==='d'||e.k==='w'||e.k==='q'||e.k==='e'||e.k==='s'||e.k==='G'||e.k==='c'||e.k==='A'||e.k==='l'){if(ad<(e===boss?140:190))w=-1;else if(ad>(e===boss?230:300))w=1}else if(ad>d.rg*.8)w=1;if(!e.chg){const spd=d.sp*(e===boss?1.2:1.3)*(e.ph?1.25:1)*(e.pz>0?.6:1)*(e===boss?(d.sp<50?1.9:1.15):1)*(e.k==='B'?1+(RGE(e)-1)*.3:1);e.x+=e.f*w*spd*dt;e.mv=w;if(w){e.ms=1;e.wp=(e.wp||0)+w*spd*.1*dt}else{const sh=Math.sin(T*1.7+(e.sn||0))*14;e.x+=e.f*sh*dt;e.ms=.4*Math.abs(sh)/14;e.wp=(e.wp||0)+sh*.1*dt}if(e.k==='j'&&e.st===0&&!e.chg)e.x+=Math.sin(T*9+e.x)*40*dt;if(e.k==='u'&&e.st===0&&!e.chg)e.x+=Math.sin(T*3+e.x*.03)*60*dt}
   if((e.k==='a'||(e===boss&&boss.ab.includes('blink')&&Math.random()<.03))&&e.cd<=0&&ad>150&&ad<420&&!e.chg){const ox=e.x;ink(ox,e.y-40,14);e.x=cl(P.x-P.f*40,cam+20,lock?cam+W-20:LEN-20);e.f=P.x>e.x?1:-1;ink(e.x,e.y-40,14);bloom([{x:ox,y:e.y-40,r:30},{x:e.x,y:e.y-40,r:30}],.6,'20,20,20',.3);e.st=1;e.tm=.28;e.ap=.3;SFX.dash()}
-  else if(e.cd<=0&&!e.chg&&(e.k==='d'||e.k==='w'||(e.k==='d'||e.k==='w'||e.k==='q'||e.k==='e'||e.k==='s'||e.k==='G'||e.k==='c'||e.k==='A'||e.k==='l')?ad<430:ad<=d.rg+10)){e.st=1;e.tm=d.wu*(e===boss?.8:1)/RGE(e)}}
+  else if(e.cd<=0&&!e.chg&&(e.k==='d'||e.k==='w'||(e.k==='d'||e.k==='w'||e.k==='q'||e.k==='e'||e.k==='s'||e.k==='G'||e.k==='c'||e.k==='A'||e.k==='l')?ad<430:ad<=d.rg+10)){e.st=1;e.tm=d.wu*(e===boss?.8:1)*EAS.wu/RGE(e)}}
  else if(e.st===1){e.tm-=dt;if(e.tm<=0){e.st=2;e.tm=.18;if(OH.includes(e.k))e.pend=1;else{strike(e);bossAfter(e)}}}
- else if(e.st===2){e.tm-=dt;if(e.pend&&e.tm<=.07){e.pend=0;strike(e);bossAfter(e)}if(e.tm<=0){e.st=3;e.tm=.3}}
- else{e.tm-=dt;if(!e.chg&&e.tm>0&&e.tm<=.3&&d.rg>0&&e!==boss&&e.k!=='t'&&e.k!=='B'){e.x-=e.f*38*dt;e.ms=.8;e.wp=(e.wp||0)-38*.1*dt}if(e.tm<=0){e.st=0;e.cd=d.cd*R(.8,1.2)*(e.ph?.7:1)*(e===boss?.72:1)/RGE(e)}}
+ else if(e.st===2){e.tm-=dt;if(e.pend&&e.tm<=.07){e.pend=0;strike(e);bossAfter(e)}if(e.tm<=0){e.st=3;e.tm=EAS.rec}}
+ else{e.tm-=dt;if(!e.chg&&e.tm>0&&e.tm<=.3&&d.rg>0&&e!==boss&&e.k!=='t'&&e.k!=='B'){e.x-=e.f*38*dt;e.ms=.8;e.wp=(e.wp||0)-38*.1*dt}if(e.tm<=0){e.st=0;e.cd=d.cd*R(.8,1.2)*(e.ph?.7:1)*(e===boss?.72:1)*EAS.cd/RGE(e)}}
  if(!e.chg&&e.st!==2&&e!==boss&&e.k!=='m')for(const o of E)if(o!==e&&!o.dead&&o.k!=='m'){const dd=e.x-o.x,a2=Math.abs(dd);if(a2<16)e.x+=(dd>0?1:dd<0?-1:(e.sn>3.14?1:-1))*(o===boss?60:46)*dt*(1-a2/16)}const fv0=e.fv==null?e.f:e.fv;e.fv=Math.abs(e.f-fv0)<.03?e.f:fv0+(e.f-fv0)*Math.min(1,dt*16);e.x=cl(e.x,cam-80,LEN+80)}
 function upd(dt){const p=P;if(CH===12&&!p.mv&&p.at<=0&&p.dash<=0&&p.y>=GY-1&&Math.random()<dt*9)PA.push({x:p.x+p.f*12+R(-3,3),y:p.y-20,vx:R(-10,10),vy:R(-40,-15),l:R(.5,.9),m:.9,g:-10,r:R(1,2),c:'rgba(28,28,28,.6)'});if(CH===6&&Math.random()<dt*22)PA.push({x:p.x+R(-14,14),y:p.y-R(10,60),vx:R(-12,12),vy:R(-50,-20),l:R(.5,1),m:1,g:-30,r:R(1.5,3),c:'rgba(120,135,200,.55)'});if(CH===3&&Math.random()<dt*(p.at>0?70:25)){const sw=p.at>0;PA.push({x:p.x+p.f*(sw?R(30,105):-R(5,30)),y:p.y-(sw?R(30,75):R(35,60)),vx:R(-20,20),vy:R(-120,-40),l:R(.3,.8),m:.8,g:-60,r:R(1,2.6),c:Math.random()<.5?'#e8742a':'#ffd24a'})}lvT-=dt;if(CH===7&&p.hp<p.mh)p.hp=Math.min(p.mh,p.hp+dt*1.5);p.cd-=dt;p.dcd-=dt;p.inv-=dt;p.ct-=dt;p.mp=Math.min(MPX(p),p.mp+dt*(2+(CH===0?1.2:0)+UP.m*1.2+EQB.mp+(CH===4?1.5:0)+(CH===1&&!p.mv&&p.at<=0?2:0)+((CH===12||CH===13||CH===14)&&!p.mv&&p.at<=0?3:0)));shake=Math.max(0,shake-dt);p.hurt-=dt;p.land-=dt;p.jb-=dt;p.ab-=dt;p.fx+=(p.f-p.fx)*Math.min(1,dt*22);p.ph+=dt*Math.abs(p.vx)*.065;if(p.mv&&(p.dust-=dt)<=0){p.dust=.14;dust(p.x-p.f*8,p.y,1)}
  const dir=(hold.r?1:0)-(hold.l?1:0);
@@ -8069,8 +8071,8 @@ const ambUp=(e,dt)=>{
    FX.push({k:'x',x:e.x+e.f*30,y:e.y-40,a:R(0,3),t:0,d:.3});
    A.s='rec';A.t=0}}
  }else if(A.s==='rec'){
-  if(e.st===2){e.tm-=dt;if(e.tm<=0){e.st=3;e.tm=.3}}
-  else{if(e.st!==3){e.st=3;e.tm=.3}e.tm-=dt;if(e.tm<=0){e.st=0;A.s='free';A.t=0;A.cd=R(1.1,1.9)-AM.cfg.idx*.05}}
+  if(e.st===2){e.tm-=dt;if(e.tm<=0){e.st=3;e.tm=EAS.rec}}
+  else{if(e.st!==3){e.st=3;e.tm=EAS.rec}e.tm-=dt;if(e.tm<=0){e.st=0;A.s='free';A.t=0;A.cd=(R(1.1,1.9)-AM.cfg.idx*.05)*EAS.cd}}
  }else if(A.s==='fp'){
   if(e.st!==1){A.s='rec';A.t=0;A.tg=null}
   else e.tm=.001;
