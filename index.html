@@ -8739,7 +8739,7 @@ for(let j=0;j<7;j++){const lf=(T*.8+j*.14+ph)%1,sx=z.x+Math.sin(j*2.3+ph)*r*.8+M
 {
  const isB=()=>{const b=LEVELS[LV]&&LEVELS[LV].boss;return !!b&&b.name==='守墓劍奴'};
  let XG={st:-1,tr:0,sp:2,sw:2.5,qk:3,Z:[],S:[]};
- const rs3=()=>{XG={st:-1,tr:0,sp:2,sw:2.5,qk:3,Z:[],S:[]}};
+ const rs3=()=>{XG={st:-1,tr:0,sp:2,sw:2.5,qk:3,Z:[],S:[]}};window.gsTrans=()=>XG.tr>0;
  const NAMES=['利劍・刺地','軟劍・飛劍陣','重劍・震地','木劍・狂亂'],COL=['#c4d0dc','#7fb0c8','#7a7a86','#b98a52'];
  const base3=()=>ED[boss.k].dm*(LEVELS[LV].boss.dmx||1);
  const mHurt3=(dm)=>{const vx=P.vx,vy=P.vy,sk=shake;hurtP(dm,P.x);if(P.hp>0){P.vx=vx;P.vy=vy}if(P.inv>.45)P.inv=.45;shake=sk;stop=0};
@@ -13735,6 +13735,70 @@ const _ms=mbStep;mbStep=function(dt){_ms(dt);for(const o of MJ){
 {const _k2=kill;kill=function(e){const was=e.dead;_k2.apply(this,arguments);if(!was&&e.dead&&MB.pk==='hk'&&S==='play'&&P&&P.hp>0&&P.hp<P.mh){const h=2*MB.pm;P.hp=Math.min(P.mh,P.hp+h);txt('+'+h,P.x,P.y-100,14,'#c05a5a')}}}
 {const _he3=hurtE;hurtE=function(e,dm,kb,big){if(MB.pk==='cr'&&S==='play'&&e&&e.x!=null&&Math.random()<.06*MB.pm){dm*=1.8;txt('會心',e.x,e.y-100,16,'#b3261e')}return _he3.call(this,e,dm,kb,big)}}
 {const _hp3=hurtP;hurtP=function(dm,fx){if(S==='play'&&P){if(MB.pk==='ev'&&P.inv<=0&&P.dash<=0&&Math.random()<.04*MB.pm){txt('閃',P.x,P.y-100,18,'#5a8aa0');MJ.push({t:'ring',x:P.x,y:P.y,r:50,q:0,d:.3,c:'#5a8aa0'});return}if(MB.pk==='ds'&&MB.on)dm=Math.max(1,Math.ceil(dm*(1-.1*MB.pm)))}return _hp3.call(this,dm,fx)}}
+/* v583 打坐衝脈：只用在研讀未學的秘籍。三穴中二＝學會，全中＝大成（領悟多一重） */
+{let M=null;const block=new Set(),fails={};
+ const act=mbAct,keys=mbKeys,panel=mbPanel,open=mbOpen;
+ const pos=()=>{const u=((Date.now()-M.t)/M.per[M.i])%1;return u<.5?u*2:2-u*2};
+ const next=()=>{M.t=Date.now();M.at=.25+Math.random()*.6};
+ const finish=()=>{const b=M.b,d=MBD[b.id],n=M.hit.filter(Boolean).length;M.end=Date.now();
+  if(n>=2){M.res=n===3?'大　成':'小　成';b.l=1;if(n===3&&b.m<5)b.m++;delete fails[b.id];
+   if(d.p){if(!MB.ne)MB.ne=b.id}else if(!MB.eq)MB.eq=b.id;mbSave();txt('領悟《'+d.n+'》',P.x,P.y-110,22,RC[d.r]);snd(392,.5,{ty:'triangle',v:.22,to:784})}
+  else{M.res='未　成';block.add(b.id);fails[b.id]=(fails[b.id]||0)+1;snd(220,.4,{ty:'triangle',v:.2,to:110})}};
+ const strike=()=>{if(M.res){if(Date.now()-M.end>600)M=null;return}
+  if(Date.now()-M.t<300)return;const ok=Math.abs(pos()-M.at)<=M.w[M.i];M.hit.push(ok);M.fx=Date.now();snd(ok?660:180,.15,{ty:'triangle',v:.2});
+  if(++M.i>=3){M.i=2;finish()}else next()};
+ const quit=()=>{if(M&&!M.res&&M.i>0){block.add(M.b.id);fails[M.b.id]=(fails[M.b.id]||0)+1}M=null};
+ mbAct=function(){const b=mbList()[MB.sel];if(!b||b.l)return act.apply(this,arguments);
+  if(block.has(b.id)){txt('真氣未復，下一關再修煉',P.x,P.y-110,18,'#7a1c14');MB.open=0;return}
+  const x=.015*Math.min(fails[b.id]||0,3);M={b,i:0,hit:[],per:[1800,1450,1150],w:[.1+x,.08+x,.065+x]};next()};
+ mbKeys=function(){if(!M)return keys.apply(this,arguments);if(jp.a||jp.j)strike();else if(jp.s||jp.b||jp.d){const r=M.res;quit();if(!r)MB.open=0}};
+ mbOpen=function(){quit();return open.apply(this,arguments)};
+ cv.addEventListener('pointerdown',e=>{if(M&&MB.open&&okp()){e.stopImmediatePropagation();strike()}},true);
+ {const _l=loadLevel;loadLevel=function(){M=null;block.clear();return _l.apply(this,arguments)}}
+ mbPanel=function(){if(!M)return panel.apply(this,arguments);
+  const now=Date.now(),t=now/1000,n=M.hit.filter(Boolean).length,done=!!M.res,win=done&&n>=2;
+  const tx=(s,x,y,z,c)=>{g.fillStyle=c;g.font='700 '+z+'px KaiTi,STKaiti,serif';g.fillText(s,x,y)};
+  const disc=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+  const glow=(x,y,r,rgb,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba('+rgb+','+a+')');q.addColorStop(1,'rgba('+rgb+',0)');disc(x,y,r,q)};
+  g.save();g.textAlign='center';g.textBaseline='middle';g.lineCap='round';
+  /* 夜色底與金框 */
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f1a24');bg.addColorStop(1,'#25282a');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle='#b8964a';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.lineWidth=1;g.strokeRect(20,18,W-40,H-36);
+  tx('打 坐 衝 脈',W/2,44,28,'#f0e6c8');tx('《'+MBD[M.b.id].n+'》',W/2,72,17,'#d9b45a');
+  /* 明月、氣暈、上升墨點 */
+  const cx=W/2,cy=166;glow(cx,cy,130,'226,214,170',.22);disc(cx,cy,68,'rgba(236,226,190,.88)');
+  for(let i=0;i<18;i++){const u=(t*.16+i*.137)%1;disc(cx+Math.sin(i*2.4+t*.5)*(50+i*4),236-u*150,1+i%3*.7,'rgba(110,220,185,'+(.7*(1-u))+')')}
+  for(let k=0;k<2;k++){const u=(t*.45+k*.5)%1;g.strokeStyle='rgba(110,220,185,'+(.4*(1-u))+')';g.lineWidth=2;g.beginPath();g.arc(cx,cy+14,40+u*70,0,TAU);g.stroke()}
+  /* 盤坐人影 */
+  const br=Math.sin(t*1.8)*1.5;g.fillStyle='#14171a';
+  disc(cx,cy-43-br,15,'#14171a');disc(cx,cy-61-br,6,'#14171a');
+  g.beginPath();g.moveTo(cx-10,cy-30-br);g.quadraticCurveTo(cx-34,cy-24-br,cx-40,cy+30);g.quadraticCurveTo(cx,cy+48,cx+40,cy+30);g.quadraticCurveTo(cx+34,cy-24-br,cx+10,cy-30-br);g.fill();
+  g.beginPath();g.ellipse(cx,cy+42,62,15,0,0,TAU);g.fill();g.beginPath();g.ellipse(cx,cy+58,78,7,0,0,TAU);g.fillStyle='#3a2f22';g.fill();
+  /* 三處穴位：丹田→膻中→百會 */
+  const Y=[cy+24,cy-6,cy-55],NM=['丹田','膻中','百會'];
+  g.strokeStyle='rgba(110,220,185,.35)';g.lineWidth=2;g.setLineDash([3,5]);g.beginPath();g.moveTo(cx,Y[0]);g.lineTo(cx,Y[2]);g.stroke();g.setLineDash([]);
+  for(let i=0;i<3;i++){const h=M.hit[i],cur=!done&&i===M.i,y=Y[i];
+   if(h===true)glow(cx,y,18,'255,190,80',.95);if(cur)glow(cx,y,14+5*Math.sin(t*7),'110,240,200',.9);
+   disc(cx,y,4.5,h===true?'#ffd477':h===false?'#6b6b6b':cur?'#aef5dc':'#55605c');
+   tx(NM[i]+(h===true?'　通':h===false?'　滯':''),cx+118,y,15,h===true?'#ffd477':h===false?'#8a8a8a':cur?'#aef5dc':'#8f978f');
+   g.strokeStyle='rgba(174,245,220,.18)';g.lineWidth=1;g.beginPath();g.moveTo(cx+9,y);g.lineTo(cx+84,y);g.stroke()}
+  if(!done){
+   /* 經脈橫條、穴位、真氣 */
+   const X=130,L=460,y=292,w=M.w[M.i],p=pos(),inz=Math.abs(p-M.at)<=w;
+   g.fillStyle='#0a0f13';g.fillRect(X-12,y-14,L+24,28);g.strokeStyle='#b8964a';g.lineWidth=1.5;g.strokeRect(X-12,y-14,L+24,28);
+   g.strokeStyle='rgba(110,220,185,.5)';g.lineWidth=2;g.beginPath();for(let i=0;i<=L;i+=10)g[i?'lineTo':'moveTo'](X+i,y+Math.sin(i*.06-t*5)*3);g.stroke();
+   const zx=X+L*(M.at-w),zw=L*w*2;g.fillStyle=inz?'rgba(255,120,90,.9)':'rgba(190,45,35,.75)';g.fillRect(zx,y-14,zw,28);
+   g.strokeStyle='#ffd477';g.lineWidth=2;g.strokeRect(zx,y-18,zw,36);
+   const ox=X+L*p;glow(ox,y,26,'150,255,215',.85);disc(ox,y,8,'#eafff6');
+   tx('第 '+(M.i+1)+' 穴',70,y,15,'#d9b45a');
+   const last=M.hit.length?M.hit[M.hit.length-1]:null;
+   if(last!==null&&now-M.fx<600)tx(last?'通！':'偏了',W/2,262,22,last?'#ffd477':'#a8a8a8');
+   tx('真氣入紅穴時點一下（J）',W/2,332,17,'#f0e6c8');tx('三中二即成・全中大成・閃避鍵離開',W/2,358,13,'#9aa39b')}
+  else{const a=Math.min(1,(now-M.end)/350),s=1.6-.6*a;
+   if(win)for(let i=0;i<14;i++){const q=i/14*TAU+t*.4;g.strokeStyle='rgba(255,212,119,'+(.5*a)+')';g.lineWidth=3;g.beginPath();g.moveTo(cx+Math.cos(q)*85,cy+Math.sin(q)*85);g.lineTo(cx+Math.cos(q)*112,cy+Math.sin(q)*112);g.stroke()}
+   g.save();g.translate(W/2,292);g.scale(s,s);g.globalAlpha=a;g.fillStyle=win?'#a82a20':'#4a4d50';g.fillRect(-72,-26,144,52);g.strokeStyle='#f0e6c8';g.lineWidth=2;g.strokeRect(-66,-20,132,40);tx(M.res,0,1,30,'#f0e6c8');g.restore();
+   tx(win?(n===3?'秘籍大成，領悟多一重':'秘籍已學會'):'下一關可再修煉，穴位稍寬',W/2,340,16,'#f0e6c8');tx('點一下返回',W/2,362,13,'#9aa39b')}
+  g.restore()}}
 })();
 
 /* ===== v408 關間商店賣「靈寵」：墨貓戰鬥時跟在身後加油，給攻擊加成、回氣、危急時回血 ===== */
@@ -14633,5 +14697,38 @@ addEventListener('keydown',e=>{const a=M[e.code];if(a==='j'||a==='a'||a==='s')ga
   if(!String(o.end||'').startsWith('C'))o.end='Cm';
   o.sp=o.sp||[];return JSON.stringify(o)};
 }
+</script>
+<script>
+/* v581 關主躍斬：蓄力 → 跳向玩家起跳時的位置 → 落地震擊（跳起或衝刺可閃） */
+const LEAP={wu:.35,air:.6,rec:.3,h:130,r:75,min:90,max:420,first:2.5,cd:[4,6]};
+{const _ue=upE;upE=function(e,dt){
+ if(e!==boss||e.dead)return _ue.apply(this,arguments);
+ let j=e.leap;
+ if(!j){
+  if(e.jcd==null)e.jcd=LEAP.first;
+  e.jcd-=dt;
+  const ad=Math.abs(P.x-e.x);
+  if(!(e.jcd<=0&&e.cd<=0&&e.st===0&&!e.chg&&!e.hk&&!e.hide&&e.k!=='G'&&Math.abs(e.y-GY)<2&&e.x>cam+10&&e.x<cam+W-10&&ad>=LEAP.min&&ad<=LEAP.max&&!(typeof isEsc==='function'&&isEsc())))return _ue.apply(this,arguments);
+  j=e.leap={t:0,ph:0};e.f=P.x>e.x?1:-1;txt('躍斬！',e.x,e.y-140,22,'#b3261e');
+ }
+ e.fl=Math.max(0,e.fl-dt);e.hs=Math.max(0,(e.hs||0)-dt);e.vx=0;e.mv=0;e.ms=0;j.t+=dt;
+ if(j.ph===0){e.st=1;e.tm=Math.max(0,LEAP.wu-j.t);
+  if(j.t>=LEAP.wu){j.ph=1;j.t=0;j.x0=e.x;j.x1=cl(P.x,cam+30,cam+W-30);e.f=j.x1>e.x?1:-1;dust(e.x,GY,8);SFX.dash()}}
+ else if(j.ph===1){const p=Math.min(1,j.t/LEAP.air);e.st=1;e.tm=.05;e.x=j.x0+(j.x1-j.x0)*p;e.y=GY-LEAP.h*Math.sin(Math.PI*p);
+  if(p>=1){j.ph=2;j.t=0;e.y=GY;e.st=2;e.tm=.18;
+   const d=ED[e.k],dm=d.dm*(e.dmx||1);
+   if(Math.abs(P.x-e.x)<LEAP.r&&P.y>GY-46)hurtP(dm,e.x);
+   for(const u of PU)if(!u.dead&&Math.abs(u.x-e.x)<LEAP.r)hurtU(u,Math.round(dm),e.x);
+   shake=Math.max(shake,.3);dust(e.x-30,GY,8);dust(e.x+30,GY,8);ink(e.x,GY-6,20,'#1c1c1c')}}
+ else{e.st=3;e.tm=Math.max(0,LEAP.rec-j.t);
+  if(j.t>=LEAP.rec){e.leap=null;e.st=0;e.jcd=R(LEAP.cd[0],LEAP.cd[1])*(e.ph?.75:1);e.cd=.4}}
+}}
+</script>
+<script>
+/* v582 守墓劍奴：換劍（跑去拔劍／換劍式）期間無敵 */
+{const swapping=e=>e===boss&&!e.dead&&e.vis==='grave'&&!!(e.gfx||(lock&&window.gsTrans&&window.gsTrans()));
+ let last=-9;const say=e=>{if(T-last>.5){last=T;txt('無敵',e.x,e.y-130,18,'#5a6068')}};
+ const _he=hurtE;hurtE=function(e){if(swapping(e)){say(e);return}return _he.apply(this,arguments)};
+ const _ph=poisonHit;poisonHit=function(e){if(swapping(e))return;return _ph.apply(this,arguments)}}
 </script>
 </body></html>
